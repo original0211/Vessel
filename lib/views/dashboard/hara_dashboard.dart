@@ -569,7 +569,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
       _Phase.error => appLocalizations.connectionFailed,
     };
     final statusColor = switch (phase) {
-      _Phase.error => context.colorScheme.error,
+      _Phase.error => palette.error,
       _Phase.disconnected || _Phase.disconnecting => palette.sub,
       _Phase.noProfile => palette.sub,
       _ => palette.ink,

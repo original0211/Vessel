@@ -205,12 +205,12 @@ class _OnDemandViewState extends ConsumerState<OnDemandView>
         child: FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: palette.bg,
-            foregroundColor: authorized ? palette.ink : palette.vermilion,
+            foregroundColor: authorized ? palette.ink : palette.error,
             padding: const EdgeInsets.symmetric(
               horizontal: _authorizeButtonPadding,
             ),
             minimumSize: const Size(_minAuthorizeButtonWidth, 40),
-            shape: AppShape.hara,
+            shape: AppShape.button,
             side: BorderSide(color: palette.line, width: HaraSpace.hairline),
           ),
           onPressed: onPressed,

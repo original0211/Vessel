@@ -230,10 +230,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                 const SizedBox(height: 16),
                 Text(
                   _error!,
-                  style: HaraText.statusNode(
-                    context,
-                    context.colorScheme.error,
-                  ),
+                  style: HaraText.statusNode(context, palette.error),
                 ),
               ],
               const SizedBox(height: HaraSpace.groupGap),

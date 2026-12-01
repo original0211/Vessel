@@ -12,6 +12,7 @@ class HaraPalette {
     required this.dim,
     required this.line,
     required this.vermilion,
+    required this.error,
   });
 
   // The one literal allowed outside a palette instance: fully clear, for
@@ -30,6 +31,12 @@ class HaraPalette {
   /// solely through [HaraDot] and the brand mark's point in disc_motif.
   final Color vermilion;
 
+  /// The settled error red (spec D3): the one semantic colour the A
+  /// language keeps, for error and destructive words and glyphs only,
+  /// never a fill. Its values are the fixed error palette the seeded
+  /// scheme already renders, pinned here so the A surfaces read no scheme.
+  final Color error;
+
   static const light = HaraPalette(
     bg: Color(0xFFFFFFFF),
     surface: Color(0xFFFFFFFF),
@@ -38,6 +45,7 @@ class HaraPalette {
     dim: Color(0xFFB4B4B0),
     line: Color(0xFFE9E9E6),
     vermilion: Color(0xFF7F0019),
+    error: Color(0xFFBA1A1A),
   );
 
   // The v2.8 dark ladder, frozen 2026-12-01. Dim folds into the secondary
@@ -51,6 +59,7 @@ class HaraPalette {
     dim: Color(0xFFA9A9A1),
     line: Color(0xFF2C2C28),
     vermilion: Color(0xFFD95F52),
+    error: Color(0xFFFFB4AB),
   );
 
   factory HaraPalette.of(Brightness brightness, {bool pureBlack = false}) {
@@ -71,6 +80,7 @@ class HaraPalette {
       dim: dim,
       line: line ?? this.line,
       vermilion: vermilion,
+      error: error,
     );
   }
 
@@ -83,11 +93,13 @@ class HaraPalette {
         other.sub == sub &&
         other.dim == dim &&
         other.line == line &&
-        other.vermilion == vermilion;
+        other.vermilion == vermilion &&
+        other.error == error;
   }
 
   @override
-  int get hashCode => Object.hash(bg, surface, ink, sub, dim, line, vermilion);
+  int get hashCode =>
+      Object.hash(bg, surface, ink, sub, dim, line, vermilion, error);
 }
 
 /// Carries the [HaraPalette] on the theme so migrated surfaces read one

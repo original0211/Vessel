@@ -84,7 +84,7 @@ class _TonalButtonGroupState extends State<TonalButtonGroup> {
           : DecoratedBox(
               decoration: ShapeDecoration(
                 color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                shape: AppShape.hara,
+                shape: AppShape.button,
               ),
               child: buttons,
             ),
@@ -117,7 +117,7 @@ class TonalButton extends StatelessWidget {
       child: DecoratedBox(
         decoration: ShapeDecoration(
           color: context.raisedSurfaceLevel.colorOf(context.colorScheme),
-          shape: AppShape.hara,
+          shape: AppShape.button,
         ),
         child: TonalButtonTheme(
           grouped: true,
@@ -218,7 +218,7 @@ class TonalButtonTheme extends StatelessWidget {
             disabledForegroundColor: disabledForeground,
             fixedSize: Size.square(size.button),
             minimumSize: Size.square(size.button),
-            shape: AppShape.hara,
+            shape: AppShape.button,
             padding: EdgeInsets.zero,
             iconSize: size.icon,
             visualDensity: VisualDensity.standard,
@@ -240,7 +240,7 @@ class TonalButtonTheme extends StatelessWidget {
               disabledForegroundColor: grouped ? disabledForeground : null,
               minimumSize: Size.square(size.button),
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              shape: AppShape.hara,
+              shape: AppShape.button,
               visualDensity: VisualDensity.standard,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),

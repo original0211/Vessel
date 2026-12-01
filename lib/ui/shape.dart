@@ -15,6 +15,9 @@ abstract final class AppCorner {
 
   /// The Hara A tier declares its corners, and the declaration is zero.
   static const double hara = none;
+
+  /// The one rounded tier: buttons take 2, every other surface stays at 0.
+  static const double button = 2;
   static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;
@@ -43,6 +46,9 @@ abstract final class AppCorner {
 abstract final class AppRadius {
   static const BorderRadius none = BorderRadius.zero;
   static const BorderRadius hara = none;
+  static const BorderRadius button = BorderRadius.all(
+    Radius.circular(AppCorner.button),
+  );
   static const BorderRadius xs = BorderRadius.all(
     Radius.circular(AppCorner.xs),
   );
@@ -85,6 +91,9 @@ abstract final class AppRadius {
 abstract final class AppShape {
   static const RoundedSuperellipseBorder none = RoundedSuperellipseBorder();
   static const RoundedSuperellipseBorder hara = none;
+  static const RoundedSuperellipseBorder button = RoundedSuperellipseBorder(
+    borderRadius: AppRadius.button,
+  );
   static const RoundedSuperellipseBorder xs = RoundedSuperellipseBorder(
     borderRadius: AppRadius.xs,
   );
@@ -318,23 +327,25 @@ extension AppShapeThemeExt on ThemeData {
       borderRadius: AppRadius.full,
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: filledButtonTheme.style?.merge(_squareButton) ?? _squareButton,
+      style: filledButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
     ),
     textButtonTheme: TextButtonThemeData(
-      style: textButtonTheme.style?.merge(_squareButton) ?? _squareButton,
+      style: textButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: outlinedButtonTheme.style?.merge(_squareButton) ?? _squareButton,
+      style: outlinedButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
-      style: elevatedButtonTheme.style?.merge(_squareButton) ?? _squareButton,
+      style: elevatedButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: iconButtonTheme.style?.merge(_squareButton) ?? _squareButton,
+      style: iconButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
     ),
   );
 }
 
-// Buttons take the family's square corner; a button's fill, outline or ink
-// alone carries its kind, never a capsule silhouette.
-const _squareButton = ButtonStyle(shape: WidgetStatePropertyAll(AppShape.hara));
+// Buttons take the family's 2 dp button corner; a button's fill, outline
+// or ink alone carries its kind, never a capsule silhouette.
+const _buttonShape = ButtonStyle(
+  shape: WidgetStatePropertyAll(AppShape.button),
+);

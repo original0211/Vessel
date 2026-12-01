@@ -517,7 +517,7 @@ class _AlertAction extends StatelessWidget {
                   : actionStyle.copyWith(fontWeight: FontWeight.w400),
               minimumSize: const Size(0, _actionHeight),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              shape: AppShape.hara,
+              shape: AppShape.button,
               visualDensity: VisualDensity.standard,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               splashFactory: NoSplash.splashFactory,

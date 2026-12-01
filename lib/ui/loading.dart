@@ -1,10 +1,9 @@
-import 'dart:math' as math;
-
-import 'package:kfusion/ui/color.dart';
-import 'package:kfusion/ui/context.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/icons/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+// The A loading reading (spec 2.5): an ink segment travelling a hairline
+// track. No ring, no gradient; the segment's motion alone says "working".
 class CommonCircleLoading extends StatefulWidget {
   const CommonCircleLoading({
     super.key,
@@ -26,34 +25,38 @@ class CommonCircleLoading extends StatefulWidget {
 
 class _CommonCircleLoadingState extends State<CommonCircleLoading>
     with SingleTickerProviderStateMixin {
-  static const _turnDuration = Duration(milliseconds: 1000);
+  static const _travelDuration = Duration(milliseconds: 1400);
 
-  late final AnimationController _turns;
+  late final AnimationController _travel;
+  late final Animation<double> _position;
 
   @override
   void initState() {
     super.initState();
-    _turns = AnimationController(vsync: this, duration: _turnDuration)
+    _travel = AnimationController(vsync: this, duration: _travelDuration)
       ..repeat();
+    _position = CurvedAnimation(parent: _travel, curve: Curves.easeInOut);
   }
 
   @override
   void dispose() {
-    _turns.dispose();
+    _travel.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final side = widget.size ?? IconTheme.of(context).size ?? Glyph.size;
+    final palette = context.haraPalette;
     return Semantics(
       label: widget.semanticLabel,
       child: RepaintBoundary(
         child: CustomPaint(
           size: Size.square(side),
-          painter: _CometRingPainter(
-            turns: _turns,
-            color: widget.color ?? context.colorScheme.primary,
+          painter: _LineProgressPainter(
+            position: _position,
+            trackColor: palette.line,
+            segmentColor: widget.color ?? palette.ink,
           ),
         ),
       ),
@@ -61,57 +64,50 @@ class _CommonCircleLoadingState extends State<CommonCircleLoading>
   }
 }
 
-class _CometRingPainter extends CustomPainter {
-  _CometRingPainter({required this.turns, required this.color})
-    : super(repaint: turns);
+class _LineProgressPainter extends CustomPainter {
+  _LineProgressPainter({
+    required this.position,
+    required this.trackColor,
+    required this.segmentColor,
+  }) : super(repaint: position);
 
-  // A glyph keeps its outline within 20 of its 24 grid, so the ring standing
-  // in for one reads at the same size.
-  static const _liveArea = 20 / 24;
-  static const _minStrokeWidth = 1.5;
-  static const _tail = 0.72;
+  static const _trackWidth = 0.7;
+  static const _segmentWidth = 1.2;
+  static const _segmentSpan = 0.36;
 
-  final Animation<double> turns;
-  final Color color;
+  final Animation<double> position;
+  final Color trackColor;
+  final Color segmentColor;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide;
-    final strokeWidth = math.max(side / 12, _minStrokeWidth);
-    final radius = (side * _liveArea - strokeWidth) / 2;
-    if (radius <= 0) {
-      return;
-    }
-    final ring = Rect.fromCircle(center: Offset.zero, radius: radius);
-    const sweep = _tail * 2 * math.pi;
-    Paint stroke() => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-    canvas.save();
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.drawCircle(Offset.zero, radius, stroke()..color = color.opacity12);
-    canvas.rotate(turns.value * 2 * math.pi);
-    canvas.drawArc(
-      ring,
-      0,
-      sweep,
-      false,
-      stroke()
-        ..shader = SweepGradient(
-          colors: [color.opacity0, color.opacity30, color, color.opacity0],
-          stops: const [0, _tail / 2, _tail, _tail],
-        ).createShader(ring),
+    final midY = size.height / 2;
+    canvas.drawLine(
+      Offset(0, midY),
+      Offset(size.width, midY),
+      Paint()
+        ..color = trackColor
+        ..strokeWidth = _trackWidth,
     );
-    canvas.drawCircle(
-      Offset(math.cos(sweep), math.sin(sweep)) * radius,
-      strokeWidth / 2,
-      Paint()..color = color,
-    );
-    canvas.restore();
+    final segmentLength = size.width * _segmentSpan;
+    final left = (size.width + segmentLength) * position.value - segmentLength;
+    canvas
+      ..save()
+      ..clipRect(Offset.zero & size)
+      ..drawLine(
+        Offset(left, midY),
+        Offset(left + segmentLength, midY),
+        Paint()
+          ..color = segmentColor
+          ..strokeWidth = _segmentWidth,
+      )
+      ..restore();
   }
 
   @override
-  bool shouldRepaint(_CometRingPainter oldDelegate) {
-    return oldDelegate.turns != turns || oldDelegate.color != color;
+  bool shouldRepaint(_LineProgressPainter oldDelegate) {
+    return oldDelegate.position != position ||
+        oldDelegate.trackColor != trackColor ||
+        oldDelegate.segmentColor != segmentColor;
   }
 }

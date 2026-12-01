@@ -290,7 +290,7 @@ class _LogBody extends StatelessWidget {
             style: AppTextStyle.footnote
                 .of(context, emphasized: true)
                 .toJetBrainsMono
-                .copyWith(color: context.colorScheme.onSurface),
+                .copyWith(color: context.haraPalette.ink),
           ),
           TextSpan(text: '\n$_sourceText', style: secondaryStyle),
         ],

@@ -326,10 +326,7 @@ class CoreSwitchCard extends StatelessWidget {
         ),
         if (error != null) ...[
           const SizedBox(height: 6),
-          Text(
-            error,
-            style: HaraText.profileMeta(context, context.colorScheme.error),
-          ),
+          Text(error, style: HaraText.profileMeta(context, palette.error)),
         ],
         const SizedBox(height: 8),
         if (downloading)
@@ -430,7 +427,7 @@ class CoreSwitchCard extends StatelessWidget {
           statusText,
           style: HaraText.statusNode(
             context,
-            statusIsFailure ? context.colorScheme.error : palette.sub,
+            statusIsFailure ? palette.error : palette.sub,
           ),
         ),
         if (statusIsFailure && failureDetail.isNotEmpty) ...[
@@ -687,7 +684,7 @@ class ResetSettingsItem extends ConsumerWidget {
               child: Text(appLocalizations.cancel),
             ),
             TextButton(
-              style: TextButton.styleFrom(foregroundColor: palette.vermilion),
+              style: TextButton.styleFrom(foregroundColor: palette.error),
               onPressed: () => Navigator.of(context).pop(true),
               child: Text(appLocalizations.restoreDefaults),
             ),
