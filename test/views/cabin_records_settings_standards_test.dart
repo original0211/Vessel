@@ -99,56 +99,78 @@ void main() {
       });
     }
 
-    testWidgets('the wide table header and striped rows sit on the card step', (
-      tester,
-    ) async {
-      final container = _container(tester, size: const Size(1200, 800));
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: TestApp(
-            child: Scaffold(
-              body: RecordTableFrame<String>(
-                tableId: 'cabin4-pin',
-                items: const ['one', 'two'],
-                columnsOf: (width) => [
-                  RecordColumn<String>(
-                    const TableColumn('name', 'Name', flex: 1),
-                    cell: (_, item) => RecordCellText(item),
-                  ),
-                ],
-                builder: (context, table, items) => ListView(
-                  children: [
-                    for (final (index, item) in items.indexed)
-                      RecordTableRow(
-                        table: table!,
-                        striped: index.isEven,
-                        cells: table.cellsOf(context, item),
-                      ),
+    testWidgets(
+      'the wide table header stands flat over a hairline and striped rows '
+      'take the palette surface',
+      (tester) async {
+        final container = _container(tester, size: const Size(1200, 800));
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: TestApp(
+              child: Scaffold(
+                body: RecordTableFrame<String>(
+                  tableId: 'cabin4-pin',
+                  items: const ['one', 'two'],
+                  columnsOf: (width) => [
+                    RecordColumn<String>(
+                      const TableColumn('name', 'Name', flex: 1),
+                      cell: (_, item) => RecordCellText(item),
+                    ),
                   ],
+                  builder: (context, table, items) => ListView(
+                    children: [
+                      for (final (index, item) in items.indexed)
+                        RecordTableRow(
+                          table: table!,
+                          striped: index.isEven,
+                          cells: table.cellsOf(context, item),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pump();
-      final context = tester.element(find.byType(RecordTableFrame<String>));
-      final scheme = Theme.of(context).colorScheme;
-      final cardStep = SurfaceLevel.card.colorOf(scheme);
-      final header = tester
-          .widgetList<Material>(find.byType(Material))
-          .where((material) => material.color == cardStep);
-      expect(header, isNotEmpty);
-      final striped = tester
-          .widgetList<DecoratedBox>(find.byType(DecoratedBox))
-          .where(
-            (box) =>
-                box.decoration is ShapeDecoration &&
-                (box.decoration as ShapeDecoration).color == cardStep,
-          );
-      expect(striped, isNotEmpty);
-    });
+        );
+        await tester.pump();
+        final context = tester.element(find.byType(RecordTableFrame<String>));
+        final palette = context.haraPalette;
+        final scheme = Theme.of(context).colorScheme;
+        final cardStep = SurfaceLevel.card.colorOf(scheme);
+        final header = tester
+            .widgetList<Material>(
+              find.descendant(
+                of: find.byType(RecordTableFrame<String>),
+                matching: find.byType(Material),
+              ),
+            )
+            .where((material) => material.color == cardStep);
+        expect(header, isEmpty);
+        expect(
+          find.descendant(
+            of: find.byType(RecordTableFrame<String>),
+            matching: find.byType(HaraHairline),
+          ),
+          findsOneWidget,
+        );
+        final label = tester.widget<Text>(find.text('Name'));
+        expect(label.style?.color, palette.sub);
+        final striped = tester
+            .widgetList<DecoratedBox>(
+              find.descendant(
+                of: find.byType(RecordTableFrame<String>),
+                matching: find.byType(DecoratedBox),
+              ),
+            )
+            .where(
+              (box) =>
+                  box.decoration is ShapeDecoration &&
+                  (box.decoration as ShapeDecoration).color == palette.surface,
+            );
+        expect(striped, isNotEmpty);
+      },
+    );
   });
 
   group('logs (cabin batch 4, #11)', () {

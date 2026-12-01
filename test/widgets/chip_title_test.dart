@@ -1,4 +1,5 @@
 import 'package:kfusion/ui/chip.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/widgets/chip_title.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,7 +93,7 @@ void main() {
   });
 
   group('ExpireChip', () {
-    testWidgets('an unexpired date reads in the variant foreground', (
+    testWidgets('an unexpired date reads in the palette subdued ink', (
       tester,
     ) async {
       await pumpTitle(tester, ChipTitle(title: 'Alpha', expire: future));
@@ -103,7 +104,7 @@ void main() {
           matching: find.byType(Text),
         ),
       );
-      expect(text.style?.color, Theme.of(context).colorScheme.onSurfaceVariant);
+      expect(text.style?.color, context.haraPalette.sub);
     });
 
     testWidgets('an expired date reads in the error foreground', (
@@ -117,7 +118,7 @@ void main() {
           matching: find.byType(Text),
         ),
       );
-      expect(text.style?.color, Theme.of(context).colorScheme.error);
+      expect(text.style?.color, context.haraPalette.error);
     });
 
     testWidgets('widthOf matches the rendered chip width', (tester) async {

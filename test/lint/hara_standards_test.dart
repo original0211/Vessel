@@ -21,16 +21,25 @@ const aSurfaces = <String>[
   'lib/views/dashboard/hara_dashboard.dart',
   'lib/views/proxies/hara_proxies.dart',
   'lib/views/proxies/setting.dart',
+  'lib/views/proxies/card.dart',
   'lib/views/profiles/hara_profiles.dart',
   'lib/views/profiles/singbox_degradations.dart',
   'lib/views/profiles/universal_import.dart',
   'lib/views/profiles/add.dart',
+  'lib/views/profiles/edit.dart',
+  'lib/views/profiles/preview.dart',
   'lib/views/tools.dart',
   'lib/views/config/general.dart',
   'lib/views/config/on_demand.dart',
   'lib/views/config/network.dart',
   'lib/views/config/dns.dart',
   'lib/views/config/override.dart',
+  'lib/views/config/tun.dart',
+  'lib/widgets/config_item.dart',
+  'lib/widgets/edit_view.dart',
+  'lib/widgets/input.dart',
+  'lib/widgets/chip_title.dart',
+  'lib/widgets/record_table.dart',
   'lib/views/resources.dart',
   'lib/views/logs.dart',
   'lib/views/developer.dart',
@@ -378,6 +387,34 @@ void main() {
       }
       final source = read('lib/ui/surface.dart');
       expect(source.contains('colorScheme.primary'), isFalse);
+    });
+
+    test('no Material switch stands on the A surfaces', () {
+      final offenders = <String>[];
+      for (final path in aSurfaces) {
+        if (RegExp(r'\bSwitch\(').hasMatch(read(path))) {
+          offenders.add(path);
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('the record table and the title chips read the palette', () {
+      final table = read('lib/widgets/record_table.dart');
+      expect(table, contains('HaraHairline'));
+      expect(table, contains('context.haraPalette'));
+      expect(table.contains('raisedSurfaceLevel'), isFalse);
+      final chips = read('lib/widgets/chip_title.dart');
+      expect(chips, contains('palette.error'));
+      expect(chips, contains('palette.surface'));
+      expect(chips.contains('raisedSurfaceLevel'), isFalse);
+    });
+
+    // Caption glyphs replicate the Segoe Fluent icons: a one-pixel stroke.
+    test('the caption glyph keeps its one-pixel stroke', () {
+      final source = read('lib/ui/icons/caption_icon.dart');
+      expect(source, contains('strokeWidth = 1'));
+      expect(source.contains('Glyph.strokeWidth'), isFalse);
     });
 
     // Dialogs and the navigation bar stand on the palette surface step.

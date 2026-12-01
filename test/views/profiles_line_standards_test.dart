@@ -39,22 +39,19 @@ void main() {
     testWidgets('an unexpired date reads neutral', (tester) async {
       await pumpChip(tester, DateTime.now().add(const Duration(days: 30)));
       final context = tester.element(find.byType(ExpireChip));
-      final colorScheme = Theme.of(context).colorScheme;
       final colors = chipColors(tester);
-      expect(
-        colors.background,
-        context.raisedSurfaceLevel.colorOf(colorScheme),
-      );
-      expect(colors.foreground, colorScheme.onSurfaceVariant);
+      expect(colors.background, context.haraPalette.surface);
+      expect(colors.foreground, context.haraPalette.sub);
     });
 
-    testWidgets('an expired date keeps the error colors', (tester) async {
+    testWidgets('an expired date reads error in the text alone', (
+      tester,
+    ) async {
       await pumpChip(tester, DateTime.now().subtract(const Duration(days: 1)));
       final context = tester.element(find.byType(ExpireChip));
-      final colorScheme = Theme.of(context).colorScheme;
       final colors = chipColors(tester);
-      expect(colors.background, colorScheme.error.opacity15);
-      expect(colors.foreground, colorScheme.error);
+      expect(colors.background, context.haraPalette.surface);
+      expect(colors.foreground, context.haraPalette.error);
     });
   });
 
