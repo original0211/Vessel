@@ -413,7 +413,8 @@ void main() {
     // Caption glyphs replicate the Segoe Fluent icons: a one-pixel stroke.
     test('the caption glyph keeps its one-pixel stroke', () {
       final source = read('lib/ui/icons/caption_icon.dart');
-      expect(source, contains('strokeWidth = 1'));
+      final stroke = RegExp(r'strokeWidth = ([0-9.]+)').firstMatch(source);
+      expect(stroke?.group(1), '1');
       expect(source.contains('Glyph.strokeWidth'), isFalse);
     });
 
