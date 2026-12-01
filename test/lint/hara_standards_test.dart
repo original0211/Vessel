@@ -2,15 +2,16 @@
 // grows with each batch; the rules do not soften: radii come only from the
 // A aliases, no shadows or gradients, color literals live only in the
 // token layer, the vermilion is consumed only through HaraDot in the
-// whitelisted files, through the mark's point in disc_motif, and as the
-// to-do word of the on-demand authorize label, and the disc mark geometry
-// has exactly one home.
+// whitelisted files and through the mark's point in disc_motif, the error
+// red is read only from the palette, and the disc mark geometry has
+// exactly one home.
 import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/ui/disc_motif.dart';
 import 'package:kfusion/ui/hara.dart';
+import 'package:kfusion/ui/shape.dart';
 import 'package:kfusion/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -73,7 +74,8 @@ void main() {
         }
         for (final match in RegExp(r'AppShape\.\w+').allMatches(source)) {
           if (match.group(0) != 'AppShape.hara' &&
-              match.group(0) != 'AppShape.circle') {
+              match.group(0) != 'AppShape.circle' &&
+              match.group(0) != 'AppShape.button') {
             offenders.add('$path: ${match.group(0)}');
           }
         }
@@ -112,22 +114,58 @@ void main() {
     });
 
     test('the vermilion is read only in the token layer and the mark', () {
-      // Named exceptions: the on-demand page's authorize label
-      // (2026-11-01) and the general page's restore-defaults word
-      // (2026-11-02) read the vermilion as a word, never as a fill and
-      // never as the current mark; the word is text, not the point.
-      const vermilionTextExceptions = {
-        'lib/views/config/on_demand.dart',
-        'lib/views/config/general.dart',
-      };
       final offenders = <String>[];
       for (final file in libFiles()) {
         if (file.path.endsWith(tokenLayer)) continue;
         if (file.path.endsWith('lib/ui/disc_motif.dart')) continue;
-        if (vermilionTextExceptions.any((path) => file.path.endsWith(path))) {
-          continue;
-        }
         if (file.readAsStringSync().contains('.vermilion')) {
+          offenders.add(file.path);
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('the error red keeps its settled values in both themes', () {
+      expect(HaraPalette.light.error, const Color(0xFFBA1A1A));
+      expect(HaraPalette.dark.error, const Color(0xFFFFB4AB));
+      expect(
+        HaraPalette.of(Brightness.dark, pureBlack: true).error,
+        const Color(0xFFFFB4AB),
+      );
+    });
+
+    test('the A surfaces read no seeded color scheme', () {
+      final offenders = <String>[];
+      for (final path in aSurfaces) {
+        if (read(path).contains('colorScheme')) {
+          offenders.add(path);
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('loading is a line on a track, never a gradient ring', () {
+      final loading = read('lib/ui/loading.dart');
+      for (final token in const [
+        'SweepGradient',
+        'CircularProgressIndicator',
+        'drawArc',
+        'drawCircle',
+      ]) {
+        expect(
+          loading.contains(token),
+          isFalse,
+          reason: 'loading.dart: $token',
+        );
+      }
+      const sweepWhitelist = {
+        'lib/pages/scan.dart',
+        'lib/ui/liquid_glass.dart',
+      };
+      final offenders = <String>[];
+      for (final file in libFiles()) {
+        if (sweepWhitelist.contains(file.path)) continue;
+        if (file.readAsStringSync().contains('SweepGradient')) {
           offenders.add(file.path);
         }
       }
@@ -230,14 +268,32 @@ void main() {
     });
 
     // The button layers are shared themes too: held by this pin, not aSurfaces.
-    test('the button layers keep the square corner', () {
+    test('the button layers keep the 2 dp button corner', () {
+      expect(AppCorner.button, 2.0);
       final shape = read('lib/ui/shape.dart');
       expect(
         shape.contains('_pillButton'),
         isFalse,
         reason: 'shape.dart: _pillButton',
       );
-      expect(shape, contains('_squareButton'));
+      expect(shape, contains('_buttonShape'));
+      const buttonShapeWhitelist = {
+        'lib/ui/shape.dart',
+        'lib/ui/button.dart',
+        'lib/ui/dialog.dart',
+        'lib/views/config/on_demand.dart',
+      };
+      final consumers = <String>{};
+      for (final file in libFiles()) {
+        if (file.readAsStringSync().contains('AppShape.button')) {
+          consumers.add(file.path);
+        }
+      }
+      expect(
+        consumers,
+        buttonShapeWhitelist,
+        reason: 'AppShape.button may live only in the button components',
+      );
       for (final file in const [
         'lib/ui/button.dart',
         'lib/ui/scaffold.dart',

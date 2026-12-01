@@ -16,7 +16,7 @@ import '../helpers/test_app.dart';
 
 // Pins for the settings reset (SETTINGS-RESET): the entry row at the foot
 // of the general page, the confirmation and its three named points, the
-// vermilion confirm word, both exits of the dialog, and reachability of
+// error-red confirm word, both exits of the dialog, and reachability of
 // the row through the settings search index.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -111,8 +111,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the confirm word is vermilion and confirming restores '
-      'the defaults', (tester) async {
+  testWidgets('the confirm word takes the error red and confirming '
+      'restores the defaults', (tester) async {
     final container = await pumpGeneral(tester);
     dirtyAppSettings(container);
     final l10n = currentAppLocalizations;
@@ -124,7 +124,7 @@ void main() {
     );
     expect(
       confirm.style?.foregroundColor?.resolve(const {}),
-      const Color(0xFF7F0019),
+      const Color(0xFFBA1A1A),
     );
     await tester.tap(find.text(l10n.restoreDefaults));
     await tester.pumpAndSettle();

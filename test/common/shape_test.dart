@@ -15,13 +15,14 @@ void main() {
     expect(AppCorner.floating, 26, reason: 'dock, dialog and menu');
     expect(AppCorner.md, 16, reason: 'block');
     expect(AppCorner.sm, 8, reason: 'small mark or chip');
+    expect(AppCorner.button, 2, reason: 'button');
     expect(AppShape.xl.borderRadius, AppRadius.xl);
     expect(AppShape.floating.borderRadius, AppRadius.floating);
     expect(AppShape.md.borderRadius, AppRadius.md);
     expect(AppShape.sm.borderRadius, AppRadius.sm);
   });
 
-  testWidgets('buttons take the square corner, not the capsule', (
+  testWidgets('buttons take the 2 dp button corner, not the capsule', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -58,14 +59,14 @@ void main() {
         isA<RoundedSuperellipseBorder>().having(
           (shape) => shape.borderRadius,
           'borderRadius',
-          AppRadius.hara,
+          AppRadius.button,
         ),
         reason: '$type',
       );
     }
   });
 
-  testWidgets('bar buttons and their shared fills take the square corner', (
+  testWidgets('bar buttons and their shared fills take the button corner', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -101,7 +102,7 @@ void main() {
         isA<RoundedSuperellipseBorder>().having(
           (shape) => shape.borderRadius,
           'borderRadius',
-          AppRadius.hara,
+          AppRadius.button,
         ),
         reason: '$type',
       );
@@ -121,7 +122,7 @@ void main() {
         isA<RoundedSuperellipseBorder>().having(
           (shape) => shape.borderRadius,
           'borderRadius',
-          AppRadius.hara,
+          AppRadius.button,
         ),
         reason: '$host',
       );

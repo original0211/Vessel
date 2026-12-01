@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/models/models.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/views/views.dart';
 
 import '../helpers/test_app.dart';
@@ -48,7 +49,7 @@ void main() {
     final context = tester.element(find.byType(LogItem));
     final colorScheme = Theme.of(context).colorScheme;
     final proxy = spanWithText(tester, 'NodeA');
-    expect(proxy.style!.color, colorScheme.onSurface);
+    expect(proxy.style!.color, context.haraPalette.ink);
     expect(proxy.style!.color, isNot(colorScheme.primary));
   });
 

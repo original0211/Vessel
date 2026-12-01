@@ -196,9 +196,8 @@ void main() {
     expect(find.bySemanticsLabel('Tap to authorize'), findsNothing);
   });
 
-  testWidgets('the authorize button is square with an invitation fill', (
-    tester,
-  ) async {
+  testWidgets('the authorize button takes the button corner with an '
+      'invitation fill', (tester) async {
     await pumpView(
       tester,
       permission: WifiSsidPermission.denied,
@@ -207,7 +206,7 @@ void main() {
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Tap to authorize'),
     );
-    expect(button.style?.shape?.resolve(<WidgetState>{}), AppShape.hara);
+    expect(button.style?.shape?.resolve(<WidgetState>{}), AppShape.button);
     expect(
       button.style?.backgroundColor?.resolve(<WidgetState>{}),
       isNotNull,
@@ -215,7 +214,7 @@ void main() {
     );
   });
 
-  testWidgets('the invitation button reads vermilion on the field', (
+  testWidgets('the invitation button reads the error red on the field', (
     tester,
   ) async {
     await pumpView(
@@ -237,12 +236,14 @@ void main() {
     );
     expect(
       button.style?.foregroundColor?.resolve(<WidgetState>{}),
-      palette.vermilion,
-      reason: 'the pending state is vermilion text, never a tinted fill',
+      palette.error,
+      reason: 'the pending state is error-red text, never a tinted fill',
     );
   });
 
-  testWidgets('the authorized button is square on the field', (tester) async {
+  testWidgets('the authorized button takes the button corner on the field', (
+    tester,
+  ) async {
     await pumpView(
       tester,
       permission: WifiSsidPermission.granted,
@@ -255,7 +256,7 @@ void main() {
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Authorized'),
     );
-    expect(button.style?.shape?.resolve(<WidgetState>{}), AppShape.hara);
+    expect(button.style?.shape?.resolve(<WidgetState>{}), AppShape.button);
     expect(
       button.style?.backgroundColor?.resolve(<WidgetState>{}),
       palette.bg,

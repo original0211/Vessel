@@ -131,7 +131,7 @@ void main() {
       expect(find.byType(ErrorBanner), findsNothing);
       final context = tester.element(find.byType(UniversalImportView));
       final errorText = tester.widget<Text>(find.textContaining('未解析出任何节点'));
-      expect(errorText.style?.color, Theme.of(context).colorScheme.error);
+      expect(errorText.style?.color, context.haraPalette.error);
     });
 
     testWidgets('a parsed paste reports its nodes and enables confirm', (

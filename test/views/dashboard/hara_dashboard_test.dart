@@ -226,7 +226,7 @@ void main() {
 
     final status = tester.widget<Text>(find.text('Connection failed'));
     final context = tester.element(find.text('Connection failed'));
-    expect(status.style!.color, Theme.of(context).colorScheme.error);
+    expect(status.style!.color, context.haraPalette.error);
     expect(find.text('Check failed'), findsOneWidget);
     expect(find.byType(HaraDot), findsNothing);
     expect(tester.widget<DiscRingMotif>(_ring()).lit, isFalse);

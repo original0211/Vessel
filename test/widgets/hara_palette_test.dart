@@ -19,6 +19,7 @@ void main() {
     expect(black.sub, HaraPalette.dark.sub);
     expect(black.dim, HaraPalette.dark.dim);
     expect(black.vermilion, HaraPalette.dark.vermilion);
+    expect(black.error, HaraPalette.dark.error);
     expect(black, isNot(HaraPalette.dark));
   });
 
@@ -34,6 +35,7 @@ void main() {
     expect(changed.sub, HaraPalette.light.sub);
     expect(changed.dim, HaraPalette.light.dim);
     expect(changed.vermilion, HaraPalette.light.vermilion);
+    expect(changed.error, HaraPalette.light.error);
     expect(HaraPalette.light.copyWith(), HaraPalette.light);
   });
 
@@ -47,6 +49,7 @@ void main() {
       dim: base.dim,
       line: base.line,
       vermilion: base.vermilion,
+      error: base.error,
     );
     expect(rebuilt, base);
     expect(rebuilt.hashCode, base.hashCode);
@@ -60,6 +63,7 @@ void main() {
       Color? dim,
       Color? line,
       Color? vermilion,
+      Color? error,
     }) => HaraPalette(
       bg: bg ?? base.bg,
       surface: surface ?? base.surface,
@@ -68,6 +72,7 @@ void main() {
       dim: dim ?? base.dim,
       line: line ?? base.line,
       vermilion: vermilion ?? base.vermilion,
+      error: error ?? base.error,
     );
     for (final changed in [
       variant(bg: off),
@@ -77,6 +82,7 @@ void main() {
       variant(dim: off),
       variant(line: off),
       variant(vermilion: off),
+      variant(error: off),
     ]) {
       expect(changed, isNot(base));
     }
