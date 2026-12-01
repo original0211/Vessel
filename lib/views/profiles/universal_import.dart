@@ -7,6 +7,7 @@ import 'package:kfusion/common/common.dart';
 import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/features/config_hub/config_hub.dart';
 import 'package:kfusion/features/form/form.dart';
+import 'package:kfusion/l10n/l10n.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/providers/providers.dart';
 import 'package:kfusion/state.dart';
@@ -30,7 +31,9 @@ class UniversalImportView extends ConsumerStatefulWidget {
 class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
   final _urlController = TextEditingController();
   final _pasteController = TextEditingController();
-  final _labelController = TextEditingController(text: 'Vessel 导入');
+  final _labelController = TextEditingController();
+
+  AppLocalizations get _l10n => context.appLocalizations;
   var _templateId = kfusionDefaultTemplate.id;
   IrParseResult? _preview;
   ConfigFormat? _format;
@@ -55,11 +58,11 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
         _format = detectFormat(content);
         _preview = parseConfig(content);
         if (_preview!.profile.nodes.isEmpty) {
-          _error = '未解析出任何节点，请检查内容格式。';
+          _error = _l10n.universalImportNoNodes;
         }
       } catch (e) {
         _preview = null;
-        _error = '无法解析：${compactError(e)}';
+        _error = _l10n.universalImportParseFailed(compactError(e));
       }
     });
   }
@@ -67,7 +70,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
   Future<void> _loadFromUrl() async {
     final url = _urlController.text.trim();
     if (url.isEmpty) {
-      setState(() => _error = '请先填写订阅链接。');
+      setState(() => _error = _l10n.universalImportUrlEmpty);
       return;
     }
     setState(() => _busy = true);
@@ -78,7 +81,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
     } catch (e) {
       setState(() {
         _preview = null;
-        _error = '订阅下载失败：${compactError(e)}';
+        _error = _l10n.universalImportDownloadFailed(compactError(e));
       });
     } finally {
       setState(() => _busy = false);
@@ -94,35 +97,38 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
     } catch (e) {
       setState(() {
         _preview = null;
-        _error = '文件读取失败：${compactError(e)}';
+        _error = _l10n.universalImportFileReadFailed(compactError(e));
       });
     }
   }
 
   String _previewText(IrParseResult preview) {
+    final separator = _l10n.universalImportListSeparator;
     final unsupported = preview.unsupported.isEmpty
         ? ''
-        : '，不支持：${preview.unsupported.join('、')}';
+        : _l10n.universalImportUnsupportedSuffix(
+            preview.unsupported.join(separator),
+          );
     final skipped = preview.skipped.isEmpty
         ? ''
-        : '，跳过：${preview.skipped.join('、')}';
+        : _l10n.universalImportSkippedSuffix(preview.skipped.join(separator));
     final native = _format == ConfigFormat.singbox
-        ? '；原生配置将原样保存，不做转换，路由模板不适用'
+        ? _l10n.universalImportNativeNote
         : '';
-    return '检测到：${_format?.name ?? ''}，'
-        '${preview.profile.nodes.length} 个节点$unsupported$skipped$native';
+    return '${_l10n.universalImportDetected(_format?.name ?? '', preview.profile.nodes.length)}'
+        '$unsupported$skipped$native';
   }
 
   Future<void> _confirm() async {
     final preview = _preview;
     if (preview == null || preview.profile.nodes.isEmpty) {
-      setState(() => _error = '没有可导入的节点。');
+      setState(() => _error = _l10n.universalImportNoNodesToImport);
       return;
     }
     setState(() => _busy = true);
     try {
       final label = _labelController.text.trim().isEmpty
-          ? 'Vessel 导入'
+          ? _l10n.universalImportDefaultLabel
           : _labelController.text.trim();
       final Profile saved;
       if (_format == ConfigFormat.singbox) {
@@ -164,7 +170,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
         }
       }
     } catch (e) {
-      setState(() => _error = '导入失败：${compactError(e)}');
+      setState(() => _error = _l10n.universalImportFailed(compactError(e)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -186,13 +192,17 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
       if (!mounted) return;
       setState(() {
         _exportMessage = uri == null
-            ? '已取消导出。'
-            : 'sing-box 配置已保存到 $uri'
-                  '${rendered.unsupported.isEmpty ? '' : '，未翻译：${rendered.unsupported.join('、')}'}';
+            ? _l10n.universalImportExportCancelled
+            : '${_l10n.universalImportExportSaved(uri)}'
+                  '${rendered.unsupported.isEmpty ? '' : _l10n.universalImportUntranslatedSuffix(rendered.unsupported.join(_l10n.universalImportListSeparator))}';
       });
     } catch (e) {
       if (mounted) {
-        setState(() => _exportMessage = '导出失败：${compactError(e)}');
+        setState(
+          () => _exportMessage = _l10n.universalImportExportFailed(
+            compactError(e),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -202,13 +212,14 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
   @override
   Widget build(BuildContext context) {
     final palette = context.haraPalette;
+    final l10n = context.appLocalizations;
     final preview = _preview;
     final currentTemplate = routingTemplates.firstWhere(
       (template) => template.id == _templateId,
       orElse: () => kfusionDefaultTemplate,
     );
     return CommonScaffold(
-      title: '万能导入',
+      title: l10n.universalImportTitle,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final side = math.max(
@@ -220,10 +231,13 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               horizontal: side,
             ).copyWith(top: context.contentTopPadding, bottom: 16),
             children: [
-              Text('万能导入', style: HaraText.pageTitle(context, palette.ink)),
+              Text(
+                l10n.universalImportTitle,
+                style: HaraText.pageTitle(context, palette.ink),
+              ),
               const SizedBox(height: 6),
               Text(
-                'Clash / sing-box / 分享链接 / 订阅，一次导入',
+                l10n.universalImportSubtitle,
                 style: HaraText.statusNode(context, palette.sub),
               ),
               if (_error != null) ...[
@@ -237,9 +251,9 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               _HaraSection(
                 rows: [
                   _HaraSourceRow(
-                    title: '从订阅链接导入',
-                    subtitle: '支持 Clash / sing-box / 分享链接',
-                    actionLabel: '下载并解析',
+                    title: l10n.universalImportFromUrl,
+                    subtitle: l10n.universalImportFromUrlDesc,
+                    actionLabel: l10n.universalImportDownloadParse,
                     onTap: _busy ? null : _loadFromUrl,
                   ),
                   _HaraWell(
@@ -261,9 +275,9 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               _HaraSection(
                 rows: [
                   _HaraSourceRow(
-                    title: '从文件导入',
-                    subtitle: 'Clash YAML / sing-box JSON / 链接文本',
-                    actionLabel: '选择文件',
+                    title: l10n.universalImportFromFile,
+                    subtitle: l10n.universalImportFromFileDesc,
+                    actionLabel: l10n.universalImportPickFile,
                     onTap: _busy ? null : _loadFromFile,
                   ),
                 ],
@@ -272,9 +286,9 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               _HaraSection(
                 rows: [
                   _HaraSourceRow(
-                    title: '解析粘贴的文本',
-                    subtitle: '粘贴内容后点「解析文本」',
-                    actionLabel: '解析文本',
+                    title: l10n.universalImportFromPaste,
+                    subtitle: l10n.universalImportFromPasteDesc,
+                    actionLabel: l10n.universalImportParseText,
                     onTap: _busy
                         ? null
                         : () => _showPreview(_pasteController.text),
@@ -288,7 +302,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                       style: HaraText.payload(context, palette.ink),
                       decoration: InputDecoration.collapsed(
                         border: const NoInputBorder(),
-                        hintText: '粘贴配置文本…',
+                        hintText: l10n.universalImportPasteHint,
                         hintStyle: HaraText.payload(context, palette.dim),
                       ),
                     ),
@@ -299,14 +313,14 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               _HaraSection(
                 rows: [
                   _HaraFieldRow(
-                    title: '配置名称',
+                    title: l10n.universalImportNameLabel,
                     child: FormRowTextField(
                       controller: _labelController,
-                      hintText: 'Vessel 导入',
+                      hintText: l10n.universalImportDefaultLabel,
                     ),
                   ),
                   _HaraFieldRow(
-                    title: '路由模板',
+                    title: l10n.universalImportTemplateLabel,
                     child: CommonPopupBox(
                       targetBuilder: (open) => InkWell(
                         customBorder: AppShape.hara,
@@ -345,7 +359,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               if (preview != null) ...[
                 const SizedBox(height: HaraSpace.groupGap),
                 _HaraSection(
-                  title: '解析结果',
+                  title: l10n.universalImportPreviewTitle,
                   rows: [
                     _HaraWell(
                       child: Text(
@@ -366,26 +380,29 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                 if (system.isAndroid) ...[
                   const SizedBox(height: 12),
                   Text(
-                    'Android 由 sing-box VPN 运行时接管（真机待验）。',
+                    l10n.universalImportAndroidNote,
                     style: HaraText.profileMeta(context, palette.dim),
                   ),
                 ],
                 const SizedBox(height: 30),
                 _HaraPrimaryAction(
-                  label: '确认导入',
+                  label: l10n.universalImportConfirm,
                   onTap: _busy ? null : _confirm,
                 ),
                 const SizedBox(height: 18),
                 _HaraTextAction(
-                  label: '导出 sing-box 配置',
+                  label: l10n.universalImportExportSingBox,
                   onTap: _busy ? null : _exportSingBox,
                 ),
               ] else ...[
                 const SizedBox(height: 30),
-                Text('确认导入', style: HaraText.action(context, palette.dim)),
+                Text(
+                  l10n.universalImportConfirm,
+                  style: HaraText.action(context, palette.dim),
+                ),
                 const SizedBox(height: 8),
                 Text(
-                  '解析成功后可在此确认导入',
+                  l10n.universalImportConfirmHint,
                   style: HaraText.profileMeta(context, palette.dim),
                 ),
               ],

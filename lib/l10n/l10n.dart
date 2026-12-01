@@ -6598,6 +6598,426 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Universal import`
+  String get universalImportTitle {
+    return Intl.message(
+      'Universal import',
+      name: 'universalImportTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clash / sing-box / share links / subscriptions, all in one import`
+  String get universalImportSubtitle {
+    return Intl.message(
+      'Clash / sing-box / share links / subscriptions, all in one import',
+      name: 'universalImportSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import from subscription URL`
+  String get universalImportFromUrl {
+    return Intl.message(
+      'Import from subscription URL',
+      name: 'universalImportFromUrl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Supports Clash / sing-box / share links`
+  String get universalImportFromUrlDesc {
+    return Intl.message(
+      'Supports Clash / sing-box / share links',
+      name: 'universalImportFromUrlDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download and parse`
+  String get universalImportDownloadParse {
+    return Intl.message(
+      'Download and parse',
+      name: 'universalImportDownloadParse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import from file`
+  String get universalImportFromFile {
+    return Intl.message(
+      'Import from file',
+      name: 'universalImportFromFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clash YAML / sing-box JSON / link text`
+  String get universalImportFromFileDesc {
+    return Intl.message(
+      'Clash YAML / sing-box JSON / link text',
+      name: 'universalImportFromFileDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose a file`
+  String get universalImportPickFile {
+    return Intl.message(
+      'Choose a file',
+      name: 'universalImportPickFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Parse pasted text`
+  String get universalImportFromPaste {
+    return Intl.message(
+      'Parse pasted text',
+      name: 'universalImportFromPaste',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paste the content, then tap “Parse text”`
+  String get universalImportFromPasteDesc {
+    return Intl.message(
+      'Paste the content, then tap “Parse text”',
+      name: 'universalImportFromPasteDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Parse text`
+  String get universalImportParseText {
+    return Intl.message(
+      'Parse text',
+      name: 'universalImportParseText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paste configuration text…`
+  String get universalImportPasteHint {
+    return Intl.message(
+      'Paste configuration text…',
+      name: 'universalImportPasteHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile name`
+  String get universalImportNameLabel {
+    return Intl.message(
+      'Profile name',
+      name: 'universalImportNameLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vessel import`
+  String get universalImportDefaultLabel {
+    return Intl.message(
+      'Vessel import',
+      name: 'universalImportDefaultLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Routing template`
+  String get universalImportTemplateLabel {
+    return Intl.message(
+      'Routing template',
+      name: 'universalImportTemplateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Parse result`
+  String get universalImportPreviewTitle {
+    return Intl.message(
+      'Parse result',
+      name: 'universalImportPreviewTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On Android, the sing-box VPN runtime takes over.`
+  String get universalImportAndroidNote {
+    return Intl.message(
+      'On Android, the sing-box VPN runtime takes over.',
+      name: 'universalImportAndroidNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm import`
+  String get universalImportConfirm {
+    return Intl.message(
+      'Confirm import',
+      name: 'universalImportConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export sing-box configuration`
+  String get universalImportExportSingBox {
+    return Intl.message(
+      'Export sing-box configuration',
+      name: 'universalImportExportSingBox',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `After a successful parse, confirm the import here.`
+  String get universalImportConfirmHint {
+    return Intl.message(
+      'After a successful parse, confirm the import here.',
+      name: 'universalImportConfirmHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No nodes could be parsed. Check the content format.`
+  String get universalImportNoNodes {
+    return Intl.message(
+      'No nodes could be parsed. Check the content format.',
+      name: 'universalImportNoNodes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not parse: {error}`
+  String universalImportParseFailed(Object error) {
+    return Intl.message(
+      'Could not parse: $error',
+      name: 'universalImportParseFailed',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Enter a subscription URL first.`
+  String get universalImportUrlEmpty {
+    return Intl.message(
+      'Enter a subscription URL first.',
+      name: 'universalImportUrlEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscription download failed: {error}`
+  String universalImportDownloadFailed(Object error) {
+    return Intl.message(
+      'Subscription download failed: $error',
+      name: 'universalImportDownloadFailed',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Could not read the file: {error}`
+  String universalImportFileReadFailed(Object error) {
+    return Intl.message(
+      'Could not read the file: $error',
+      name: 'universalImportFileReadFailed',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `There are no nodes to import.`
+  String get universalImportNoNodesToImport {
+    return Intl.message(
+      'There are no nodes to import.',
+      name: 'universalImportNoNodesToImport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import failed: {error}`
+  String universalImportFailed(Object error) {
+    return Intl.message(
+      'Import failed: $error',
+      name: 'universalImportFailed',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Export failed: {error}`
+  String universalImportExportFailed(Object error) {
+    return Intl.message(
+      'Export failed: $error',
+      name: 'universalImportExportFailed',
+      desc: '',
+      args: [error],
+    );
+  }
+
+  /// `Detected: {format}, {count} node(s)`
+  String universalImportDetected(Object format, Object count) {
+    return Intl.message(
+      'Detected: $format, $count node(s)',
+      name: 'universalImportDetected',
+      desc: '',
+      args: [format, count],
+    );
+  }
+
+  /// `, unsupported: {items}`
+  String universalImportUnsupportedSuffix(Object items) {
+    return Intl.message(
+      ', unsupported: $items',
+      name: 'universalImportUnsupportedSuffix',
+      desc: '',
+      args: [items],
+    );
+  }
+
+  /// `, skipped: {items}`
+  String universalImportSkippedSuffix(Object items) {
+    return Intl.message(
+      ', skipped: $items',
+      name: 'universalImportSkippedSuffix',
+      desc: '',
+      args: [items],
+    );
+  }
+
+  /// `; native configurations are saved as-is, without conversion, and routing templates do not apply`
+  String get universalImportNativeNote {
+    return Intl.message(
+      '; native configurations are saved as-is, without conversion, and routing templates do not apply',
+      name: 'universalImportNativeNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `, `
+  String get universalImportListSeparator {
+    return Intl.message(
+      ', ',
+      name: 'universalImportListSeparator',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Export cancelled.`
+  String get universalImportExportCancelled {
+    return Intl.message(
+      'Export cancelled.',
+      name: 'universalImportExportCancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sing-box configuration saved to {uri}`
+  String universalImportExportSaved(Object uri) {
+    return Intl.message(
+      'sing-box configuration saved to $uri',
+      name: 'universalImportExportSaved',
+      desc: '',
+      args: [uri],
+    );
+  }
+
+  /// `, not translated: {items}`
+  String universalImportUntranslatedSuffix(Object items) {
+    return Intl.message(
+      ', not translated: $items',
+      name: 'universalImportUntranslatedSuffix',
+      desc: '',
+      args: [items],
+    );
+  }
+
+  /// `Android sing-box VPN runtime`
+  String get androidSingBoxRuntimeStatus {
+    return Intl.message(
+      'Android sing-box VPN runtime',
+      name: 'androidSingBoxRuntimeStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Binary: {path}`
+  String binaryPathLabel(Object path) {
+    return Intl.message(
+      'Binary: $path',
+      name: 'binaryPathLabel',
+      desc: '',
+      args: [path],
+    );
+  }
+
+  /// `Downloading sing-box…`
+  String get downloadingSingBox {
+    return Intl.message(
+      'Downloading sing-box…',
+      name: 'downloadingSingBox',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{base} (via {route})`
+  String downloadViaRoute(Object base, Object route) {
+    return Intl.message(
+      '$base (via $route)',
+      name: 'downloadViaRoute',
+      desc: '',
+      args: [base, route],
+    );
+  }
+
+  /// `Running core`
+  String get runningCore {
+    return Intl.message(
+      'Running core',
+      name: 'runningCore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No profile selected`
+  String get noProfileSelected {
+    return Intl.message(
+      'No profile selected',
+      name: 'noProfileSelected',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

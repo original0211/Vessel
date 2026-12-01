@@ -213,8 +213,11 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
     } else if (switching && status.switchStage != null) {
       statusText = coreSwitchStageText(l10n, status);
     } else {
+      // The Android branch text is pending real-device verification.
       statusText = status.message.isEmpty
-          ? (system.isAndroid ? 'Android sing-box VPN 运行时（真机待验）' : '未运行')
+          ? (system.isAndroid
+                ? l10n.androidSingBoxRuntimeStatus
+                : l10n.notRunning)
           : status.message;
     }
     final mihomoRunning = ref.watch(isStartProvider);
@@ -227,7 +230,7 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
           ? null
           : (binary == _managedPath
                 ? l10n.singBoxManagedBinary(singBoxPinnedVersion, binary)
-                : '二进制：$binary'),
+                : l10n.binaryPathLabel(binary)),
       downloading: _downloading,
       progress: _progress,
       downloadRoute: _downloadRoute,
@@ -402,10 +405,10 @@ class CoreSwitchCard extends StatelessWidget {
   String _downloadingText() {
     final percent = progress;
     final base = percent == null
-        ? '正在下载 sing-box…'
+        ? localizations.downloadingSingBox
         : localizations.singBoxDownloading((percent * 100).round());
     final route = downloadRoute;
-    return route == null ? base : '$base（经$route）';
+    return route == null ? base : localizations.downloadViaRoute(base, route);
   }
 
   @override
@@ -557,8 +560,9 @@ class CurrentProfileCoreKindItem extends ConsumerWidget {
         ? null
         : ref.watch(coreKindsProvider).value?[profile.id];
     return HaraOptionsRow<CoreKind>(
-      label: '运行核心',
-      subtitle: profile?.realLabel ?? '未选择配置',
+      label: context.appLocalizations.runningCore,
+      subtitle:
+          profile?.realLabel ?? context.appLocalizations.noProfileSelected,
       options: CoreKind.values,
       value: kind ?? CoreKind.mihomo,
       textBuilder: (option) => option.value,

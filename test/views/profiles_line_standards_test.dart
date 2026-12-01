@@ -73,7 +73,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const TestApp(child: UniversalImportView()),
+          child: const TestApp(
+            locale: Locale('zh', 'CN'),
+            child: UniversalImportView(),
+          ),
         ),
       );
       await tester.pumpAndSettle();
