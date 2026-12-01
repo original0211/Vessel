@@ -30,7 +30,6 @@ export 'keyboard.dart';
 export 'keyboard_inset_hold.dart';
 export 'keyed_animated_list.dart';
 export 'l10n.dart';
-export 'line_chart.dart';
 export 'liquid_glass.dart';
 export 'list.dart';
 export 'loading.dart';
