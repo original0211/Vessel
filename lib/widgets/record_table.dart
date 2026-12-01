@@ -286,46 +286,53 @@ class _RecordTableHeader<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
+    final palette = context.haraPalette;
     final height =
         MediaQuery.textScalerOf(context).scale(_recordHeaderLineHeight) +
         _recordRowPadding * 2;
     final labelStyle = AppTextStyle.caption1.of(context, emphasized: true);
     final style = labelStyle.copyWith(
-      color: colorScheme.onSurfaceVariant,
+      color: palette.sub,
       height: _recordHeaderLineHeight / labelStyle.fontSize!,
     );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: _recordTableMargin),
       child: Material(
-        color: context.raisedSurfaceLevel.colorOf(colorScheme),
-        shape: AppShape.all(AppCorner.fit(height)),
-        clipBehavior: Clip.antiAlias,
-        child: TableColumnResizer(
-          columns: table.layouts,
-          widths: table.widths,
-          onResize: onResize,
-          onResizeEnd: onResizeEnd,
-          onReset: onReset,
-          child: TableCells(
-            columns: table.layouts,
-            widths: table.widths,
-            height: height,
-            inset: 0,
-            cells: [
-              for (final column in table.columns)
-                RecordHeaderCell(
-                  label: column.layout.label,
-                  end: column.layout.end,
-                  style: style,
-                  inset: _recordCellInset,
-                  descending: sort?.columnId == column.id
-                      ? sort?.descending
-                      : null,
-                  onTap: column.sortKey == null ? null : () => onSort(column),
-                ),
-            ],
-          ),
+        type: MaterialType.transparency,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TableColumnResizer(
+              columns: table.layouts,
+              widths: table.widths,
+              onResize: onResize,
+              onResizeEnd: onResizeEnd,
+              onReset: onReset,
+              child: TableCells(
+                columns: table.layouts,
+                widths: table.widths,
+                height: height,
+                inset: 0,
+                cells: [
+                  for (final column in table.columns)
+                    RecordHeaderCell(
+                      label: column.layout.label,
+                      end: column.layout.end,
+                      style: style,
+                      inset: _recordCellInset,
+                      descending: sort?.columnId == column.id
+                          ? sort?.descending
+                          : null,
+                      onTap: column.sortKey == null
+                          ? null
+                          : () => onSort(column),
+                    ),
+                ],
+              ),
+            ),
+            const HaraHairline(),
+          ],
         ),
       ),
     );
@@ -368,9 +375,7 @@ class RecordHeaderCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final descending = this.descending;
-    final color = descending == null
-        ? style.color
-        : context.colorScheme.onSurface;
+    final color = descending == null ? style.color : context.haraPalette.ink;
     final content = Padding(
       padding: EdgeInsets.symmetric(horizontal: inset),
       child: Row(
@@ -423,19 +428,16 @@ class RecordTableRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
+    final palette = context.haraPalette;
     final style = AppTextStyle.subheadline.of(context);
-    final shape = AppShape.all(AppCorner.fit(table.rowHeight));
-    final level = striped ? context.raisedSurfaceLevel : context.surfaceLevel;
-    final fill = striped ? level.colorOf(colorScheme) : null;
     Widget row = Material(
       type: MaterialType.transparency,
       child: InkWell(
         onTap: onTap,
-        customBorder: shape,
+        customBorder: AppShape.hara,
         child: DefaultTextStyle(
           style: style.copyWith(
-            color: colorScheme.onSurface,
+            color: palette.ink,
             height: _recordCellLineHeight / style.fontSize!,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
@@ -451,15 +453,18 @@ class RecordTableRow extends StatelessWidget {
         ),
       ),
     );
-    if (fill != null) {
+    if (striped) {
       row = DecoratedBox(
-        decoration: ShapeDecoration(color: fill, shape: shape),
+        decoration: ShapeDecoration(
+          color: palette.surface,
+          shape: AppShape.hara,
+        ),
         child: row,
       );
     }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: _recordTableMargin),
-      child: SurfaceScope(level: level, child: row),
+      child: row,
     );
   }
 }
@@ -474,9 +479,7 @@ class RecordCellText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text.isEmpty ? '—' : text,
-      style: muted
-          ? TextStyle(color: context.colorScheme.onSurfaceVariant)
-          : null,
+      style: muted ? TextStyle(color: context.haraPalette.sub) : null,
     );
   }
 }

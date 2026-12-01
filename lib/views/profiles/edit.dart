@@ -324,7 +324,15 @@ class _EditProfileViewState extends ConsumerState<EditProfileView> {
             FormRow(
               title: appLocalizations.autoUpdate,
               onPressed: () => _setAutoUpdate(!_autoUpdate),
-              trailing: Switch(value: _autoUpdate, onChanged: _setAutoUpdate),
+              trailing: Semantics(
+                toggled: _autoUpdate,
+                child: HaraToggleMark(
+                  value: _autoUpdate,
+                  word: _autoUpdate
+                      ? appLocalizations.enabled
+                      : appLocalizations.disabled,
+                ),
+              ),
             ),
             if (_autoUpdate)
               _AutoUpdateIntervalField(
@@ -487,7 +495,7 @@ class _CoreKindField extends ConsumerWidget {
               const SizedBox(height: 5),
               Container(
                 height: 1.2,
-                color: selected ? palette.ink : Colors.transparent,
+                color: selected ? palette.ink : HaraPalette.transparent,
               ),
             ],
           ),
@@ -533,15 +541,7 @@ class _CoreKindField extends ConsumerWidget {
               ),
             ],
             const SizedBox(height: 12),
-            if (!isEnd)
-              Divider(
-                height: 1,
-                indent: 0,
-                endIndent: 14,
-                color:
-                    DividerTheme.of(context).color ??
-                    context.colorScheme.outlineVariant,
-              ),
+            if (!isEnd) const HaraHairline(),
           ],
         ),
       ),

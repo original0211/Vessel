@@ -664,7 +664,7 @@ List<Widget> startupSettingItems() {
 
 /// The reset row at the foot of the general page, in the open-row voice:
 /// the tap only opens the confirmation, and the reset runs solely from
-/// the confirmation's destructive word, in the brand vermilion.
+/// the confirmation's destructive word, in the palette error red.
 class ResetSettingsItem extends ConsumerWidget {
   const ResetSettingsItem({super.key});
 

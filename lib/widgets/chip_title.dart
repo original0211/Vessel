@@ -16,18 +16,18 @@ class ExpireChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
+    final palette = context.haraPalette;
     final expired = expire.isBeforeNow;
-    final background = expired
-        ? colorScheme.error.opacity15
-        : context.raisedSurfaceLevel.colorOf(colorScheme);
-    final foreground = expired
-        ? colorScheme.error
-        : colorScheme.onSurfaceVariant;
+    final foreground = expired ? palette.error : palette.sub;
     return Tooltip(
       message: context.appLocalizations.expireTime,
       child: DecoratedBox(
-        decoration: ShapeDecoration(color: background, shape: AppShape.full),
+        decoration: ShapeDecoration(
+          color: palette.surface,
+          shape: AppShape.hara.copyWith(
+            side: BorderSide(color: palette.line, width: HaraSpace.hairline),
+          ),
+        ),
         child: Padding(
           padding: _padding,
           child: Text(
@@ -94,7 +94,7 @@ class ChipTitle extends StatelessWidget {
     if (chip == null && expire == null) {
       return text;
     }
-    final colorScheme = context.colorScheme;
+    final palette = context.haraPalette;
     Widget row({required bool showExpire}) => Row(
       spacing: _gap,
       children: [
@@ -102,8 +102,8 @@ class ChipTitle extends StatelessWidget {
         if (chip != null)
           TonalChip(
             label: chip,
-            color: context.raisedSurfaceLevel.colorOf(colorScheme),
-            foregroundColor: colorScheme.onSurfaceVariant,
+            color: palette.surface,
+            foregroundColor: palette.sub,
           ),
         if (showExpire && expire != null) ExpireChip(expire: expire),
       ],
