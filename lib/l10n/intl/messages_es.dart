@@ -1221,6 +1221,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Introduce el intervalo de actualización automática",
         ),
+    "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
+      "En Android, el tiempo de ejecución VPN de sing-box toma el control.",
+    ),
+    "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
+      "En Windows, sing-box se ejecuta como un subproceso, así que coloque primero su binario.",
+    ),
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "El perfil se ha modificado. ¿Desactivar la actualización automática?",
     ),

@@ -904,6 +904,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("请输入有效间隔时间格式"),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage("请输入自动更新间隔时间"),
+    "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
+      "Android 由 sing-box VPN 运行时接管。",
+    ),
+    "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
+      "Windows 下由 sing-box 子进程运行，需先放好二进制。",
+    ),
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "配置文件已经修改，是否关闭自动更新？",
     ),

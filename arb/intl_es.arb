@@ -831,5 +831,7 @@
   "downloadingSingBox": "Descargando sing-box…",
   "downloadViaRoute": "{base} (vía {route})",
   "runningCore": "Núcleo en ejecución",
-  "noProfileSelected": "Ningún perfil seleccionado"
+  "noProfileSelected": "Ningún perfil seleccionado",
+  "profileCoreAndroidNote": "En Android, el tiempo de ejecución VPN de sing-box toma el control.",
+  "profileCoreWindowsNote": "En Windows, sing-box se ejecuta como un subproceso, así que coloque primero su binario."
 }

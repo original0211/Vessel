@@ -831,5 +831,7 @@
   "downloadingSingBox": "Downloading sing-box…",
   "downloadViaRoute": "{base} (via {route})",
   "runningCore": "Running core",
-  "noProfileSelected": "No profile selected"
+  "noProfileSelected": "No profile selected",
+  "profileCoreAndroidNote": "On Android, the sing-box VPN runtime takes over.",
+  "profileCoreWindowsNote": "On Windows, sing-box runs as a subprocess, so place its binary first."
 }

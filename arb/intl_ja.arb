@@ -831,5 +831,7 @@
   "downloadingSingBox": "sing-box をダウンロード中…",
   "downloadViaRoute": "{base}（{route} 経由）",
   "runningCore": "実行中のコア",
-  "noProfileSelected": "プロファイルが選択されていません"
+  "noProfileSelected": "プロファイルが選択されていません",
+  "profileCoreAndroidNote": "Android では sing-box VPN ランタイムが引き継ぎます。",
+  "profileCoreWindowsNote": "Windows では sing-box がサブプロセスとして動作します。先にバイナリを配置してください。"
 }

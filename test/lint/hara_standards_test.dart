@@ -448,7 +448,8 @@ void main() {
       expect('backgroundColor: palette.surface'.allMatches(surface).length, 2);
     });
 
-    test('no Han string literals in the import view or the core card', () {
+    test('no Han string literals in the import view, the core card or the '
+        'profile editor', () {
       final offenders = <String>[];
       final literal = RegExp(
         r"'([^'\\]|\\.)*'"
@@ -459,6 +460,7 @@ void main() {
       for (final path in const [
         'lib/views/profiles/universal_import.dart',
         'lib/views/config/general.dart',
+        'lib/views/profiles/edit.dart',
       ]) {
         for (final match in literal.allMatches(read(path))) {
           if (han.hasMatch(match.group(0)!)) {

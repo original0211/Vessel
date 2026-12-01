@@ -975,6 +975,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("올바른 간격을 입력하세요"),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage("자동 업데이트 간격을 입력하세요"),
+    "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
+      "Android에서는 sing-box VPN 런타임이 담당합니다.",
+    ),
+    "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
+      "Windows에서는 sing-box가 하위 프로세스로 실행되므로 먼저 바이너리를 배치하세요.",
+    ),
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "프로필이 수정되었습니다. 자동 업데이트를 끄시겠습니까?",
     ),

@@ -831,5 +831,7 @@
   "downloadingSingBox": "正在下载 sing-box…",
   "downloadViaRoute": "{base}（经{route}）",
   "runningCore": "运行核心",
-  "noProfileSelected": "未选择配置"
+  "noProfileSelected": "未选择配置",
+  "profileCoreAndroidNote": "Android 由 sing-box VPN 运行时接管。",
+  "profileCoreWindowsNote": "Windows 下由 sing-box 子进程运行，需先放好二进制。"
 }

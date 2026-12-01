@@ -993,6 +993,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("有効な間隔を入力してください"),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage("自動更新間隔を入力してください"),
+    "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
+      "Android では sing-box VPN ランタイムが引き継ぎます。",
+    ),
+    "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
+      "Windows では sing-box がサブプロセスとして動作します。先にバイナリを配置してください。",
+    ),
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "プロファイルが変更されています。自動更新を無効にしますか？",
     ),

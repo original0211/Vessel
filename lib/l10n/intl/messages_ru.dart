@@ -1189,6 +1189,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage("Введите корректный интервал"),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage("Введите интервал автообновления"),
+    "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
+      "На Android управление берёт на себя среда выполнения VPN sing-box.",
+    ),
+    "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
+      "На Windows sing-box работает как подпроцесс, поэтому сначала разместите его бинарный файл.",
+    ),
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "Профиль изменён. Отключить автообновление?",
     ),

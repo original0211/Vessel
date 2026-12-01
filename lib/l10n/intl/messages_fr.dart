@@ -1221,6 +1221,12 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Veuillez saisir l’intervalle de mise à jour automatique",
         ),
+    "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
+      "Sur Android, le runtime VPN sing-box prend le relais.",
+    ),
+    "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
+      "Sous Windows, sing-box fonctionne comme un sous-processus ; placez d\'abord son binaire.",
+    ),
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "Le profil a été modifié. Désactiver la mise à jour automatique ?",
     ),

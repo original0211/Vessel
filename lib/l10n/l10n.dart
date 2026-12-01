@@ -7018,6 +7018,26 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `On Android, the sing-box VPN runtime takes over.`
+  String get profileCoreAndroidNote {
+    return Intl.message(
+      'On Android, the sing-box VPN runtime takes over.',
+      name: 'profileCoreAndroidNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On Windows, sing-box runs as a subprocess, so place its binary first.`
+  String get profileCoreWindowsNote {
+    return Intl.message(
+      'On Windows, sing-box runs as a subprocess, so place its binary first.',
+      name: 'profileCoreWindowsNote',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

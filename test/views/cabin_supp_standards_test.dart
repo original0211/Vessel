@@ -195,7 +195,7 @@ void main() {
         expect(find.text('mihomo'), findsOneWidget);
         expect(find.text('sing-box'), findsOneWidget);
         final field = find.ancestor(
-          of: find.text('运行核心'),
+          of: find.text('Running core'),
           matching: find.byType(CommonCard),
         );
         expect(

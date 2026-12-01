@@ -831,5 +831,7 @@
   "downloadingSingBox": "Загрузка sing-box…",
   "downloadViaRoute": "{base} (через {route})",
   "runningCore": "Запущенное ядро",
-  "noProfileSelected": "Профиль не выбран"
+  "noProfileSelected": "Профиль не выбран",
+  "profileCoreAndroidNote": "На Android управление берёт на себя среда выполнения VPN sing-box.",
+  "profileCoreWindowsNote": "На Windows sing-box работает как подпроцесс, поэтому сначала разместите его бинарный файл."
 }

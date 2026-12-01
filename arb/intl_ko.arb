@@ -831,5 +831,7 @@
   "downloadingSingBox": "sing-box 다운로드 중…",
   "downloadViaRoute": "{base}({route} 경유)",
   "runningCore": "실행 중인 코어",
-  "noProfileSelected": "선택된 프로필 없음"
+  "noProfileSelected": "선택된 프로필 없음",
+  "profileCoreAndroidNote": "Android에서는 sing-box VPN 런타임이 담당합니다.",
+  "profileCoreWindowsNote": "Windows에서는 sing-box가 하위 프로세스로 실행되므로 먼저 바이너리를 배치하세요."
 }

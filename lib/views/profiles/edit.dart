@@ -506,6 +506,7 @@ class _CoreKindField extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final appLocalizations = context.appLocalizations;
     final kind = ref.watch(coreKindsProvider).value?[profileId];
     final current = kind ?? CoreKind.mihomo;
     final position = ItemPositionProvider.of(context)?.position;
@@ -521,22 +522,23 @@ class _CoreKindField extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 12),
-            Text('运行核心', style: context.listTitleStyle),
+            Text(appLocalizations.runningCore, style: context.listTitleStyle),
             const SizedBox(height: 12),
             _coreRow(context, ref, CoreKind.mihomo, current),
             const SizedBox(height: 8),
             _coreRow(context, ref, CoreKind.singbox, current),
+            // The Android branch text is pending real-device verification.
             if (current == CoreKind.singbox && system.isAndroid) ...[
               const SizedBox(height: 8),
               Text(
-                'Android 由 sing-box VPN 运行时接管（真机待验）。',
+                appLocalizations.profileCoreAndroidNote,
                 style: context.listCaptionStyle,
               ),
             ],
             if (current == CoreKind.singbox && system.isWindows) ...[
               const SizedBox(height: 8),
               Text(
-                'Windows 下由 sing-box 子进程运行，需先放好二进制。',
+                appLocalizations.profileCoreWindowsNote,
                 style: context.listCaptionStyle,
               ),
             ],
