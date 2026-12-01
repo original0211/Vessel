@@ -70,7 +70,7 @@ void main() {
             ((widget.decoration as ShapeDecoration).shape as OutlinedBorder)
                     .side
                     .width ==
-                2,
+                1,
       ),
     );
     expect(outline, findsOneWidget);

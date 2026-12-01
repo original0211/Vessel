@@ -8,8 +8,6 @@ final _theme = ThemeData(
   colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
 ).withAppShapes.withAppSurfaces;
 
-Color get _primary => _theme.colorScheme.primary;
-
 Future<List<FocusNode>> _pump(
   WidgetTester tester,
   List<Widget Function(FocusNode node)> builders,
@@ -63,8 +61,8 @@ BorderSide _ringSide(WidgetTester tester, Key key) {
 }
 
 Matcher _ring({required bool standsOff}) => isA<BorderSide>()
-    .having((side) => side.color, 'color', _primary)
-    .having((side) => side.width, 'width', 2)
+    .having((side) => side.color, 'color', HaraPalette.light.ink)
+    .having((side) => side.width, 'width', 1)
     .having(
       (side) => side.strokeAlign,
       'strokeAlign',

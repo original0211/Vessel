@@ -119,6 +119,6 @@ void main() {
     mode.value = ThemeMode.dark;
     await tester.pumpAndSettle();
 
-    expect(band(), const Color(0xFF101010));
+    expect(band(), const Color(0xFF131311));
   });
 }

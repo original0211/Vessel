@@ -190,12 +190,12 @@ void main() {
       await pumpThemeView(tester);
 
       expectField(thumbs().at(1), const Color(0xFFFFFFFF));
-      expectField(thumbs().at(2), const Color(0xFF101010));
+      expectField(thumbs().at(2), const Color(0xFF131311));
 
       final auto = paintsOf(thumbs().at(0));
       expect(auto, findsNWidgets(3));
       expect(auto.at(0), paints..rect(color: const Color(0xFFFFFFFF)));
-      expect(auto.at(1), paints..rect(color: const Color(0xFF101010)));
+      expect(auto.at(1), paints..rect(color: const Color(0xFF131311)));
     });
 
     testWidgets('the pure black thumbnail reads apart from the standard one', (
@@ -204,7 +204,7 @@ void main() {
       await pumpThemeView(tester);
       final pageLine = tester.element(find.byType(ThemeView)).haraPalette.line;
 
-      expectField(thumbs().at(3), const Color(0xFF101010));
+      expectField(thumbs().at(3), const Color(0xFF131311));
       expectField(thumbs().at(4), const Color(0xFF000000));
       expect(
         paintsOf(thumbs().at(3)).last,

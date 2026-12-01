@@ -165,8 +165,7 @@ void main() {
       expect(theme.canvasColor, HaraPalette.light.bg);
       expect(theme.cardTheme.color, SurfaceLevel.card.colorOf(scheme));
       expect(theme.cardTheme.elevation, 0);
-      final floating = SurfaceLevel.floatingOf(scheme).colorOf(scheme);
-      expect(theme.dialogTheme.backgroundColor, floating);
+      expect(theme.dialogTheme.backgroundColor, HaraPalette.light.surface);
       expect(theme.popupMenuTheme.color, HaraPalette.light.bg);
       expect(
         theme.menuTheme.style?.backgroundColor?.resolve(<WidgetState>{}),
@@ -190,7 +189,7 @@ void main() {
     test('the navigation bar rides the chrome surface with a clear '
         'indicator', () {
       final nav = theme.navigationBarTheme;
-      expect(nav.backgroundColor, scheme.chromeSurface);
+      expect(nav.backgroundColor, HaraPalette.light.surface);
       expect(nav.elevation, 0);
       expect(nav.indicatorColor, Colors.transparent);
       final icons = nav.iconTheme?.resolve(<WidgetState>{});
@@ -231,9 +230,9 @@ void main() {
 
     test('is the dark ground under the dark palette', () {
       final theme = themed(HaraPalette.dark, Brightness.dark);
-      expect(theme.fieldColor, const Color(0xFF101010));
-      expect(theme.scaffoldBackgroundColor, const Color(0xFF101010));
-      expect(theme.bottomSheetTheme.backgroundColor, const Color(0xFF101010));
+      expect(theme.fieldColor, const Color(0xFF131311));
+      expect(theme.scaffoldBackgroundColor, const Color(0xFF131311));
+      expect(theme.bottomSheetTheme.backgroundColor, const Color(0xFF131311));
     });
 
     test('is black under the pure black palette', () {
@@ -252,7 +251,7 @@ void main() {
           brightness: Brightness.dark,
         ),
       ).withAppSurfaces;
-      expect(dark.fieldColor, const Color(0xFF101010));
+      expect(dark.fieldColor, const Color(0xFF131311));
       final light = ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.grey),
       ).withAppSurfaces;
