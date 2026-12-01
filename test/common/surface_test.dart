@@ -165,25 +165,25 @@ void main() {
   });
 
   group('the focus ring', () {
-    final scheme = _sentinel(Brightness.light);
+    const ink = Color(0xFF1A1A1A);
 
-    test('is the primary colour at the settled width, inside by default', () {
-      final side = focusRingSide(scheme);
-      expect(side.color, scheme.primary);
-      expect(side.width, 2.0);
+    test('is the ink colour at the settled width, inside by default', () {
+      final side = focusRingSide(ink);
+      expect(side.color, ink);
+      expect(side.width, 1.0);
       expect(side.strokeAlign, BorderSide.strokeAlignInside);
     });
 
     test('stands off by the gap on both sides of the ring', () {
-      expect(focusRingSide(scheme, standsOff: true).strokeAlign, 2.0);
+      expect(focusRingSide(ink, standsOff: true).strokeAlign, 3.0);
     });
 
     test('the style answers only in the focused state', () {
-      final style = focusRingStyle(scheme);
+      final style = focusRingStyle(ink);
       expect(style.side?.resolve(<WidgetState>{}), isNull);
       expect(
         style.side?.resolve(<WidgetState>{WidgetState.focused}),
-        focusRingSide(scheme),
+        focusRingSide(ink),
       );
     });
   });

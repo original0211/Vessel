@@ -256,7 +256,7 @@ class CommonDialog extends StatelessWidget {
     final contentInset = hasFields ? _actionInset : _textInset;
     final palette = context.haraPalette;
     final dialog = AlertDialog(
-      backgroundColor: palette.bg,
+      backgroundColor: palette.surface,
       elevation: 0,
       shape: AppShape.hara.copyWith(
         side: BorderSide(color: palette.line, width: HaraSpace.hairline),
@@ -530,7 +530,7 @@ class _AlertAction extends StatelessWidget {
                 WidgetState.pressed: foreground.withValues(alpha: 0.12),
                 WidgetState.hovered: foreground.withValues(alpha: 0.08),
               }),
-              side: focusRingStyle(colorScheme).side,
+              side: focusRingStyle(context.haraPalette.ink).side,
             ),
       ),
       child: child,

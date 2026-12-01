@@ -186,11 +186,13 @@ class _ElevatedSurfaceScope extends InheritedWidget {
 }
 
 extension AppSurfaceThemeExt on ThemeData {
+  /// The frozen palette this theme carries.
+  HaraPalette get palette =>
+      extension<HaraTheme>()?.palette ?? HaraPalette.of(colorScheme.brightness);
+
   /// The Hara field pages and sheets stand on; the cabin ladder's page
   /// step stays for components, but the field itself is the palette's.
-  Color get fieldColor =>
-      extension<HaraTheme>()?.palette.bg ??
-      HaraPalette.of(colorScheme.brightness).bg;
+  Color get fieldColor => palette.bg;
 
   ThemeData get elevated {
     final scheme = extension<ElevatedColorScheme>()?.colorScheme;
@@ -202,11 +204,10 @@ extension AppSurfaceThemeExt on ThemeData {
 
   ThemeData get withAppSurfaces {
     final field = fieldColor;
+    final palette = this.palette;
     final card = SurfaceLevel.card.colorOf(colorScheme);
-    final floatingLevel = SurfaceLevel.floatingOf(colorScheme);
-    final floating = floatingLevel.colorOf(colorScheme);
-    final ring = focusRingStyle(colorScheme);
-    final standingRing = focusRingStyle(colorScheme, standsOff: true);
+    final ring = focusRingStyle(palette.ink);
+    final standingRing = focusRingStyle(palette.ink, standsOff: true);
     return copyWith(
       dividerTheme: dividerTheme.copyWith(
         color: colorScheme.onSurface.withValues(alpha: 0.14),
@@ -214,7 +215,7 @@ extension AppSurfaceThemeExt on ThemeData {
       canvasColor: field,
       scaffoldBackgroundColor: field,
       cardTheme: cardTheme.copyWith(color: card, elevation: 0),
-      dialogTheme: dialogTheme.copyWith(backgroundColor: floating),
+      dialogTheme: dialogTheme.copyWith(backgroundColor: palette.surface),
       popupMenuTheme: popupMenuTheme.copyWith(color: field, elevation: 0),
       menuTheme: MenuThemeData(
         style: (menuTheme.style ?? const MenuStyle()).copyWith(
@@ -223,7 +224,7 @@ extension AppSurfaceThemeExt on ThemeData {
         ),
       ),
       navigationBarTheme: navigationBarTheme.copyWith(
-        backgroundColor: colorScheme.chromeSurface,
+        backgroundColor: palette.surface,
         elevation: 0,
         shadowColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
@@ -268,26 +269,22 @@ extension AppSurfaceThemeExt on ThemeData {
   }
 }
 
-const _focusRingWidth = 2.0;
+const _focusRingWidth = 1.0;
 const _focusRingGap = 1.0;
 
-/// The focus ring of `.agents/surfaces.md`; one that [standsOff] clears the
-/// edge, which a primary fill or a button's own glass would hide it on.
-BorderSide focusRingSide(ColorScheme colorScheme, {bool standsOff = false}) =>
-    BorderSide(
-      color: colorScheme.primary,
-      width: _focusRingWidth,
-      strokeAlign: standsOff
-          ? 1 + 2 * _focusRingGap / _focusRingWidth
-          : BorderSide.strokeAlignInside,
-    );
+BorderSide focusRingSide(Color ink, {bool standsOff = false}) => BorderSide(
+  color: ink,
+  width: _focusRingWidth,
+  strokeAlign: standsOff
+      ? 1 + 2 * _focusRingGap / _focusRingWidth
+      : BorderSide.strokeAlignInside,
+);
 
-ButtonStyle focusRingStyle(ColorScheme colorScheme, {bool standsOff = false}) =>
-    ButtonStyle(
-      side: WidgetStateProperty<BorderSide?>.fromMap({
-        WidgetState.focused: focusRingSide(colorScheme, standsOff: standsOff),
-      }),
-    );
+ButtonStyle focusRingStyle(Color ink, {bool standsOff = false}) => ButtonStyle(
+  side: WidgetStateProperty<BorderSide?>.fromMap({
+    WidgetState.focused: focusRingSide(ink, standsOff: standsOff),
+  }),
+);
 
 /// [focusRingSide] on [shape] while focus is in [child], for ink not a button.
 class FocusRing extends StatefulWidget {
@@ -328,7 +325,7 @@ class _FocusRingState extends State<FocusRing> {
           shape: widget.shape.copyWith(
             side: _focused
                 ? focusRingSide(
-                    Theme.of(context).colorScheme,
+                    context.haraPalette.ink,
                     standsOff: widget.standsOff,
                   )
                 : BorderSide.none,

@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/ui/disc_motif.dart';
 import 'package:kfusion/ui/hara.dart';
+import 'package:kfusion/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 
 const aSurfaces = <String>[
@@ -287,11 +288,49 @@ void main() {
 
     test('the vermilion keeps its settled values in both themes', () {
       expect(HaraPalette.light.vermilion, const Color(0xFF7F0019));
-      expect(HaraPalette.dark.vermilion, const Color(0xFFB03A30));
+      expect(HaraPalette.dark.vermilion, const Color(0xFFD95F52));
       expect(
         HaraPalette.of(Brightness.dark, pureBlack: true).vermilion,
-        const Color(0xFFB03A30),
+        const Color(0xFFD95F52),
       );
+    });
+
+    // The v2.8 dark ladder, frozen 2026-12-01: field plus surface level.
+    test('the dark palette carries the frozen v2.8 values', () {
+      expect(HaraPalette.dark.bg, const Color(0xFF131311));
+      expect(HaraPalette.dark.surface, const Color(0xFF1C1C19));
+      expect(HaraPalette.dark.ink, const Color(0xFFECECE6));
+      expect(HaraPalette.dark.sub, const Color(0xFFA9A9A1));
+      expect(HaraPalette.dark.dim, const Color(0xFFA9A9A1));
+      expect(HaraPalette.dark.line, const Color(0xFF2C2C28));
+      expect(HaraPalette.light.surface, HaraPalette.light.bg);
+      final black = HaraPalette.of(Brightness.dark, pureBlack: true);
+      expect(black.bg, const Color(0xFF000000));
+      expect(black.line, const Color(0xFF1C1C1C));
+      expect(black.surface, const Color(0xFF1C1C19));
+    });
+
+    test('the focus ring is a 1 dp ink outline, never the seeded primary', () {
+      for (final palette in [HaraPalette.light, HaraPalette.dark]) {
+        final side = focusRingSide(palette.ink);
+        expect(side.color, palette.ink);
+        expect(side.width, 1.0);
+        final standing = focusRingSide(palette.ink, standsOff: true);
+        expect(standing.color, palette.ink);
+        expect(standing.width, 1.0);
+        expect(standing.strokeAlign, 3.0);
+      }
+      final source = read('lib/ui/surface.dart');
+      expect(source.contains('colorScheme.primary'), isFalse);
+    });
+
+    // Dialogs and the navigation bar stand on the palette surface step.
+    test('dialogs and the navigation bar stand on the palette surface', () {
+      final dialog = read('lib/ui/dialog.dart');
+      expect(dialog, contains('backgroundColor: palette.surface'));
+      expect(dialog.contains('backgroundColor: palette.bg'), isFalse);
+      final surface = read('lib/ui/surface.dart');
+      expect('backgroundColor: palette.surface'.allMatches(surface).length, 2);
     });
   });
 }

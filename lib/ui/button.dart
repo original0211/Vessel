@@ -1,4 +1,5 @@
 import 'package:kfusion/ui/context.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/ui/shape.dart';
 import 'package:kfusion/ui/surface.dart';
@@ -183,14 +184,21 @@ class TonalButtonTheme extends StatelessWidget {
       Color? tint,
       ButtonStyle? pane, {
       required bool standsOff,
-    }) => ButtonStyle(
-      splashFactory: NoSplash.splashFactory,
-      overlayColor: WidgetStateProperty<Color?>.fromMap({
-        if (tint != null) WidgetState.focused: tint.withValues(alpha: 0.1),
-        WidgetState.pressed: Colors.transparent,
-        if (tint != null) WidgetState.hovered: tint.withValues(alpha: 0.08),
-      }),
-    ).merge(pane).merge(focusRingStyle(colorScheme, standsOff: standsOff));
+    }) =>
+        ButtonStyle(
+              splashFactory: NoSplash.splashFactory,
+              overlayColor: WidgetStateProperty<Color?>.fromMap({
+                if (tint != null)
+                  WidgetState.focused: tint.withValues(alpha: 0.1),
+                WidgetState.pressed: Colors.transparent,
+                if (tint != null)
+                  WidgetState.hovered: tint.withValues(alpha: 0.08),
+              }),
+            )
+            .merge(pane)
+            .merge(
+              focusRingStyle(context.haraPalette.ink, standsOff: standsOff),
+            );
     final iconPane = paneOf((states) => states.contains(WidgetState.selected));
     final filledPane = paneOf(
       (states) => !states.contains(WidgetState.disabled),

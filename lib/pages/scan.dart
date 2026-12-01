@@ -622,12 +622,20 @@ class _TorchButton extends StatelessWidget {
               child: IconButton(
                 tooltip: context.appLocalizations.torch,
                 isSelected: lit,
-                style: IconButton.styleFrom(
-                  fixedSize: const Size.square(_torchSize),
-                  iconSize: _torchIconSize,
-                  backgroundColor: lit && !glass ? colorScheme.primary : null,
-                  foregroundColor: lit ? colorScheme.onPrimary : null,
-                ).merge(focusRingStyle(colorScheme, standsOff: lit && !glass)),
+                style:
+                    IconButton.styleFrom(
+                      fixedSize: const Size.square(_torchSize),
+                      iconSize: _torchIconSize,
+                      backgroundColor: lit && !glass
+                          ? colorScheme.primary
+                          : null,
+                      foregroundColor: lit ? colorScheme.onPrimary : null,
+                    ).merge(
+                      focusRingStyle(
+                        context.haraPalette.ink,
+                        standsOff: lit && !glass,
+                      ),
+                    ),
                 onPressed: controller.toggleTorch,
                 icon: const GlyphIcon(AppGlyphs.torchOff),
                 selectedIcon: GlyphIcon(

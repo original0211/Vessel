@@ -1216,7 +1216,9 @@ class _FindOptionToggle extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             )
-            .merge(focusRingStyle(colorScheme, standsOff: selected)),
+            .merge(
+              focusRingStyle(context.haraPalette.ink, standsOff: selected),
+            ),
         icon: AnimatedGlyph(glyph: glyph, filled: selected),
       ),
     );
@@ -1250,7 +1252,9 @@ class _FindBarButton extends StatelessWidget {
               ? IconButton.styleFrom(
                   backgroundColor: colorScheme.primary,
                   foregroundColor: colorScheme.onPrimary,
-                ).merge(focusRingStyle(colorScheme, standsOff: true))
+                ).merge(
+                  focusRingStyle(context.haraPalette.ink, standsOff: true),
+                )
               : null,
           icon: GlyphIcon(glyph),
         ),

@@ -14,6 +14,7 @@ void main() {
     final black = HaraPalette.of(Brightness.dark, pureBlack: true);
     expect(black.bg, const Color(0xFF000000));
     expect(black.line, const Color(0xFF1C1C1C));
+    expect(black.surface, HaraPalette.dark.surface);
     expect(black.ink, HaraPalette.dark.ink);
     expect(black.sub, HaraPalette.dark.sub);
     expect(black.dim, HaraPalette.dark.dim);
@@ -28,6 +29,7 @@ void main() {
     );
     expect(changed.bg, const Color(0xFF000001));
     expect(changed.line, const Color(0xFF000002));
+    expect(changed.surface, HaraPalette.light.surface);
     expect(changed.ink, HaraPalette.light.ink);
     expect(changed.sub, HaraPalette.light.sub);
     expect(changed.dim, HaraPalette.light.dim);
@@ -39,6 +41,7 @@ void main() {
     const base = HaraPalette.light;
     final rebuilt = HaraPalette(
       bg: base.bg,
+      surface: base.surface,
       ink: base.ink,
       sub: base.sub,
       dim: base.dim,
@@ -51,6 +54,7 @@ void main() {
     const off = Color(0xFF010203);
     HaraPalette variant({
       Color? bg,
+      Color? surface,
       Color? ink,
       Color? sub,
       Color? dim,
@@ -58,6 +62,7 @@ void main() {
       Color? vermilion,
     }) => HaraPalette(
       bg: bg ?? base.bg,
+      surface: surface ?? base.surface,
       ink: ink ?? base.ink,
       sub: sub ?? base.sub,
       dim: dim ?? base.dim,
@@ -66,6 +71,7 @@ void main() {
     );
     for (final changed in [
       variant(bg: off),
+      variant(surface: off),
       variant(ink: off),
       variant(sub: off),
       variant(dim: off),

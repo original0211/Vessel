@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Hara A ("white") palette: one field per brightness, hierarchy carried by
-/// type, hairlines and space rather than surface steps.
+/// type, hairlines and space. The dark ladder carries one surface step,
+/// the step floats stand on; in light that step is the field itself.
 class HaraPalette {
   const HaraPalette({
     required this.bg,
+    required this.surface,
     required this.ink,
     required this.sub,
     required this.dim,
@@ -18,6 +20,7 @@ class HaraPalette {
   static const Color transparent = Color(0x00000000);
 
   final Color bg;
+  final Color surface;
   final Color ink;
   final Color sub;
   final Color dim;
@@ -29,6 +32,7 @@ class HaraPalette {
 
   static const light = HaraPalette(
     bg: Color(0xFFFFFFFF),
+    surface: Color(0xFFFFFFFF),
     ink: Color(0xFF1A1A1A),
     sub: Color(0xFF6F6F6F),
     dim: Color(0xFFB4B4B0),
@@ -36,13 +40,17 @@ class HaraPalette {
     vermilion: Color(0xFF7F0019),
   );
 
+  // The v2.8 dark ladder, frozen 2026-12-01. Dim folds into the secondary
+  // tier: the ladder freezes one secondary value, and the old dim sat at
+  // 2.54:1 on the field, below any readable tier.
   static const dark = HaraPalette(
-    bg: Color(0xFF101010),
-    ink: Color(0xFFEDEDEA),
-    sub: Color(0xFF8F8F8A),
-    dim: Color(0xFF55554F),
-    line: Color(0xFF262624),
-    vermilion: Color(0xFFB03A30),
+    bg: Color(0xFF131311),
+    surface: Color(0xFF1C1C19),
+    ink: Color(0xFFECECE6),
+    sub: Color(0xFFA9A9A1),
+    dim: Color(0xFFA9A9A1),
+    line: Color(0xFF2C2C28),
+    vermilion: Color(0xFFD95F52),
   );
 
   factory HaraPalette.of(Brightness brightness, {bool pureBlack = false}) {
@@ -57,6 +65,7 @@ class HaraPalette {
   HaraPalette copyWith({Color? bg, Color? line}) {
     return HaraPalette(
       bg: bg ?? this.bg,
+      surface: surface,
       ink: ink,
       sub: sub,
       dim: dim,
@@ -69,6 +78,7 @@ class HaraPalette {
   bool operator ==(Object other) {
     return other is HaraPalette &&
         other.bg == bg &&
+        other.surface == surface &&
         other.ink == ink &&
         other.sub == sub &&
         other.dim == dim &&
@@ -77,7 +87,7 @@ class HaraPalette {
   }
 
   @override
-  int get hashCode => Object.hash(bg, ink, sub, dim, line, vermilion);
+  int get hashCode => Object.hash(bg, surface, ink, sub, dim, line, vermilion);
 }
 
 /// Carries the [HaraPalette] on the theme so migrated surfaces read one

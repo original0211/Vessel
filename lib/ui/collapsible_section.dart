@@ -4,6 +4,7 @@ import 'package:kfusion/ui/context.dart';
 import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/ui/item_position.dart';
 import 'package:kfusion/ui/shape.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/surface.dart';
 import 'package:kfusion/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -119,7 +120,9 @@ class _SliverCollapsibleSectionState extends State<SliverCollapsibleSection>
             child: DecoratedBox(
               decoration: ShapeDecoration(
                 shape: AppShape.md.copyWith(
-                  side: focused ? focusRingSide(colorScheme) : BorderSide.none,
+                  side: focused
+                      ? focusRingSide(context.haraPalette.ink)
+                      : BorderSide.none,
                 ),
               ),
               child: Padding(
