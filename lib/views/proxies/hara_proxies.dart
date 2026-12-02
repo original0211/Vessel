@@ -34,7 +34,7 @@ class HaraProxyGroupSection extends ConsumerWidget {
   final HaraExitMarker exitMarker;
 
   /// Whether the member rows are shown. A collapsed section renders only
-  /// its header, which then carries the group's current pick, member
+  /// its header, which then carries the current pick of the group, member
   /// count and best delay so the group stays readable while folded.
   final bool expanded;
 

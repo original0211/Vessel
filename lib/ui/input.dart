@@ -321,7 +321,7 @@ class FilledInputTheme extends StatelessWidget {
   final BorderRadius borderRadius;
   final EdgeInsetsGeometry? contentPadding;
 
-  /// In place of the raised surface's.
+  /// In place of that of the raised surface.
   final Color? fillColor;
   final Widget child;
 

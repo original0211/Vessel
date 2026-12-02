@@ -5,7 +5,7 @@ import 'package:kfusion/providers/routed_probe.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 mixin ProbeStartHold<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  // A start's own probes often fail; its config re-apply asks again.
+  // The own probes of a start often fail; its config re-apply asks again.
   static const _duration = Duration(seconds: 5);
 
   Timer? _hold;

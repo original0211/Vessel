@@ -429,7 +429,7 @@ class AppendSystemDnsItem extends ConsumerWidget {
 
 /// The resolution band over the override entries: the hosts table and
 /// the system DNS append live with the DNS they steer, not in the
-/// general page's core section.
+/// the core section of the general page.
 class DnsResolutionSection extends StatelessWidget {
   const DnsResolutionSection({super.key});
 

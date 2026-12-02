@@ -217,7 +217,7 @@ class _ElasticPressState extends State<ElasticPress>
     _swell(event.localPosition);
   }
 
-  // A pointer's events keep reaching the hit-test path recorded at its down,
+  // The events of a pointer keep reaching the hit-test path recorded at its down,
   // so a press removed mid-gesture still hears its moves and release.
   void _handlePointerMove(PointerMoveEvent event) {
     if (!mounted || event.pointer != _pointer) {

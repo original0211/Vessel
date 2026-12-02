@@ -235,7 +235,7 @@ List<Map<String, dynamic>> appProxiesPayload(
   return payload;
 }
 
-/// Tarjan's components of [edges], numbered as they close, so an edge never
+/// The Tarjan components of [edges], numbered as they close, so an edge never
 /// leads to a component numbered higher than its own.
 List<int> _componentsOf(List<List<int>> edges) {
   final index = List.filled(edges.length, -1);

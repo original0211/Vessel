@@ -221,7 +221,7 @@ final _handleSpring = SpringCurve(
   seconds: 0.65,
 );
 
-/// The handle springs in from the row's trailing edge, where the card clips
+/// The handle springs in from the trailing edge of the row, where the card clips
 /// it, while the trailing it replaces shrinks away and the title gives up the
 /// width; leaving, the handle slides back out before the trailing pops back.
 /// Only a change of width relayouts the row: the motion itself is painted,

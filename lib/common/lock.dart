@@ -5,7 +5,7 @@ import 'package:kfusion/enum/enum.dart';
 import 'package:flutter/foundation.dart';
 
 /// Keeps two processes off one data directory. Raising the running window is
-/// the platform's job: LaunchServices reopen, GApplication activation, or the
+/// the job of the platform: LaunchServices reopen, GApplication activation, or the
 /// app_links hand-off in the Windows runner.
 class SingleInstanceLock {
   static SingleInstanceLock? _instance;

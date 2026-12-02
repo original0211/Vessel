@@ -24,7 +24,7 @@ class SpeedTestState {
   final double? mbps;
   final int totalBytes;
 
-  /// Why a failed test failed, carrying the Core's per-source errors; a
+  /// Why a failed test failed, carrying the per-source errors of the Core; a
   /// running or succeeded test has none.
   final String? error;
 }

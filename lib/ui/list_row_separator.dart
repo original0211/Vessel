@@ -1,6 +1,6 @@
 part of 'list.dart';
 
-/// Draws a row's bottom separator from where its title starts, and drops it
+/// Draws the bottom separator of a row from where its title starts, and drops it
 /// whenever this row or the one below is highlighted, as iOS grouped lists
 /// do. The row below is found through the render tree, so a list only has to
 /// stack its rows for them to see each other.

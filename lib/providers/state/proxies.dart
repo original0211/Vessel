@@ -284,7 +284,7 @@ String? selectedProxyName(Ref ref, String groupName) {
   Ref ref,
 ) {
   // The node list lives on the main screen now; the proxies page label is
-  // kept for the picker's sheet, which shares the same arrival refresh.
+  // kept for the sheet of the picker, which shares the same arrival refresh.
   final isProxies = ref.watch(
     currentPageLabelProvider.select(
       (state) => state == PageLabel.dashboard || state == PageLabel.proxies,

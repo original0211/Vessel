@@ -136,7 +136,7 @@ class Window implements WindowPort {
     return WindowEffect.none;
   }
 
-  /// Only Windows 10's accent blur uses the tint; it draws nothing without one.
+  /// Only The Windows 10 accent blur uses the tint; it draws nothing without one.
   @override
   Future<bool> setBlur({
     required bool enabled,

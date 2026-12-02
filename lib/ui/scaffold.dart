@@ -638,7 +638,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
     final titleEndInset = appBarActionInset(
       _isCompactBar(context, isMobileView),
     );
-    // Under a sheet the bar drops its actions, so none reads as the sheet's.
+    // Under a sheet the bar drops its actions, so none reads as that of the sheet.
     final uncovered = ReverseAnimation(sheetCoverOf(context));
     return PreferredSize(
       preferredSize: Size.fromHeight(

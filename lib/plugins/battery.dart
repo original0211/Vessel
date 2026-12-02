@@ -12,7 +12,7 @@ class BatteryOptimization {
   );
 
   /// The current answer on listen, then one per change. On Xiaomi it follows
-  /// the battery saver's "No restrictions" instead of the allowlist.
+  /// the "No restrictions" of the battery saver instead of the allowlist.
   late final Stream<bool> onChanged = _eventChannel
       .receiveBroadcastStream()
       .map((event) => event as bool);

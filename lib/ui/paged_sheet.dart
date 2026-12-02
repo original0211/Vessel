@@ -201,7 +201,7 @@ class _NestedPagedSheetState extends State<NestedPagedSheet> {
       child: sheetProvider.copyWith(
         nestedNavigatorPop: _popSheet,
         onClose: _handlePop,
-        // A compact sheet's route takes the taps outside it and the drag away.
+        // The route of a compact sheet takes the taps outside it and the drag away.
         child: sheetProvider.type.isCompact
             ? sheet
             : SizedBox(

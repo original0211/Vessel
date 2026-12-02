@@ -52,7 +52,7 @@ class _RouteMotion {
 /// Whether a route transition or a drag moves this page or covers it.
 bool isRouteMoving(BuildContext context) => _RouteMotion(context).isMoving;
 
-/// Holds list refreshes while the page's route is pushed, popped, covered,
+/// Holds list refreshes while the route of the page is pushed, popped, covered,
 /// uncovered or dragged back, and replays the latest one once it settles.
 mixin RouteMotionHoldMixin<T extends StatefulWidget> on State<T> {
   ModalRoute<Object?>? _route;

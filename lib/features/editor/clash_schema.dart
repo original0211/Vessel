@@ -1,6 +1,6 @@
 enum YamlKind { scalar, map, list }
 
-/// Where a scalar's completions come from besides [YamlSchema.values].
+/// Where the completions of a scalar come from besides [YamlSchema.values].
 enum YamlScalar {
   plain,
   rule,

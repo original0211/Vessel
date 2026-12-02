@@ -130,7 +130,7 @@ ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
       HaraTheme(palette),
       if (brightness == Brightness.dark)
         ElevatedColorScheme(
-          // Plain dark is pure black a level up, with the seed's tint that a
+          // Plain dark is pure black a level up, with the tint of the seed that a
           // lift from black would lose.
           plainDark ?? colorScheme.elevated,
         ),

@@ -39,7 +39,7 @@ enum SheetType {
 
 const stackedSheetPeek = 14.0;
 
-/// Flutter's Cupertino sheet measured this on iOS 18.
+/// The Flutter Cupertino sheet measured this on iOS 18.
 const stackedSheetScale = 1 - 0.0835;
 
 /// Opens a sheet: a bottom sheet in the mobile layout, and elsewhere a

@@ -208,7 +208,7 @@ class _SliverCollapsibleSectionState extends State<SliverCollapsibleSection>
   }
 }
 
-/// An entry unfolding from under its list's header; the entries nearest the
+/// An entry unfolding from under the header of its list; the entries nearest the
 /// middle of the [visibleCount] that fit on screen fade in first.
 class UnfoldEntryTransition extends StatelessWidget {
   static const duration = Duration(milliseconds: 240);

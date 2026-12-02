@@ -346,7 +346,7 @@ class _SearchRow extends StatelessWidget {
   }
 }
 
-/// The language row: its end value opens the options row's popup menu.
+/// The language row: its end value opens the popup menu of the options row.
 class _LocaleRow extends ConsumerWidget {
   const _LocaleRow();
 

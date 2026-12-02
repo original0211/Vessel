@@ -24,7 +24,7 @@ extension BuildContextExtension on BuildContext {
 
   bool get isInCompactSheet => SheetProvider.of(this)?.type.isCompact ?? false;
 
-  /// Where a page's app bar ends, for a body built outside the scaffold's.
+  /// Where a page's app bar ends, for a body built outside that of the scaffold.
   double get appBarInset =>
       FloatingBarScope.of(this) ??
       (isInCompactSheet

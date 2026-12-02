@@ -153,7 +153,7 @@ class CommonPopupRoute<T> extends PopupRoute<T> {
   final PopupAnchorResolver anchorOf;
   final PopupPlacement placement;
 
-  /// Whether the popup opens from a sheet's [ElevatedSurfaceTheme], which
+  /// Whether the popup opens from the [ElevatedSurfaceTheme] of a sheet, which
   /// lies below the navigator the popup is pushed on.
   final bool elevated;
 

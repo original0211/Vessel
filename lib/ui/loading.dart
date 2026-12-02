@@ -3,7 +3,7 @@ import 'package:kfusion/ui/icons/icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 // The A loading reading (spec 2.5): an ink segment travelling a hairline
-// track. No ring, no gradient; the segment's motion alone says "working".
+// track. No ring, no gradient; the motion of the segment alone says "working".
 class CommonCircleLoading extends StatefulWidget {
   const CommonCircleLoading({
     super.key,

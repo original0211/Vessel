@@ -750,7 +750,7 @@ class SetupAction extends _$SetupAction {
       await ref.read(vpnOptionsProvider.future);
       await preferences.saveShareState(ref.read(sharedStateProvider));
     }
-    // Recaptured so _start's catch can roll back after safeRun swallows it.
+    // Recaptured so the catch of _start can roll back after safeRun swallows it.
     (Object, StackTrace)? handoffFailure;
     var setupFailed = false;
     await globalState.loadingRun(

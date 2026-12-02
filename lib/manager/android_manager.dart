@@ -49,7 +49,7 @@ class _AndroidContainerState extends ConsumerState<AndroidManager>
     app?.onPackagesChanged = _reloadPackages;
   }
 
-  /// A reload reads every installed app's label, and a round of store updates
+  /// A reload reads the label of every installed app, and a round of store updates
   /// reports each app on its own.
   void _reloadPackages() {
     if (ref.read(packagesProvider).isEmpty) {

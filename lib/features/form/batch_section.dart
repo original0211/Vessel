@@ -2,7 +2,7 @@ import 'package:kfusion/common/common.dart';
 import 'package:kfusion/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A form's batch mode: one field of lines, and how many of them it adds.
+/// The batch mode of a form: one field of lines, and how many of them it adds.
 class BatchSection<T> extends StatelessWidget {
   final BatchInput<T> batch;
   final TextEditingController controller;

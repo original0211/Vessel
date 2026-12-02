@@ -12,7 +12,7 @@ class Navigation implements NavigationPort {
 
   // The shell carries exactly three entries (main screen, subscriptions,
   // settings). The record pages retired with the screen plan and logs /
-  // resources moved behind the settings page's advanced gate, so nothing
+  // resources moved behind the advanced gate of the settings page, so nothing
   // else is listed here; openLogs and hasProxies stay only for the port
   // signature.
   @override

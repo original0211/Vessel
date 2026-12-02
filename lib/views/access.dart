@@ -762,7 +762,7 @@ Widget _section(
   );
 }
 
-/// An options row over an existing [ConfigOptionsItem]: the item's own
+/// An options row over an existing [ConfigOptionsItem]: its own
 /// selector, options and writer drive it; the row tap opens the popup
 /// menu out of its end value, as the options row it replaces did.
 class _HaraBoundOptions<T> extends ConsumerWidget {

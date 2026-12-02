@@ -195,8 +195,8 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   rawConfig['mode'] = realPatchConfig.mode.name;
   // auto-route is always on, so without auto-detect-interface the core sends
   // its own outbound back into the TUN unless interface-name binds it, and
-  // interface-name wins over the detected interface anyway. A profile's own
-  // dns-hijack may leave queries to other resolvers unhijacked, so only a
+  // interface-name wins over the detected interface anyway. The own dns-hijack of a profile
+  // may leave queries to other resolvers unhijacked, so only a
   // picked key replaces any:53.
   final tun = {
     if (rawConfig['tun'] is Map) ...rawConfig['tun'] as Map,

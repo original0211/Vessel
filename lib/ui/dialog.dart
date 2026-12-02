@@ -18,7 +18,7 @@ const double _actionHeight = 48;
 const double _textInset = 30;
 const double _alertWidth = 348;
 const double _contentMaxWidth = 300;
-// Material 3 sets a filled field's text 4 in past its content padding.
+// Material 3 sets the text of a filled field 4 in past its content padding.
 const double _fieldInputGap = 4;
 const double _pressGrowth = 4;
 const double _pressPull = 3;

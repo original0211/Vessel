@@ -47,7 +47,7 @@ class GlyphPainter extends CustomPainter {
     canvas.save();
     canvas.scale(size.shortestSide / Glyph.size);
     // Opaque strokes under one alpha keep a translucent color even on overlaps,
-    // and cutouts clear only the glyph's own layer.
+    // and cutouts clear only the own layer of the glyph.
     if (color.a < 1 || (cut && detailScale > 0)) {
       canvas.saveLayer(
         _grid,

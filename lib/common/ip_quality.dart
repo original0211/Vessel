@@ -329,7 +329,7 @@ _Answer? _fromIpApiIs(String ip, Map<String, dynamic> json) {
   );
 }
 
-/// An inferred type is the source's silence about hosting and mobile taken
+/// An inferred type is the silence of the source about hosting and mobile taken
 /// as residential; it only stands in when no source states a type.
 _Answer? _quality(
   String ip,

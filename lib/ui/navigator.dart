@@ -20,7 +20,7 @@ class BaseNavigator {
     return CommonRoute(builder: (context) => child);
   }
 
-  /// The mobile layout drops a home page's navigator, pages and all, so a
+  /// The mobile layout drops the navigator of a home page, pages and all, so a
   /// desktop page left open reopens in the mobile form while its opener stays.
   static Future<T?> push<T>(BuildContext context, Widget child) {
     final navigator = Navigator.of(context);

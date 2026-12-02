@@ -24,7 +24,7 @@ String singBoxSpeedTestConfigPath(String homeDir) {
 
 /// The full sing-box config for [text] — a native document decoded as
 /// is, a Clash profile through the production renderer — reduced to the
-/// temporary instance's shape by [buildSingBoxSpeedTestConfig].
+/// the shape of a temporary instance by [buildSingBoxSpeedTestConfig].
 Map<String, Object?>? singBoxSpeedTestConfigFromProfileText(
   String text, {
   required String targetTag,

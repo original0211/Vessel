@@ -4,7 +4,7 @@ import 'package:kfusion/ui/hara.dart';
 import 'package:material_ui/material_ui.dart';
 
 abstract final class DiscGeometry {
-  // At 157 degrees on the ring's mid-line; diameter 0.16 of the outer radius.
+  // At 157 degrees on the mid-line of the ring; diameter 0.16 of the outer radius.
   static const dotDirection = 157 * math.pi / 180;
   static const dotDiameterRatio = 0.16;
 

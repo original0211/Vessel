@@ -11,7 +11,7 @@ class HaraNavItem {
   final String label;
 }
 
-/// The phone's text navigation bar: one hairline over text entries, the
+/// The text navigation bar of the phone: one hairline over text entries, the
 /// current entry in ink with a short ink rule under its label.
 class HaraNavBar extends StatelessWidget {
   const HaraNavBar({

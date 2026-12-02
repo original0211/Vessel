@@ -506,7 +506,7 @@ class _HaraInputRow extends StatelessWidget {
   }
 }
 
-/// An input row over an existing [ConfigTextItem]: the item's selector,
+/// An input row over an existing [ConfigTextItem]: the selector of the item,
 /// normalization, validation and writer drive it, through the same
 /// input dialog its own row opened.
 class _HaraText extends ConsumerWidget {

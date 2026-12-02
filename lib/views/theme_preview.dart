@@ -114,7 +114,7 @@ class _PreviewChoiceRow<T> extends StatelessWidget {
   }
 }
 
-/// A choice row's thumbnail: the home sketch in the option's own field —
+/// A choice row's thumbnail: the home sketch in the own field of the option —
 /// split vertically when [splitPalette] is set, double-framed for glass,
 /// with [frameColor] where the field is too dark for a hairline to read.
 class HomeSketchThumb extends StatelessWidget {

@@ -45,7 +45,7 @@ final _flatProfile = List<double>.unmodifiable(
   List<double>.filled(_profileTurns, 0),
 );
 
-/// How much of iOS's glass the panes draw (.agents/architecture.md).
+/// How much of the iOS glass the panes draw (.agents/architecture.md).
 enum LiquidGlassQuality { standard, ultra }
 
 /// Whether the navigation dock and the buttons of a page's bar are glass.

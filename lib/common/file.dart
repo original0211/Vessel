@@ -3,7 +3,7 @@ import 'dart:io';
 const _replaceAttempts = 10;
 const _replaceRetryDelay = Duration(milliseconds: 50);
 
-/// The prefix mihomo's `age.DecryptBytes` tells an encrypted config by.
+/// The prefix the mihomo `age.DecryptBytes` tells an encrypted config by.
 const _ageArmorHeader = '-----BEGIN AGE ENCRYPTED FILE-----';
 
 extension FileExt on File {

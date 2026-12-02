@@ -4,7 +4,7 @@ import 'package:kfusion/ui/shape.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
-// Geometry and timing follow Flutter's CupertinoTextMagnifier, which mirrors
+// Geometry and timing follow The Flutter CupertinoTextMagnifier, which mirrors
 // the iOS text loupe; the capsule is drawn as a superellipse instead.
 const _loupeSize = Size(80, 47.5);
 const _loupeGapAboveLineCenter = 26.0;

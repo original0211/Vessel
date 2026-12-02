@@ -137,7 +137,7 @@ class TonalButton extends StatelessWidget {
 
 /// Fills every button below and, as iOS does, leaves a press to the swell of
 /// [ElasticPress]; inside a [TonalButtonGroup] the group is filled. With
-/// [glass] the fills are panes of [LiquidGlass], a filled button's tinted.
+/// [glass] the fills are panes of [LiquidGlass], the tinted fills of a filled button.
 class TonalButtonTheme extends StatelessWidget {
   const TonalButtonTheme({
     super.key,

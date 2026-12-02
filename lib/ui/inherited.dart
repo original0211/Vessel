@@ -69,7 +69,7 @@ class TopInsetScope extends InheritedWidget {
   }
 }
 
-/// How far a page's app bar reaches over the body floating under it.
+/// How far the app bar of a page reaches over the body floating under it.
 class FloatingBarScope extends InheritedWidget {
   final double inset;
 

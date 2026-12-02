@@ -43,7 +43,7 @@ class NestedFormSheet<T> extends ConsumerStatefulWidget {
     required this.formBuilder,
   });
 
-  /// Answers save in the prompt on leaving with the form's own save action,
+  /// Answers save in the prompt on leaving with the own save action of the form,
   /// which closes the sheet once saved and otherwise shows the form why not.
   static void bindSave(BuildContext context, FutureOr<void> Function() save) {
     context.findAncestorStateOfType<_NestedFormSheetState>()?._save = save;

@@ -19,7 +19,7 @@ class WindowManager extends ConsumerStatefulWidget {
   final Widget child;
 
   /// A request to quit from outside the window, such as SIGTERM from `kill`
-  /// or the session ending; exits like the tray's quit.
+  /// or the session ending; exits like the quit of the tray.
   final Stream<ProcessSignal>? terminateSignals;
 
   const WindowManager({super.key, this.terminateSignals, required this.child});

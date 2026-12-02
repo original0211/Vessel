@@ -1,8 +1,8 @@
 part of 'focus.dart';
 
 /// Once a page has no target in a direction, the search continues among the
-/// nodes outside the page (sidebar, navigation bar) from the focused control's
-/// own rect, so left lands on the sidebar item beside it instead of wrapping.
+/// nodes outside the page (sidebar, navigation bar) from the own rect of the focused control,
+/// so left lands on the sidebar item beside it instead of wrapping.
 /// On a remote a row ends at its last control instead of jumping out of band.
 class PageTraversalPolicy extends ReadingOrderTraversalPolicy
     with _CrossScopeFocus {

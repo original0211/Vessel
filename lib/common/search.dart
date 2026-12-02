@@ -30,7 +30,7 @@ class SearchQuery {
 }
 
 extension SearchIterableExt<T> on Iterable<T> {
-  /// [texts] caches each item's text by identity, so it serves one [fieldsOf].
+  /// [texts] caches the text of each item by identity, so it serves one [fieldsOf].
   Iterable<T> whereMatches(
     SearchQuery query,
     Iterable<String?> Function(T item) fieldsOf, {

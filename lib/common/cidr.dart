@@ -46,7 +46,7 @@ Future<List<String>> subtractCidrsTask(
 
 final _decimal = RegExp(r'^(0|[1-9][0-9]{0,2})$');
 
-/// As strict as Go's netip.ParsePrefix, since the core fails a whole config or
+/// As strict as the Go netip.ParsePrefix, since the core fails a whole config or
 /// update on one CIDR that parser refuses.
 bool isCidr(String value) {
   final slash = value.lastIndexOf('/');

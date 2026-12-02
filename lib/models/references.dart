@@ -34,7 +34,7 @@ final _nestedRuleSet = RegExp(
 );
 
 extension RuleReferences on Rule {
-  /// mihomo's ProviderNames: an undeclared one rejects the whole config.
+  /// the mihomo ProviderNames: an undeclared one rejects the whole config.
   List<String> get ruleSets => switch (ruleAction) {
     RuleAction.RULE_SET => [?ruleProvider],
     _ when ruleAction.nestsRules => [

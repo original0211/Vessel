@@ -152,7 +152,7 @@ class ProfilesAction extends _$ProfilesAction {
 
   /// Creates a file profile from a native sing-box JSON config, stored
   /// byte for byte. The mihomo core does not judge it — validation is
-  /// the structural sing-box check, and the kernel's own check at
+  /// the structural sing-box check, and the own check of the kernel at
   /// switch time stays the deep verdict.
   Future<Profile> addNativeSingBoxProfile(String label, String jsonText) async {
     final profile = Profile.normal(label: label);

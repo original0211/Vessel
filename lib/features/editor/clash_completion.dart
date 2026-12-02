@@ -305,7 +305,7 @@ Iterable<CodeForgeSuggestion> _plain(Iterable<String> labels) =>
 String _escapeSnippet(String text) =>
     text.replaceAllMapped(RegExp(r'[$}\\]'), (match) => '\\${match[0]}');
 
-/// The names rules and groups refer to, read from the document's own
+/// The names rules and groups refer to, read from the document itself, from its own
 /// top-level sections.
 class _DocumentNames {
   static const _namingSections = {

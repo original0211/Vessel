@@ -19,7 +19,7 @@ mixin DragBackRouteMixin<T> on ModalRoute<T> {
   bool _dragBackActive = false;
 
   /// What a page hands back to its opener when a pop brings no result of its
-  /// own, as a drag back's does, so the page need not veto pops to answer.
+  /// own, as the one of a drag back does, so the page need not veto pops to answer.
   ValueGetter<Object?>? pageResult;
 
   @override

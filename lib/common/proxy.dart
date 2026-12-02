@@ -9,7 +9,7 @@ final proxy = system.isDesktop && !safeModeBuild ? Proxy() : null;
 
 final systemProxyQueue = proxy == null ? null : SystemProxyQueue(proxy!);
 
-/// Exit's stop goes through the same queue as every other change, so a start
+/// The Exit stop goes through the same queue as every other change, so a start
 /// still waiting behind a slow call cannot turn the proxy back on after it.
 class SystemProxyQueue {
   final Proxy _proxy;

@@ -207,7 +207,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
     final glass = LiquidGlassScope.of(context);
     return Theme(
       data: theme,
-      // `Theme` inserts no `IconTheme`, so the app's light one would color
+      // `Theme` inserts no `IconTheme`, so the light one of the app would color
       // the icons here.
       child: IconTheme(
         data: theme.iconTheme,

@@ -13,7 +13,7 @@ import 'package:material_color_utilities/material_color_utilities.dart'
 import 'package:material_ui/material_ui.dart';
 
 /// `.agents/surfaces.md` explains why each role this replaces leaves
-/// Material's value.
+/// The Material value.
 ColorScheme seededColorScheme({
   required Color seedColor,
   required Brightness brightness,

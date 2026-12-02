@@ -197,7 +197,7 @@ class _SelectionSheetState<T> extends ConsumerState<SelectionSheet<T>>
     );
   }
 
-  /// A section's header leaves with the last of its items to start leaving.
+  /// The header of a section leaves with the last of its items to start leaving.
   Animation<double>? _headerAnimationOf(SelectionSection<T> section) {
     if (!section.items.every(_transitions.isLeaving)) {
       return null;

@@ -15,7 +15,7 @@ import 'edit.dart';
 import 'preview.dart';
 
 /// Updates every url profile in [profiles] and returns the failures, the
-/// same run the profiles pages' update action performs.
+/// same run the update action of the profiles pages performs.
 Future<List<UpdatingMessage>> updateUrlProfiles(
   BuildContext context,
   WidgetRef ref,

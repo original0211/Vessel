@@ -411,8 +411,8 @@ class _MessageTransitionState extends State<_MessageTransition>
       animation: _controller,
       builder: (_, child) {
         final settle = widget.swiped ? 1.0 : _settle.value;
-        // Align rather than SizeTransition: its clip would cut the card's
-        // shadow and the card itself as a swipe carries it out of the row.
+        // Align rather than SizeTransition: its clip would cut the shadow of the card and
+        // the card itself as a swipe carries it out of the row.
         return Align(
           alignment: AlignmentDirectional.topEnd,
           widthFactor: 1,

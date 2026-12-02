@@ -93,7 +93,7 @@ class ClashProvidersAction extends _$ClashProvidersAction {
     }
   }
 
-  /// A subscription's set can share the name, so match by path.
+  /// The set of a subscription can share the name, so match by path.
   Future<ClashProvider?> remoteProviderOf(ExternalProvider external) async {
     final path = external.path;
     if (external.type != 'Rule' ||

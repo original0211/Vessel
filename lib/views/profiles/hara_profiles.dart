@@ -15,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 
 // The Hara A reading of the profiles page: a page title, hairline rows of
 // name over two meta lines, and an add section of text rows. The current
-// profile carries the screen's single vermilion dot beside its semibold
+// profile carries the single vermilion dot of the screen beside its semibold
 // name and the in-use word on the right. Rows read and write through the
 // same providers and actions as the card grid, including its context menu;
 // only the composition is new.

@@ -417,7 +417,7 @@ abstract class Config with _$Config {
 
 const _legacyOverrideDnsKey = 'overrideDns';
 
-/// An off `overrideDns` left a profile's own DNS section alone.
+/// An off `overrideDns` left the own DNS section of a profile alone.
 Config _withLegacyOverrideDns(Config config, Map<String, Object?> json) {
   if (!json.containsKey(_legacyOverrideDnsKey)) {
     return config;

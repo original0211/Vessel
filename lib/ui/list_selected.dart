@@ -96,7 +96,7 @@ class _DecorationListItemState extends State<DecorationListItem> {
     if (!proxyDecorator) {
       return row;
     }
-    // The clip follows the row's shape frame by frame while it is lifted.
+    // The clip follows the shape of the row frame by frame while it is lifted.
     return ClipRSuperellipse(borderRadius: AppRadius.none, child: row);
   }
 }

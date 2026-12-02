@@ -143,8 +143,8 @@ final class CoreRpcClient implements CoreRpcChannel {
       idleTimeout + extensionGrace,
     );
     while (true) {
-      // Silence is measured from the last response or from this request's own
-      // start, whichever is later: an idle app must not shorten a fresh window.
+      // Silence is measured from the last response or from the own start of this request,
+      // whichever is later: an idle app must not shorten a fresh window.
       final silence = _shorter(_sinceLastResponse.elapsed, elapsed.elapsed);
       final remaining = _shorter(
         idleTimeout - silence,
