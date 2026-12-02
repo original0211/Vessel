@@ -805,6 +805,8 @@
   "universalImportNameLabel": "Profile name",
   "universalImportDefaultLabel": "Vessel import",
   "universalImportTemplateLabel": "Routing template",
+  "routingTemplateDefault": "Vessel default",
+  "routingTemplateKeepOriginal": "Keep original configuration",
   "universalImportPreviewTitle": "Parse result",
   "universalImportAndroidNote": "On Android, the sing-box VPN runtime takes over.",
   "universalImportConfirm": "Confirm import",

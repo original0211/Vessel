@@ -1343,6 +1343,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "routeExcludeAddress": MessageLookupByLibrary.simpleMessage(
       "Adresses de route exclues",
     ),
+    "routingTemplateDefault": MessageLookupByLibrary.simpleMessage(
+      "Vessel par défaut",
+    ),
+    "routingTemplateKeepOriginal": MessageLookupByLibrary.simpleMessage(
+      "Conserver la configuration d\'origine",
+    ),
     "ru": MessageLookupByLibrary.simpleMessage("Russe"),
     "rule": MessageLookupByLibrary.simpleMessage("Règle"),
     "ruleActionAndDesc": MessageLookupByLibrary.simpleMessage(

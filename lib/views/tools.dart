@@ -23,9 +23,9 @@ import 'disclaimer.dart';
 import 'theme.dart';
 
 // The settings page in the Hara A reading: a white field, an in-body
-// title, and hairline sections over the half page's own sections,
-// bindings and destinations. The core switch card keeps its panel
-// form — its corner档 and shadow are pinned by the cabin standards.
+// title, and hairline sections over its own sections, bindings and
+// destinations. The core switch card keeps its panel form — its
+// corner tier and shadow are pinned by the cabin standards.
 // Since the flattening (2026-10-31) every destination page sits on
 // this index directly; there is no gate page behind it.
 class ToolsView extends ConsumerStatefulWidget {

@@ -1083,6 +1083,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("再試行"),
     "routeAddress": MessageLookupByLibrary.simpleMessage("ルートアドレス"),
     "routeExcludeAddress": MessageLookupByLibrary.simpleMessage("ルート除外アドレス"),
+    "routingTemplateDefault": MessageLookupByLibrary.simpleMessage(
+      "Vessel デフォルト",
+    ),
+    "routingTemplateKeepOriginal": MessageLookupByLibrary.simpleMessage(
+      "元の設定を保持",
+    ),
     "ru": MessageLookupByLibrary.simpleMessage("ロシア語"),
     "rule": MessageLookupByLibrary.simpleMessage("ルール"),
     "ruleActionAndDesc": MessageLookupByLibrary.simpleMessage("論理ルール AND"),

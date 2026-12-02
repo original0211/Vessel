@@ -805,6 +805,8 @@
   "universalImportNameLabel": "Имя профиля",
   "universalImportDefaultLabel": "Импорт Vessel",
   "universalImportTemplateLabel": "Шаблон маршрутизации",
+  "routingTemplateDefault": "Vessel по умолчанию",
+  "routingTemplateKeepOriginal": "Сохранить исходную конфигурацию",
   "universalImportPreviewTitle": "Результат разбора",
   "universalImportAndroidNote": "На Android управление берёт на себя среда выполнения VPN sing-box.",
   "universalImportConfirm": "Подтвердить импорт",

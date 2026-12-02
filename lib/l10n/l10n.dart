@@ -6749,6 +6749,26 @@ class AppLocalizations {
     );
   }
 
+  /// `Vessel default`
+  String get routingTemplateDefault {
+    return Intl.message(
+      'Vessel default',
+      name: 'routingTemplateDefault',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keep original configuration`
+  String get routingTemplateKeepOriginal {
+    return Intl.message(
+      'Keep original configuration',
+      name: 'routingTemplateKeepOriginal',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Parse result`
   String get universalImportPreviewTitle {
     return Intl.message(

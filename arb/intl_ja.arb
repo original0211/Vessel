@@ -805,6 +805,8 @@
   "universalImportNameLabel": "プロファイル名",
   "universalImportDefaultLabel": "Vessel インポート",
   "universalImportTemplateLabel": "ルーティングテンプレート",
+  "routingTemplateDefault": "Vessel デフォルト",
+  "routingTemplateKeepOriginal": "元の設定を保持",
   "universalImportPreviewTitle": "解析結果",
   "universalImportAndroidNote": "Android では sing-box VPN ランタイムが引き継ぎます。",
   "universalImportConfirm": "インポートを確認",

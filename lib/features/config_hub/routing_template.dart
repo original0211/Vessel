@@ -4,21 +4,14 @@
 /// always kept verbatim, so re-importing with a template can never drop a
 /// node the user already had.
 class RoutingTemplate {
-  const RoutingTemplate({required this.id, required this.label});
+  const RoutingTemplate({required this.id});
 
   final String id;
-  final String label;
 }
 
-const kfusionDefaultTemplate = RoutingTemplate(
-  id: 'kfusion-default',
-  label: 'Vessel 默认',
-);
+const kfusionDefaultTemplate = RoutingTemplate(id: 'kfusion-default');
 
-const keepOriginalTemplate = RoutingTemplate(
-  id: 'keep-original',
-  label: '保留原配置',
-);
+const keepOriginalTemplate = RoutingTemplate(id: 'keep-original');
 
 const routingTemplates = [kfusionDefaultTemplate, keepOriginalTemplate];
 

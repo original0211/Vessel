@@ -1305,6 +1305,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "routeExcludeAddress": MessageLookupByLibrary.simpleMessage(
       "Исключённые адреса маршрутов",
     ),
+    "routingTemplateDefault": MessageLookupByLibrary.simpleMessage(
+      "Vessel по умолчанию",
+    ),
+    "routingTemplateKeepOriginal": MessageLookupByLibrary.simpleMessage(
+      "Сохранить исходную конфигурацию",
+    ),
     "ru": MessageLookupByLibrary.simpleMessage("Русский"),
     "rule": MessageLookupByLibrary.simpleMessage("Правило"),
     "ruleActionAndDesc": MessageLookupByLibrary.simpleMessage(

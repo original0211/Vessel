@@ -805,6 +805,8 @@
   "universalImportNameLabel": "Nom du profil",
   "universalImportDefaultLabel": "Import Vessel",
   "universalImportTemplateLabel": "Modèle de routage",
+  "routingTemplateDefault": "Vessel par défaut",
+  "routingTemplateKeepOriginal": "Conserver la configuration d'origine",
   "universalImportPreviewTitle": "Résultat de l'analyse",
   "universalImportAndroidNote": "Sur Android, le runtime VPN sing-box prend le relais.",
   "universalImportConfirm": "Confirmer l'import",

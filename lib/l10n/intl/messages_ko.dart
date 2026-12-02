@@ -1067,6 +1067,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "retry": MessageLookupByLibrary.simpleMessage("다시 시도"),
     "routeAddress": MessageLookupByLibrary.simpleMessage("라우팅 주소"),
     "routeExcludeAddress": MessageLookupByLibrary.simpleMessage("라우팅 제외 주소"),
+    "routingTemplateDefault": MessageLookupByLibrary.simpleMessage(
+      "Vessel 기본값",
+    ),
+    "routingTemplateKeepOriginal": MessageLookupByLibrary.simpleMessage(
+      "원래 구성 유지",
+    ),
     "ru": MessageLookupByLibrary.simpleMessage("러시아어"),
     "rule": MessageLookupByLibrary.simpleMessage("규칙"),
     "ruleActionAndDesc": MessageLookupByLibrary.simpleMessage("논리 규칙 AND"),

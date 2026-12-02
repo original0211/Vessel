@@ -448,24 +448,57 @@ void main() {
       expect('backgroundColor: palette.surface'.allMatches(surface).length, 2);
     });
 
-    test('no Han string literals in the import view, the core card or the '
-        'profile editor', () {
-      final offenders = <String>[];
+    test('no Han string literals in lib beyond the pinned exemptions', () {
+      // The pinned files hold locale data, match patterns and the
+      // sing-box layer's one-language message channel (D28-FIX-SWEEP).
+      const exemptions = <String, int>{
+        'lib/common/country_name.dart': 59,
+        'lib/models/config.dart': 11,
+        'lib/views/profiles/singbox_degradations.dart': 10,
+        'lib/features/config_hub/singbox_render.dart': 10,
+        'lib/features/config_hub/singbox_action.dart': 19,
+        'lib/features/config_hub/core_switch.dart': 9,
+        'lib/features/config_hub/singbox_native.dart': 4,
+        'lib/core/singbox/singbox_binary.dart': 12,
+        'lib/core/singbox/singbox_runner.dart': 5,
+      };
+      bool inScope(String path) {
+        if (path.startsWith('lib/l10n/intl/')) return false;
+        if (path.contains('/generated/')) return false;
+        if (path.endsWith('.g.dart') || path.endsWith('.freezed.dart')) {
+          return false;
+        }
+        return true;
+      }
+
       final literal = RegExp(
         r"'([^'\\]|\\.)*'"
         '|'
         r'"([^"\\]|\\.)*"',
       );
       final han = RegExp(r'[一-鿿]');
-      for (final path in const [
-        'lib/views/profiles/universal_import.dart',
-        'lib/views/config/general.dart',
-        'lib/views/profiles/edit.dart',
-      ]) {
+      final dartFiles =
+          Directory('lib')
+              .listSync(recursive: true)
+              .whereType<File>()
+              .map((file) => file.path.replaceAll('\\', '/'))
+              .where((path) => path.endsWith('.dart') && inScope(path))
+              .toList()
+            ..sort();
+      final offenders = <String>[];
+      for (final path in dartFiles) {
+        var count = 0;
         for (final match in literal.allMatches(read(path))) {
-          if (han.hasMatch(match.group(0)!)) {
-            offenders.add('$path: ${match.group(0)}');
-          }
+          if (han.hasMatch(match.group(0)!)) count++;
+        }
+        final pinned = exemptions[path] ?? 0;
+        if (count != pinned) {
+          offenders.add('$path: $count Han literals, pinned $pinned');
+        }
+      }
+      for (final path in exemptions.keys) {
+        if (!dartFiles.contains(path)) {
+          offenders.add('$path: pinned but missing from lib/');
         }
       }
       expect(offenders, isEmpty, reason: offenders.join('\n'));

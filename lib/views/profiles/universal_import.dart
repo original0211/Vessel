@@ -28,6 +28,18 @@ class UniversalImportView extends ConsumerStatefulWidget {
       _UniversalImportViewState();
 }
 
+/// The display name of a routing template; templates carry only an id,
+/// so the name is localized here at the one place they are presented.
+String routingTemplateLabel(AppLocalizations l10n, RoutingTemplate template) {
+  if (template.id == kfusionDefaultTemplate.id) {
+    return l10n.routingTemplateDefault;
+  }
+  if (template.id == keepOriginalTemplate.id) {
+    return l10n.routingTemplateKeepOriginal;
+  }
+  return template.id;
+}
+
 class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
   final _urlController = TextEditingController();
   final _pasteController = TextEditingController();
@@ -329,7 +341,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Text(
-                              currentTemplate.label,
+                              routingTemplateLabel(l10n, currentTemplate),
                               style: HaraText.nodeName(
                                 context,
                                 palette.ink,
@@ -345,7 +357,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                         items: [
                           for (final template in routingTemplates)
                             CommonPopupMenuItem(
-                              label: template.label,
+                              label: routingTemplateLabel(l10n, template),
                               checked: template.id == _templateId,
                               onPressed: () =>
                                   setState(() => _templateId = template.id),

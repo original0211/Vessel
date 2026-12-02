@@ -805,6 +805,8 @@
   "universalImportNameLabel": "프로필 이름",
   "universalImportDefaultLabel": "Vessel 가져오기",
   "universalImportTemplateLabel": "라우팅 템플릿",
+  "routingTemplateDefault": "Vessel 기본값",
+  "routingTemplateKeepOriginal": "원래 구성 유지",
   "universalImportPreviewTitle": "분석 결과",
   "universalImportAndroidNote": "Android에서는 sing-box VPN 런타임이 담당합니다.",
   "universalImportConfirm": "가져오기 확인",

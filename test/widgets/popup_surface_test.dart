@@ -108,7 +108,7 @@ void main() {
         final palette = HaraPalette.of(brightness);
         expect(find.byType(DropdownButton<String>), findsNothing);
 
-        await tester.tap(find.text('Vessel 默认'));
+        await tester.tap(find.text('Vessel default'));
         await tester.pumpAndSettle();
 
         final card = tester.widget<PopupMenuCard>(find.byType(PopupMenuCard));
@@ -125,15 +125,15 @@ void main() {
       tester,
     ) async {
       await pumpView(tester, Brightness.light);
-      await tester.tap(find.text('Vessel 默认'));
+      await tester.tap(find.text('Vessel default'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('保留原配置'));
+      await tester.tap(find.text('Keep original configuration'));
       await tester.pumpAndSettle();
 
       expect(find.byType(PopupMenuCard), findsNothing);
-      expect(find.text('保留原配置'), findsOneWidget);
+      expect(find.text('Keep original configuration'), findsOneWidget);
 
-      await tester.tap(find.text('保留原配置'));
+      await tester.tap(find.text('Keep original configuration'));
       await tester.pumpAndSettle();
       expect(find.byType(PopupMenuCard), findsOneWidget);
       expect(checkGlyph(), findsOneWidget);

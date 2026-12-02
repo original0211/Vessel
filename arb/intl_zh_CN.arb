@@ -805,6 +805,8 @@
   "universalImportNameLabel": "配置名称",
   "universalImportDefaultLabel": "Vessel 导入",
   "universalImportTemplateLabel": "路由模板",
+  "routingTemplateDefault": "Vessel 默认",
+  "routingTemplateKeepOriginal": "保留原配置",
   "universalImportPreviewTitle": "解析结果",
   "universalImportAndroidNote": "Android 由 sing-box VPN 运行时接管。",
   "universalImportConfirm": "确认导入",

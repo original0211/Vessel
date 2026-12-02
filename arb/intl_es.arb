@@ -805,6 +805,8 @@
   "universalImportNameLabel": "Nombre del perfil",
   "universalImportDefaultLabel": "Importación de Vessel",
   "universalImportTemplateLabel": "Plantilla de enrutamiento",
+  "routingTemplateDefault": "Vessel predeterminado",
+  "routingTemplateKeepOriginal": "Conservar la configuración original",
   "universalImportPreviewTitle": "Resultado del análisis",
   "universalImportAndroidNote": "En Android, el tiempo de ejecución VPN de sing-box toma el control.",
   "universalImportConfirm": "Confirmar importación",
