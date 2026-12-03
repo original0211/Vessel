@@ -7,6 +7,7 @@ import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/core/singbox/singbox_binary.dart';
+import 'package:kfusion/core/singbox/singbox_message.dart';
 import 'package:path/path.dart' as p;
 
 class _FakeDownloader implements SingBoxDownloader {
@@ -148,11 +149,9 @@ void main() {
     await expectLater(
       ensure(binaryManager),
       throwsA(
-        isA<SingBoxBinaryException>().having(
-          (e) => e.message,
-          'message',
-          contains('下载 sing-box 失败'),
-        ),
+        isA<SingBoxBinaryException>()
+            .having((e) => e.msg.code, 'code', SingBoxMsg.downloadFailedGeneric)
+            .having((e) => e.msg.rawTail, 'rawTail', contains('boom')),
       ),
     );
     expect(await File(singBoxManagedPath(tempDir.path)).exists(), isFalse);
@@ -219,7 +218,11 @@ void main() {
         systemProxy: 'PROXY 127.0.0.1:7890',
         appProxy: 'PROXY localhost:7891',
       );
-      expect(routes.map((route) => route.label), ['系统代理', '核心代理', '直连']);
+      expect(routes.map((route) => route.kind), [
+        SingBoxRouteKind.systemProxy,
+        SingBoxRouteKind.appProxy,
+        SingBoxRouteKind.direct,
+      ]);
     });
 
     test('drops duplicates, DIRECT answers and empty values', () {
@@ -227,7 +230,10 @@ void main() {
         systemProxy: 'PROXY 127.0.0.1:7890',
         appProxy: 'PROXY 127.0.0.1:7890',
       );
-      expect(routes.map((route) => route.label), ['系统代理', '直连']);
+      expect(routes.map((route) => route.kind), [
+        SingBoxRouteKind.systemProxy,
+        SingBoxRouteKind.direct,
+      ]);
       expect(singBoxDownloadRoutes(systemProxy: null, appProxy: 'DIRECT'), [
         singBoxDirectRoute,
       ]);
@@ -295,7 +301,7 @@ void main() {
     test('goes through the system proxy when one is set', () async {
       await serveOrigin(serveBytes);
       await serveProxy();
-      final routes = <String>[];
+      final routes = <SingBoxRouteKind>[];
       final target = File(p.join(dir.path, 'out.zip'));
       await downloader(systemProxy: 'PROXY 127.0.0.1:${proxy.port}').download(
         Uri.parse('http://127.0.0.1:${origin.port}/file'),
@@ -305,13 +311,13 @@ void main() {
       );
       expect(await target.readAsString(), 'zip-bytes');
       expect(proxyHits, 1);
-      expect(routes, ['系统代理']);
+      expect(routes, [SingBoxRouteKind.systemProxy]);
     });
 
     test('falls back to direct when the system proxy is dead', () async {
       await serveOrigin(serveBytes);
       await serveProxy();
-      final routes = <String>[];
+      final routes = <SingBoxRouteKind>[];
       final target = File(p.join(dir.path, 'out.zip'));
       await downloader(systemProxy: 'PROXY 127.0.0.1:1').download(
         Uri.parse('http://127.0.0.1:${origin.port}/file'),
@@ -321,13 +327,13 @@ void main() {
       );
       expect(await target.readAsString(), 'zip-bytes');
       expect(originHits, 1);
-      expect(routes, ['系统代理', '直连']);
+      expect(routes, [SingBoxRouteKind.systemProxy, SingBoxRouteKind.direct]);
     });
 
     test('uses the app core route when no system proxy is set', () async {
       await serveOrigin(serveBytes);
       await serveProxy();
-      final routes = <String>[];
+      final routes = <SingBoxRouteKind>[];
       final target = File(p.join(dir.path, 'out.zip'));
       await downloader().download(
         Uri.parse('http://127.0.0.1:${origin.port}/file'),
@@ -337,13 +343,13 @@ void main() {
       );
       expect(await target.readAsString(), 'zip-bytes');
       expect(proxyHits, 1);
-      expect(routes, ['核心代理']);
+      expect(routes, [SingBoxRouteKind.appProxy]);
     });
 
     test('a stalled hop counts as failed and the next route runs', () async {
       await serveOrigin(serveBytes);
       await serveProxy(hang: true);
-      final routes = <String>[];
+      final routes = <SingBoxRouteKind>[];
       final target = File(p.join(dir.path, 'out.zip'));
       await downloader(systemProxy: 'PROXY 127.0.0.1:${proxy.port}').download(
         Uri.parse('http://127.0.0.1:${origin.port}/file'),
@@ -352,7 +358,7 @@ void main() {
         appProxyRoute: (_) => null,
       );
       expect(await target.readAsString(), 'zip-bytes');
-      expect(routes, ['系统代理', '直连']);
+      expect(routes, [SingBoxRouteKind.systemProxy, SingBoxRouteKind.direct]);
     });
 
     test('a server error does not hop to the next route', () async {
@@ -369,11 +375,9 @@ void main() {
           appProxyRoute: (_) => null,
         ),
         throwsA(
-          isA<SingBoxBinaryException>().having(
-            (e) => e.message,
-            'message',
-            contains('服务器返回 404'),
-          ),
+          isA<SingBoxBinaryException>()
+              .having((e) => e.msg.code, 'code', SingBoxMsg.downloadFailedHttp)
+              .having((e) => e.msg.args['statusCode'], 'statusCode', 404),
         ),
       );
       expect(originHits, 1);
@@ -390,11 +394,16 @@ void main() {
           appProxyRoute: (_) => null,
         ),
         throwsA(
-          isA<SingBoxBinaryException>().having(
-            (e) => e.message,
-            'message',
-            allOf(contains('已依次尝试'), contains('系统代理'), contains('直连')),
-          ),
+          isA<SingBoxBinaryException>()
+              .having(
+                (e) => e.msg.code,
+                'code',
+                SingBoxMsg.downloadFailedAllRoutes,
+              )
+              .having((e) => e.msg.args['routes'], 'routes', [
+                SingBoxMsg.downloadRouteSystemProxy,
+                SingBoxMsg.downloadRouteDirect,
+              ]),
         ),
       );
       expect(await target.exists(), isFalse);

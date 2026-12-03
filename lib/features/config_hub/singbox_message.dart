@@ -1,113 +1,28 @@
-import 'package:flutter/foundation.dart';
+import 'package:intl/intl.dart';
+import 'package:kfusion/core/singbox/singbox_message.dart';
 import 'package:kfusion/l10n/l10n.dart';
 
-/// A user-facing sing-box sentence, named so its producer never writes
-/// the sentence itself; presentation renders the code per reader.
-enum SingBoxMsg {
-  runningTun,
-  runningSystemProxy,
-  runningNativeTun,
-  runningNativeProxy,
-  runningRenderedTun,
-  runningRenderedProxy,
-  runningUntranslatedSuffix,
-  crashedExit,
-  detailEmptyOrUnknownClash,
-  detailNativeForMihomo,
-  detailNativeNoClashApi,
-  detailNoUsableOutbound,
-  detailNoUsableOutboundSummary,
-  detailPanelUnresponsive,
-  detailMihomoStopFailed,
-  detailMihomoStopUnreleased,
-  dropProtocols,
-  dropNodesUnusable,
-  dropGroupsDead,
-  dropGroupTypes,
-  dropRejectMembers,
-  dropRules,
-  dropOthers,
-  startAlreadyRunning,
-  startExitedEarly,
-  startNotReady,
-  switchPortNotReleased,
-  downloadRouteDirect,
-  downloadRouteSystemProxy,
-  downloadRouteAppProxy,
-  downloadFailedAllRoutes,
-  downloadFailedHttp,
-  downloadUnsupportedArch,
-  downloadTimeout,
-  downloadFailedGeneric,
-  downloadChecksumMismatch,
-  downloadNoBinaryInArchive,
-  nativeInvalidJson,
-  nativeTopNotObject,
-  nativeMissingOutbounds,
-  portBusyUnknown,
-  portBusyLeftoverSingBox,
-  portBusyOwnMihomo,
-  portBusyUnknownProgram,
-  portBusyNamedProgram,
-}
-
-/// One coded sentence: its [SingBoxMsg] plus the values its template
-/// fills in — numbers, enum names and user data only; an outside
-/// program's words ride [rawTail], never a template.
-class SingBoxMessage {
-  const SingBoxMessage(this.code, {this.args = const {}, this.rawTail = ''});
-
-  final SingBoxMsg code;
-  final Map<String, Object> args;
-
-  /// An outside program's own words, kept untranslated.
-  final String rawTail;
-
-  @override
-  bool operator ==(Object other) =>
-      other is SingBoxMessage &&
-      other.code == code &&
-      other.rawTail == rawTail &&
-      mapEquals(other.args, args);
-
-  @override
-  int get hashCode => Object.hash(code, rawTail, args.length);
-}
-
-/// A failure's detail line as structure: coded segments, then the
-/// failing layer's raw words, joined by [joiner] as the producer chose.
-class SingBoxDetail {
-  const SingBoxDetail({
-    this.messages = const [],
-    this.rawDetail = '',
-    this.joiner = '',
-  });
-
-  static const empty = SingBoxDetail();
-
-  final List<SingBoxMessage> messages;
-
-  /// External or not-yet-coded text, presented as it arrived.
-  final String rawDetail;
-  final String joiner;
-
-  bool get isEmpty => messages.isEmpty && rawDetail.isEmpty;
-
-  @override
-  bool operator ==(Object other) =>
-      other is SingBoxDetail &&
-      other.rawDetail == rawDetail &&
-      other.joiner == joiner &&
-      listEquals(other.messages, messages);
-
-  @override
-  int get hashCode => Object.hash(rawDetail, joiner, messages.length);
-}
+export 'package:kfusion/core/singbox/singbox_message.dart';
 
 int _intArg(Map<String, Object> args, String name) =>
     (args[name] as num?)?.toInt() ?? 0;
 
 Object _arg(Map<String, Object> args, String name) => args[name] ?? '';
+
+/// The attempted routes of a failed download, each rendered in the
+/// reader's language and joined the way that language lists things.
+String _routesText(AppLocalizations l10n, Map<String, Object> args) {
+  final routes = args['routes'];
+  if (routes is List) {
+    final separator = (Intl.defaultLocale ?? '').startsWith('zh') ? '、' : ', ';
+    return routes
+        .map(
+          (route) => singBoxMsgText(l10n, SingBoxMessage(route as SingBoxMsg)),
+        )
+        .join(separator);
+  }
+  return _arg(args, 'routes').toString();
+}
 
 /// Renders one coded sentence in [l10n]'s language.
 String singBoxMsgText(AppLocalizations l10n, SingBoxMessage message) {
@@ -172,7 +87,7 @@ String singBoxMsgText(AppLocalizations l10n, SingBoxMessage message) {
     SingBoxMsg.downloadRouteSystemProxy => l10n.singBoxDownloadRouteSystemProxy,
     SingBoxMsg.downloadRouteAppProxy => l10n.singBoxDownloadRouteAppProxy,
     SingBoxMsg.downloadFailedAllRoutes => l10n.singBoxDownloadFailedAllRoutes(
-      _arg(args, 'routes'),
+      _routesText(l10n, args),
     ),
     SingBoxMsg.downloadFailedHttp => l10n.singBoxDownloadFailedHttp(
       _intArg(args, 'statusCode'),

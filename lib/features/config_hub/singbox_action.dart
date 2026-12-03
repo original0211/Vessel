@@ -32,6 +32,7 @@ class SingBoxStatus {
     this.failedStage,
     this.restored = false,
     this.stageDetail = '',
+    this.stageRoute,
     this.failureDetail = SingBoxDetail.empty,
   });
 
@@ -60,6 +61,9 @@ class SingBoxStatus {
 
   /// Live detail for the current stage, such as a download percent.
   final String stageDetail;
+
+  /// The download route a stage detail names, when it names one.
+  final SingBoxMessage? stageRoute;
 
   /// The failing layer's own message, shown under the failure sentence.
   final SingBoxDetail failureDetail;
@@ -181,7 +185,11 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     int? profileId;
     _PreparedSingBox? prepared;
 
-    void emitStage(CoreSwitchStage stage, {String detail = ''}) {
+    void emitStage(
+      CoreSwitchStage stage, {
+      String detail = '',
+      SingBoxMessage? route,
+    }) {
       state = AsyncData(
         SingBoxStatus(
           state: SingBoxState.starting,
@@ -189,6 +197,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           switchTarget: target,
           switchFrom: runningCore,
           stageDetail: detail,
+          stageRoute: route,
         ),
       );
     }
@@ -376,8 +385,8 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         }
         return _startSingBoxMechanics(
           ready,
-          onProgress: (detail) =>
-              emitStage(CoreSwitchStage.starting, detail: detail),
+          onProgress: (detail, route) =>
+              emitStage(CoreSwitchStage.starting, detail: detail, route: route),
         );
       }
       try {
@@ -654,7 +663,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
   /// also where the binary is fetched, with progress going to [onProgress].
   Future<CoreSwitchStepResult> _startSingBoxMechanics(
     _PreparedSingBox prepared, {
-    void Function(String detail)? onProgress,
+    void Function(String detail, SingBoxMessage? route)? onProgress,
   }) async {
     if (system.isAndroid) {
       final service = singBoxService;
@@ -701,21 +710,24 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       final homeDir = await appPath.homeDirPath;
       final stored = await Preferences().getSingBoxBinaryPath();
       var lastPercent = -1;
-      String? downloadRoute;
+      SingBoxRouteKind? downloadRoute;
       final binary = await singBoxBinaryManager.ensure(
         executableDir: appPath.executableDirPath,
         homeDir: homeDir,
         storedPath: stored,
         appProxyRoute: (url) =>
             FlClashHttpOverrides.findProxyForReader(ref.read, url),
-        onRoute: (label) => downloadRoute = label,
+        onRoute: (kind) => downloadRoute = kind,
         onProgress: (received, total) {
           if (total == null || onProgress == null) return;
           final percent = received * 100 ~/ total;
           if (percent == lastPercent) return;
           lastPercent = percent;
           final route = downloadRoute;
-          onProgress(route == null ? '$percent%' : '$percent% · $route');
+          onProgress(
+            '$percent%',
+            route == null ? null : SingBoxMessage(singBoxRouteMsg(route)),
+          );
         },
       );
       final configDir = Directory('$homeDir${Platform.pathSeparator}singbox');
@@ -777,7 +789,10 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     } on SingBoxBinaryException catch (error) {
       return CoreSwitchStepResult(
         failure: CoreSwitchFailure.binaryUnavailable,
-        detail: SingBoxDetail(rawDetail: error.message),
+        detail: SingBoxDetail(
+          messages: [error.msg],
+          rawDetail: error.msg.rawTail,
+        ),
       );
     } catch (_) {
       return const CoreSwitchStepResult(failure: CoreSwitchFailure.startFailed);

@@ -457,7 +457,6 @@ void main() {
         'lib/views/profiles/singbox_degradations.dart': 10,
         'lib/features/config_hub/singbox_render.dart': 12,
         'lib/features/config_hub/singbox_action.dart': 25,
-        'lib/core/singbox/singbox_binary.dart': 12,
         'lib/core/singbox/singbox_runner.dart': 7,
       };
       bool inScope(String path) {

@@ -111,6 +111,32 @@ void main() {
     }
   });
 
+  test(
+    'an all-routes failure lists the attempted routes per language',
+    () async {
+      const message = SingBoxMessage(
+        SingBoxMsg.downloadFailedAllRoutes,
+        args: {
+          'routes': [
+            SingBoxMsg.downloadRouteSystemProxy,
+            SingBoxMsg.downloadRouteDirect,
+          ],
+        },
+      );
+      expect(
+        singBoxMsgText(zh, message),
+        '下载 sing-box 失败：已依次尝试系统代理、直连，均未成功。请检查网络后重试。',
+      );
+      // English rendering needs its own load; setup leaves Chinese loaded.
+      final enLoaded = await AppLocalizations.load(const Locale('en'));
+      expect(
+        singBoxMsgText(enLoaded, message),
+        contains('System proxy, Direct'),
+      );
+      await AppLocalizations.load(const Locale('zh_CN'));
+    },
+  );
+
   test('the unknown-code sentence names the code it could not render', () {
     expect(en.singBoxMsgUnknown('leftoverCode'), contains('leftoverCode'));
     expect(zh.singBoxMsgUnknown('leftoverCode'), contains('leftoverCode'));

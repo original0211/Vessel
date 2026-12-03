@@ -8,6 +8,7 @@ import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:win32_registry/win32_registry.dart';
 
+import 'singbox_message.dart';
 import 'singbox_runner.dart';
 
 /// The sing-box release the managed download installs.
@@ -43,9 +44,12 @@ String singBoxManagedPath(String homeDir) {
 }
 
 class SingBoxBinaryException implements Exception {
-  SingBoxBinaryException(this.message);
+  SingBoxBinaryException(this.msg);
 
-  final String message;
+  /// The failure as a coded sentence; presentation renders this.
+  final SingBoxMessage msg;
+
+  String get message => 'SingBoxBinaryException(${msg.code.name})';
 
   @override
   String toString() => message;
@@ -53,21 +57,34 @@ class SingBoxBinaryException implements Exception {
 
 typedef SingBoxProgress = void Function(int received, int? total);
 
-typedef SingBoxRouteReporter = void Function(String label);
+typedef SingBoxRouteReporter = void Function(SingBoxRouteKind kind);
+
+/// One way to reach the download host, named by kind, not by label.
+enum SingBoxRouteKind { systemProxy, appProxy, direct }
+
+SingBoxMsg singBoxRouteMsg(SingBoxRouteKind kind) {
+  return switch (kind) {
+    SingBoxRouteKind.systemProxy => SingBoxMsg.downloadRouteSystemProxy,
+    SingBoxRouteKind.appProxy => SingBoxMsg.downloadRouteAppProxy,
+    SingBoxRouteKind.direct => SingBoxMsg.downloadRouteDirect,
+  };
+}
 
 /// One way to reach the download host. A download tries its routes in
 /// order until one delivers the file.
 class SingBoxDownloadRoute {
-  const SingBoxDownloadRoute(this.label, this.proxy);
+  const SingBoxDownloadRoute(this.kind, this.proxy);
 
-  /// User-facing name of the route: 系统代理 / 核心代理 / 直连.
-  final String label;
+  final SingBoxRouteKind kind;
 
   /// The `findProxy` answer for this route, e.g. `PROXY 127.0.0.1:7890`.
   final String proxy;
 }
 
-const singBoxDirectRoute = SingBoxDownloadRoute('直连', 'DIRECT');
+const singBoxDirectRoute = SingBoxDownloadRoute(
+  SingBoxRouteKind.direct,
+  'DIRECT',
+);
 
 typedef SingBoxSystemProxyReader = String? Function();
 
@@ -134,15 +151,15 @@ List<SingBoxDownloadRoute> singBoxDownloadRoutes({
   String? appProxy,
 }) {
   final routes = <SingBoxDownloadRoute>[];
-  void add(String label, String? proxy) {
+  void add(SingBoxRouteKind kind, String? proxy) {
     final value = proxy?.trim() ?? '';
     if (value.isEmpty || value == 'DIRECT') return;
     if (routes.any((route) => route.proxy == value)) return;
-    routes.add(SingBoxDownloadRoute(label, value));
+    routes.add(SingBoxDownloadRoute(kind, value));
   }
 
-  add('系统代理', systemProxy);
-  add('核心代理', appProxy);
+  add(SingBoxRouteKind.systemProxy, systemProxy);
+  add(SingBoxRouteKind.appProxy, appProxy);
   routes.add(singBoxDirectRoute);
   return routes;
 }
@@ -187,7 +204,7 @@ class HttpSingBoxDownloader implements SingBoxDownloader {
       appProxy: appProxyRoute?.call(url),
     );
     for (final route in routes) {
-      onRoute?.call(route.label);
+      onRoute?.call(route.kind);
       try {
         await _downloadVia(url, target, route.proxy, onProgress: onProgress);
         return;
@@ -196,9 +213,12 @@ class HttpSingBoxDownloader implements SingBoxDownloader {
       }
     }
     throw SingBoxBinaryException(
-      '下载 sing-box 失败：已依次尝试'
-      '${routes.map((route) => route.label).join('、')}，均未成功。'
-      '请检查网络后重试。',
+      SingBoxMessage(
+        SingBoxMsg.downloadFailedAllRoutes,
+        args: {
+          'routes': [for (final route in routes) singBoxRouteMsg(route.kind)],
+        },
+      ),
     );
   }
 
@@ -218,7 +238,10 @@ class HttpSingBoxDownloader implements SingBoxDownloader {
       if (response.statusCode != HttpStatus.ok) {
         // The server answered, so the route works; hopping cannot fix this.
         throw SingBoxBinaryException(
-          '下载 sing-box 失败：服务器返回 ${response.statusCode}。',
+          SingBoxMessage(
+            SingBoxMsg.downloadFailedHttp,
+            args: {'statusCode': response.statusCode},
+          ),
         );
       }
       final total = response.contentLength > 0 ? response.contentLength : null;
@@ -331,7 +354,12 @@ class SingBoxBinaryManager {
     final arch = _arch();
     final expected = _zipSha256[arch];
     if (expected == null) {
-      throw SingBoxBinaryException('不支持的 Windows 架构：$arch。');
+      throw SingBoxBinaryException(
+        SingBoxMessage(
+          SingBoxMsg.downloadUnsupportedArch,
+          args: {'arch': arch},
+        ),
+      );
     }
     final dir = Directory(p.join(homeDir, 'singbox'));
     await dir.create(recursive: true);
@@ -349,18 +377,24 @@ class SingBoxBinaryManager {
           .timeout(
             downloadTimeout,
             onTimeout: () {
-              throw SingBoxBinaryException('下载 sing-box 超时，请检查网络后重试。');
+              throw SingBoxBinaryException(
+                const SingBoxMessage(SingBoxMsg.downloadTimeout),
+              );
             },
           );
     } on SingBoxBinaryException {
       rethrow;
     } catch (e) {
-      throw SingBoxBinaryException('下载 sing-box 失败，请检查网络后重试。（$e）');
+      throw SingBoxBinaryException(
+        SingBoxMessage(SingBoxMsg.downloadFailedGeneric, rawTail: '（$e）'),
+      );
     }
     final digest = await sha256.bind(zipFile.openRead()).first;
     if (digest.toString() != expected) {
       await _deleteQuietly(zipFile);
-      throw SingBoxBinaryException('下载的 sing-box 压缩包校验不符，已删除，请重试。');
+      throw SingBoxBinaryException(
+        const SingBoxMessage(SingBoxMsg.downloadChecksumMismatch),
+      );
     }
     final extract = _extract ?? _extractInIsolate;
     final tempExe = File('$targetPath.download');
@@ -368,7 +402,9 @@ class SingBoxBinaryManager {
     if (!extracted || !tempExe.existsSync()) {
       await _deleteQuietly(tempExe);
       await _deleteQuietly(zipFile);
-      throw SingBoxBinaryException('下载的 sing-box 压缩包里没有可用的 sing-box.exe。');
+      throw SingBoxBinaryException(
+        const SingBoxMessage(SingBoxMsg.downloadNoBinaryInArchive),
+      );
     }
     await tempExe.rename(targetPath);
     await _deleteQuietly(zipFile);

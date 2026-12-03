@@ -69,7 +69,12 @@ String coreSwitchStageText(AppLocalizations l10n, SingBoxStatus status) {
     null => status.message,
   };
   final detail = status.stageDetail;
-  return detail.isEmpty ? base : '$base $detail';
+  final route = status.stageRoute;
+  final tail = [
+    if (detail.isNotEmpty) detail,
+    if (route != null) singBoxMsgText(l10n, route),
+  ].join(' · ');
+  return tail.isEmpty ? base : '$base $tail';
 }
 
 /// The one sentence a failed switch shows; raw exception text never reaches it.
@@ -121,8 +126,8 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
   var _binaryChecked = false;
   var _downloading = false;
   double? _progress;
-  String? _downloadError;
-  String? _downloadRoute;
+  SingBoxMessage? _downloadError;
+  SingBoxMessage? _downloadRoute;
 
   @override
   void initState() {
@@ -164,9 +169,11 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
         storedPath: stored,
         appProxyRoute: (url) =>
             FlClashHttpOverrides.findProxyForReader(ref.read, url),
-        onRoute: (label) {
+        onRoute: (kind) {
           if (!mounted) return;
-          setState(() => _downloadRoute = label);
+          setState(
+            () => _downloadRoute = SingBoxMessage(singBoxRouteMsg(kind)),
+          );
         },
         onProgress: (received, total) {
           if (!mounted || total == null) return;
@@ -180,11 +187,20 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
         _binaryChecked = true;
         _downloading = false;
       });
+    } on SingBoxBinaryException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _downloading = false;
+        _downloadError = e.msg;
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() {
         _downloading = false;
-        _downloadError = e.toString();
+        _downloadError = SingBoxMessage(
+          SingBoxMsg.downloadFailedGeneric,
+          rawTail: '（$e）',
+        );
       });
     }
   }
@@ -233,8 +249,12 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
                 : l10n.binaryPathLabel(binary)),
       downloading: _downloading,
       progress: _progress,
-      downloadRoute: _downloadRoute,
-      downloadError: _downloadError,
+      downloadRoute: _downloadRoute == null
+          ? null
+          : singBoxMsgText(l10n, _downloadRoute!),
+      downloadError: _downloadError == null
+          ? null
+          : singBoxMsgText(l10n, _downloadError!) + _downloadError!.rawTail,
       onDownload: _downloadBinary,
       showSwitch: system.isAndroid || (system.isWindows && binary != null),
       selectedCore: coreSwitchSelectedCore(
