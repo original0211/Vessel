@@ -455,12 +455,12 @@ void main() {
         'lib/common/country_name.dart': 59,
         'lib/models/config.dart': 11,
         'lib/views/profiles/singbox_degradations.dart': 10,
-        'lib/features/config_hub/singbox_render.dart': 10,
-        'lib/features/config_hub/singbox_action.dart': 19,
+        'lib/features/config_hub/singbox_render.dart': 12,
+        'lib/features/config_hub/singbox_action.dart': 25,
         'lib/features/config_hub/core_switch.dart': 9,
         'lib/features/config_hub/singbox_native.dart': 4,
         'lib/core/singbox/singbox_binary.dart': 12,
-        'lib/core/singbox/singbox_runner.dart': 5,
+        'lib/core/singbox/singbox_runner.dart': 7,
       };
       bool inScope(String path) {
         if (path.startsWith('lib/l10n/intl/')) return false;
@@ -471,12 +471,25 @@ void main() {
         return true;
       }
 
-      final literal = RegExp(
-        r"'([^'\\]|\\.)*'"
-        '|'
-        r'"([^"\\]|\\.)*"',
-      );
-      final han = RegExp(r'[一-鿿]');
+      int hanLiterals(String source) =>
+          (_HanLiteralScanner(source)..scan()).count;
+
+      // Probes pin the lexical reading: comments never count, and an
+      // apostrophe or a raw string ahead of a literal cannot hide it.
+      final probes = <String, int>{
+        "// profile's note\nfinal a = '尾标';\nfinal b = 'x';": 1,
+        "/* don't */ final b = '值'; final c = 'y';": 1,
+        "final c = r'\\'; final d = '后继'; final e = 'z';": 1,
+        "final e = r'''a['\\\"]b'''; final f = '末尾'; final g = 'w';": 1,
+        "final g = '外层 \${'内层'}';": 2,
+        "// '注释' 里的引号\nfinal h = 'plain';": 0,
+        "final i = '插值 \$name 与 \${'嵌套'}';": 2,
+        "final j = 'it\\'s 值';": 1,
+      };
+      for (final probe in probes.entries) {
+        expect(hanLiterals(probe.key), probe.value, reason: probe.key);
+      }
+
       final dartFiles =
           Directory('lib')
               .listSync(recursive: true)
@@ -487,10 +500,7 @@ void main() {
             ..sort();
       final offenders = <String>[];
       for (final path in dartFiles) {
-        var count = 0;
-        for (final match in literal.allMatches(read(path))) {
-          if (han.hasMatch(match.group(0)!)) count++;
-        }
+        final count = hanLiterals(read(path));
         final pinned = exemptions[path] ?? 0;
         if (count != pinned) {
           offenders.add('$path: $count Han literals, pinned $pinned');
@@ -504,4 +514,143 @@ void main() {
       expect(offenders, isEmpty, reason: offenders.join('\n'));
     });
   });
+}
+
+// Lexical counterpart of the scan this gate used to approximate with a
+// regular expression: comments are skipped, raw and triple-quoted
+// strings are read as the compiler reads them, and a string nested in
+// an interpolation counts on its own.
+class _HanLiteralScanner {
+  _HanLiteralScanner(this.source);
+
+  final String source;
+  int _pos = 0;
+  int count = 0;
+
+  static final RegExp _han = RegExp(r'[一-鿿]');
+
+  int get _length => source.length;
+
+  String? _peek(int ahead) =>
+      _pos + ahead < _length ? source[_pos + ahead] : null;
+
+  static bool _isIdentifierStart(String char) {
+    final unit = char.codeUnitAt(0);
+    return (unit >= 0x41 && unit <= 0x5A) ||
+        (unit >= 0x61 && unit <= 0x7A) ||
+        unit == 0x5F ||
+        unit == 0x24;
+  }
+
+  static bool _isIdentifierPart(String char) =>
+      _isIdentifierStart(char) ||
+      (char.codeUnitAt(0) >= 0x30 && char.codeUnitAt(0) <= 0x39);
+
+  void scan() {
+    while (_pos < _length) {
+      final char = source[_pos];
+      if (char == '/' && _peek(1) == '/') {
+        _skipLineComment();
+      } else if (char == '/' && _peek(1) == '*') {
+        _skipBlockComment();
+      } else if (char == "'" || char == '"') {
+        if (_string(raw: false)) count++;
+      } else if (char == 'r' && (_peek(1) == "'" || _peek(1) == '"')) {
+        _pos++;
+        if (_string(raw: true)) count++;
+      } else {
+        _pos++;
+      }
+    }
+  }
+
+  void _skipLineComment() {
+    while (_pos < _length && source[_pos] != '\n') {
+      _pos++;
+    }
+  }
+
+  void _skipBlockComment() {
+    var depth = 0;
+    while (_pos < _length) {
+      if (source.startsWith('/*', _pos)) {
+        depth++;
+        _pos += 2;
+      } else if (source.startsWith('*/', _pos)) {
+        depth--;
+        _pos += 2;
+        if (depth == 0) return;
+      } else {
+        _pos++;
+      }
+    }
+  }
+
+  bool _string({required bool raw}) {
+    final quote = source[_pos];
+    final triple = _peek(1) == quote && _peek(2) == quote;
+    _pos += triple ? 3 : 1;
+    var hasHan = false;
+    while (_pos < _length) {
+      final char = source[_pos];
+      if (triple) {
+        if (char == quote && _peek(1) == quote && _peek(2) == quote) {
+          _pos += 3;
+          return hasHan;
+        }
+      } else if (char == quote) {
+        _pos++;
+        return hasHan;
+      }
+      if (!raw && char == '\\') {
+        _pos += 2;
+        continue;
+      }
+      if (!raw && char == r'$') {
+        if (_peek(1) == '{') {
+          _pos += 2;
+          _scanInterpolation();
+          continue;
+        }
+        final next = _peek(1);
+        if (next != null && _isIdentifierStart(next)) {
+          _pos++;
+          while (_pos < _length && _isIdentifierPart(source[_pos])) {
+            _pos++;
+          }
+          continue;
+        }
+        _pos++;
+        continue;
+      }
+      if (_han.hasMatch(char)) hasHan = true;
+      _pos++;
+    }
+    return hasHan;
+  }
+
+  void _scanInterpolation() {
+    var depth = 1;
+    while (_pos < _length && depth > 0) {
+      final char = source[_pos];
+      if (char == '/' && _peek(1) == '/') {
+        _skipLineComment();
+      } else if (char == '/' && _peek(1) == '*') {
+        _skipBlockComment();
+      } else if (char == "'" || char == '"') {
+        if (_string(raw: false)) count++;
+      } else if (char == 'r' && (_peek(1) == "'" || _peek(1) == '"')) {
+        _pos++;
+        if (_string(raw: true)) count++;
+      } else if (char == '{') {
+        depth++;
+        _pos++;
+      } else if (char == '}') {
+        depth--;
+        _pos++;
+      } else {
+        _pos++;
+      }
+    }
+  }
 }
