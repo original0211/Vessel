@@ -548,11 +548,14 @@ class SingBoxSpeedTester {
       secret: secret,
     );
     if (!started.ok) {
+      final failure = started.rawDetail.isNotEmpty
+          ? started.rawDetail
+          : 'sing-box start failed: ${started.message?.code.name ?? 'unknown'}';
       commonPrint.log(
-        'sing-box speed test instance failed: ${started.message}',
+        'sing-box speed test instance failed: $failure',
         logLevel: LogLevel.error,
       );
-      return SpeedTestResult(name: targetName, error: started.message);
+      return SpeedTestResult(name: targetName, error: failure);
     }
     if (cancelled()) {
       return SpeedTestResult(name: targetName, error: 'cancelled');

@@ -774,10 +774,12 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
           detail: SingBoxDetail(
+            messages: [?result.message],
             rawDetail: [
-              result.message,
+              result.rawDetail,
               tail,
             ].where((part) => part.isNotEmpty).join(' · '),
+            joiner: ' · ',
           ),
         );
       }

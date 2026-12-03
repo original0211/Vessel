@@ -5,6 +5,8 @@ import 'dart:math';
 
 import 'package:path/path.dart' as p;
 
+import 'singbox_message.dart';
+
 abstract class RunningProcess {
   Stream<List<int>> get stdout;
   Stream<List<int>> get stderr;
@@ -221,13 +223,26 @@ class SingBoxClashApi {
 class SingBoxStartResult {
   const SingBoxStartResult({
     required this.ok,
-    this.message = '',
+    this.message,
+    this.rawDetail = '',
     this.tailLines = const [],
   });
 
   final bool ok;
-  final String message;
+  final SingBoxMessage? message;
+
+  final String rawDetail;
   final List<String> tailLines;
+}
+
+/// The old core held its port past the wait budget, so a switch aborted.
+class SingBoxPortNotReleasedException implements Exception {
+  SingBoxPortNotReleasedException(this.message);
+
+  final SingBoxMessage message;
+
+  @override
+  String toString() => 'SingBoxPortNotReleasedException(${message.code.name})';
 }
 
 class SingBoxRunner {
@@ -270,7 +285,10 @@ class SingBoxRunner {
     required String secret,
   }) async {
     if (_process != null) {
-      return const SingBoxStartResult(ok: false, message: 'sing-box 已在运行。');
+      return const SingBoxStartResult(
+        ok: false,
+        message: SingBoxMessage(SingBoxMsg.startAlreadyRunning),
+      );
     }
     _stopping = false;
     _tailLines.clear();
@@ -307,7 +325,7 @@ class SingBoxRunner {
         if (_process == null) {
           return SingBoxStartResult(
             ok: false,
-            message: 'sing-box 启动后很快退出。',
+            message: const SingBoxMessage(SingBoxMsg.startExitedEarly),
             tailLines: tailLines,
           );
         }
@@ -321,12 +339,15 @@ class SingBoxRunner {
       await stop();
       return SingBoxStartResult(
         ok: false,
-        message: 'sing-box 未能在 ${readyTimeout.inSeconds} 秒内就绪。',
+        message: SingBoxMessage(
+          SingBoxMsg.startNotReady,
+          args: {'seconds': readyTimeout.inSeconds},
+        ),
         tailLines: tailLines,
       );
     } catch (e) {
       await stop();
-      return SingBoxStartResult(ok: false, message: e.toString());
+      return SingBoxStartResult(ok: false, rawDetail: e.toString());
     }
   }
 
@@ -383,7 +404,12 @@ class CoreSwitch {
     if (from.isRunning) {
       await from.stop();
       if (!await awaitPortFree(releasedPort)) {
-        throw StateError('旧核心未释放端口 $releasedPort，切换已中止。');
+        throw SingBoxPortNotReleasedException(
+          SingBoxMessage(
+            SingBoxMsg.switchPortNotReleased,
+            args: {'port': releasedPort},
+          ),
+        );
       }
     }
     try {
@@ -527,8 +553,8 @@ Future<List<SingBoxProcessInfo>> _listSingBoxProcesses() async {
   ]);
   if (result.exitCode != 0) {
     throw StateError(
-      'PowerShell 进程枚举失败（exit ${result.exitCode}）：'
-      '${(result.stderr as String).trim()}',
+      'PowerShell process enumeration failed '
+      '(exit ${result.exitCode}): ${(result.stderr as String).trim()}',
     );
   }
   final text = (result.stdout as String).trim();
@@ -607,12 +633,18 @@ Future<int> reclaimOrphanedSingBoxProcesses({
   try {
     processes = await (listProcesses ?? _listSingBoxProcesses)();
   } catch (error) {
-    onEvent?.call('sing-box 进程枚举失败（$error），改走回退枚举');
+    onEvent?.call(
+      'sing-box process enumeration failed ($error); '
+      'falling back to the fallback enumeration',
+    );
     try {
       processes =
           await (fallbackListProcesses ?? _listSingBoxProcessesFallback)();
     } catch (fallbackError) {
-      onEvent?.call('sing-box 回退枚举也失败（$fallbackError），本轮不回收遗留进程');
+      onEvent?.call(
+        'sing-box fallback enumeration also failed ($fallbackError); '
+        'no orphans reclaimed this round',
+      );
       return 0;
     }
   }

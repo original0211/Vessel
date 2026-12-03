@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kfusion/core/singbox/singbox_message.dart';
 import 'package:kfusion/core/singbox/singbox_runner.dart';
 
 class _FakeProcess implements RunningProcess {
@@ -176,6 +177,10 @@ void main() {
         secret: 'secret',
       );
       expect(result.ok, isFalse);
+      expect(
+        result.message,
+        const SingBoxMessage(SingBoxMsg.startNotReady, args: {'seconds': 0}),
+      );
       expect(runner.isRunning, isFalse);
       expect(launcher.last?.killed, isTrue);
     },
@@ -251,7 +256,16 @@ void main() {
     );
     await expectLater(
       switcher.switchTo(from: from, to: to, releasedPort: 9090),
-      throwsStateError,
+      throwsA(
+        isA<SingBoxPortNotReleasedException>().having(
+          (e) => e.message,
+          'message',
+          const SingBoxMessage(
+            SingBoxMsg.switchPortNotReleased,
+            args: {'port': 9090},
+          ),
+        ),
+      ),
     );
     expect(to.startCount, 0);
   });
