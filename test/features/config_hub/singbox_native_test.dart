@@ -127,7 +127,7 @@ void main() {
       expect(
         result.problem,
         const SingBoxDetail(
-          rawDetail: '原生配置未声明 clash_api（experimental.clash_api），Vessel 无法接管其面板',
+          messages: [SingBoxMessage(SingBoxMsg.detailNativeNoClashApi)],
         ),
       );
     });
@@ -151,7 +151,7 @@ void main() {
       expect(
         verdict.detail,
         const SingBoxDetail(
-          rawDetail: '该配置是 sing-box 原生配置，mihomo 无法使用，请切换到 sing-box 核心',
+          messages: [SingBoxMessage(SingBoxMsg.detailNativeForMihomo)],
         ),
       );
     });

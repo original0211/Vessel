@@ -23,7 +23,8 @@ enum SingBoxState { idle, starting, running, error }
 class SingBoxStatus {
   const SingBoxStatus({
     required this.state,
-    this.message = '',
+    this.message,
+    this.messageSuffix,
     this.unsupportedCount = 0,
     this.switchStage,
     this.switchTarget,
@@ -37,7 +38,10 @@ class SingBoxStatus {
   });
 
   final SingBoxState state;
-  final String message;
+  final SingBoxMessage? message;
+
+  /// A coded tail on [message], such as the untranslated-rules note.
+  final SingBoxMessage? messageSuffix;
   final int unsupportedCount;
 
   /// Stage of an in-flight core switch; null outside one.
@@ -111,7 +115,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       if (running) {
         return const SingBoxStatus(
           state: SingBoxState.running,
-          message: 'sing-box 运行中（Android TUN）',
+          message: SingBoxMessage(SingBoxMsg.runningTun),
         );
       }
     }
@@ -149,7 +153,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           state: before?.state == SingBoxState.starting
               ? SingBoxState.idle
               : before?.state ?? SingBoxState.idle,
-          message: before?.message ?? '',
+          message: before?.message,
           switchTarget: target,
           failure: CoreSwitchFailure.unknown,
         ),
@@ -265,7 +269,11 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           if (clashMap.isEmpty) {
             return const CoreSwitchStepResult(
               failure: CoreSwitchFailure.profileNotRenderable,
-              detail: SingBoxDetail(rawDetail: '配置内容为空或不是可识别的 Clash 配置'),
+              detail: SingBoxDetail(
+                messages: [
+                  SingBoxMessage(SingBoxMsg.detailEmptyOrUnknownClash),
+                ],
+              ),
             );
           }
           final secret = generateSingBoxSecret();
@@ -514,11 +522,13 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         await ref.read(coreKindsProvider.notifier).setKind(id, target);
       }
       final ready = prepared;
+      final runningMessage = ready == null ? null : _runningMessage(ready);
       state = AsyncData(
         target == CoreKind.singbox && ready != null
             ? SingBoxStatus(
                 state: SingBoxState.running,
-                message: _runningMessage(ready),
+                message: runningMessage!.message,
+                messageSuffix: runningMessage.suffix,
                 unsupportedCount: ready.rendered?.unsupported.length ?? 0,
               )
             : const SingBoxStatus(state: SingBoxState.idle),
@@ -540,7 +550,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     state = AsyncData(
       SingBoxStatus(
         state: singBoxNow ? SingBoxState.running : SingBoxState.idle,
-        message: singBoxNow ? _plainRunningMessage() : '',
+        message: singBoxNow ? _plainRunningMessage() : null,
         switchTarget: target,
         switchFrom: runningCore,
         failure: outcome.failure,
@@ -628,25 +638,51 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     }
   }
 
-  String _plainRunningMessage() {
+  SingBoxMessage _plainRunningMessage() {
     return system.isAndroid
-        ? 'sing-box 运行中（Android TUN）'
-        : 'sing-box 运行中，系统代理 127.0.0.1:$singBoxMixedPort';
+        ? const SingBoxMessage(SingBoxMsg.runningTun)
+        : const SingBoxMessage(
+            SingBoxMsg.runningSystemProxy,
+            args: {'port': singBoxMixedPort},
+          );
   }
 
-  String _runningMessage(_PreparedSingBox ready) {
+  ({SingBoxMessage message, SingBoxMessage? suffix}) _runningMessage(
+    _PreparedSingBox ready,
+  ) {
     final rendered = ready.rendered;
     if (rendered == null) {
-      return system.isAndroid
-          ? 'sing-box 运行中（Android TUN，原生配置直通，面板 127.0.0.1:${ready.apiPort}）'
-          : 'sing-box 运行中，系统代理 127.0.0.1:${ready.mixedPort}（原生配置直通）';
+      return (
+        message: system.isAndroid
+            ? SingBoxMessage(
+                SingBoxMsg.runningNativeTun,
+                args: {'port': ready.apiPort},
+              )
+            : SingBoxMessage(
+                SingBoxMsg.runningNativeProxy,
+                args: {'port': ready.mixedPort},
+              ),
+        suffix: null,
+      );
     }
-    final unsupportedNote = rendered.unsupported.isEmpty
-        ? ''
-        : '（${rendered.unsupported.length} 条规则或节点未翻译，见导出说明）';
-    return system.isAndroid
-        ? 'sing-box 运行中（Android TUN，面板 127.0.0.1:$singBoxClashApiPort）$unsupportedNote'
-        : 'sing-box 运行中，系统代理 127.0.0.1:$singBoxMixedPort$unsupportedNote';
+    final suffix = rendered.unsupported.isEmpty
+        ? null
+        : SingBoxMessage(
+            SingBoxMsg.runningUntranslatedSuffix,
+            args: {'count': rendered.unsupported.length},
+          );
+    return (
+      message: system.isAndroid
+          ? const SingBoxMessage(
+              SingBoxMsg.runningRenderedTun,
+              args: {'port': singBoxClashApiPort},
+            )
+          : const SingBoxMessage(
+              SingBoxMsg.runningRenderedProxy,
+              args: {'port': singBoxMixedPort},
+            ),
+      suffix: suffix,
+    );
   }
 
   Future<String> _writePreparedConfig(_PreparedSingBox ready) async {
@@ -695,7 +731,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       if (probeDetail != null) {
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
-          detail: SingBoxDetail(rawDetail: probeDetail),
+          detail: probeDetail,
         );
       }
       await _syncModeToSingBox(prepared);
@@ -745,10 +781,12 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
           detail: SingBoxDetail(
-            rawDetail: await portOccupiedDetail(
-              port: prepared.mixedPort,
-              singBoxBinary: binary,
-            ),
+            messages: [
+              await portOccupiedDetail(
+                port: prepared.mixedPort,
+                singBoxBinary: binary,
+              ),
+            ],
           ),
         );
       }
@@ -886,8 +924,9 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       portFree: () => CoreSwitch(
         portWaitTimeout: const Duration(seconds: 2),
       ).awaitPortFree(singBoxMixedPort),
-      occupiedDetail: (binary) =>
-          portOccupiedDetail(port: singBoxMixedPort, singBoxBinary: binary),
+      occupiedDetail: (binary) async => portOccupiedLogText(
+        await portOccupiedDetail(port: singBoxMixedPort, singBoxBinary: binary),
+      ),
       info: (message) => commonPrint.log(message),
       warning: (message) =>
           commonPrint.log(message, logLevel: LogLevel.warning),
@@ -919,7 +958,11 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     state = AsyncData(
       SingBoxStatus(
         state: SingBoxState.error,
-        message: 'sing-box 意外退出（退出码 $code）：${tail.isEmpty ? '无日志' : tail.last}',
+        message: SingBoxMessage(
+          SingBoxMsg.crashedExit,
+          args: {'code': code},
+          rawTail: tail.isEmpty ? '' : tail.last,
+        ),
       ),
     );
   }
@@ -944,7 +987,7 @@ CoreSwitchStepResult mihomoProfileVerdict(String text) {
     return const CoreSwitchStepResult(
       failure: CoreSwitchFailure.profileNotRenderable,
       detail: SingBoxDetail(
-        rawDetail: '该配置是 sing-box 原生配置，mihomo 无法使用，请切换到 sing-box 核心',
+        messages: [SingBoxMessage(SingBoxMsg.detailNativeForMihomo)],
       ),
     );
   }
@@ -976,7 +1019,7 @@ CoreSwitchStepResult mihomoProfileVerdict(String text) {
   if (api == null) {
     return (
       problem: const SingBoxDetail(
-        rawDetail: '原生配置未声明 clash_api（experimental.clash_api），Vessel 无法接管其面板',
+        messages: [SingBoxMessage(SingBoxMsg.detailNativeNoClashApi)],
       ),
       prepared: null,
     );
@@ -1033,6 +1076,17 @@ Future<String> writeNativeSingBoxConfig(
   return configFile.path;
 }
 
+/// A mihomo that would not stop, or would not let go, before a sing-box
+/// start; the refusal rides as a coded message.
+class SingBoxMihomoStopException implements Exception {
+  SingBoxMihomoStopException(this.message);
+
+  final SingBoxMessage message;
+
+  @override
+  String toString() => 'SingBoxMihomoStopException(${message.code.name})';
+}
+
 /// Stops a running mihomo through the run-state chain before a sing-box start.
 Future<void> ensureMihomoStopped({
   required bool Function() mihomoRunning,
@@ -1043,10 +1097,14 @@ Future<void> ensureMihomoStopped({
     return;
   }
   if (!await stopMihomo()) {
-    throw StateError('mihomo 未能停止，sing-box 未启动，避免双核心同时运行。');
+    throw SingBoxMihomoStopException(
+      const SingBoxMessage(SingBoxMsg.detailMihomoStopFailed),
+    );
   }
   if (verifyStopped != null && !await verifyStopped()) {
-    throw StateError('mihomo 已应答停止，但运行状态或端口尚未释放，sing-box 未启动。');
+    throw SingBoxMihomoStopException(
+      const SingBoxMessage(SingBoxMsg.detailMihomoStopUnreleased),
+    );
   }
 }
 
@@ -1066,13 +1124,17 @@ Future<void> reclaimStartupOrphans({
     }
     final reclaimed = await reclaim(binary);
     if (reclaimed > 0) {
-      info('启动自检回收了 $reclaimed 个遗留 sing-box 进程');
+      info(
+        'startup self-check reclaimed $reclaimed leftover sing-box processes',
+      );
     }
     if (!await portFree()) {
-      warning('启动自检：${await occupiedDetail(binary)}');
+      warning('startup self-check: ${await occupiedDetail(binary)}');
     }
   } catch (error) {
-    warning('启动自检回收遗留 sing-box 失败：$error');
+    warning(
+      'startup self-check failed to reclaim leftover sing-box processes: $error',
+    );
   }
 }
 
@@ -1089,7 +1151,7 @@ Future<void> syncModeToSingBox({
   try {
     await api.patchMode(singBoxClashModeName(mode));
   } catch (error) {
-    warning('sing-box 模式同步失败：$error');
+    warning('sing-box mode sync failed: $error');
   }
 }
 
@@ -1172,33 +1234,70 @@ String singBoxClashModeName(Mode mode) {
 
 /// Names an occupied port's holder: this app's leftover sing-box,
 /// its mihomo core process, or a foreign program by image name.
-Future<String> portOccupiedDetail({
+Future<SingBoxMessage> portOccupiedDetail({
   required int port,
   required String singBoxBinary,
   Future<PortOwnerInfo?> Function(int port)? findOwner,
 }) async {
   final owner = await (findOwner ?? findListeningPortOwner)(port);
   if (owner == null) {
-    return '端口 $port 仍被其他程序占用（未能判定属主），sing-box 未启动';
+    return SingBoxMessage(SingBoxMsg.portBusyUnknown, args: {'port': port});
   }
   if (owner.executablePath.isNotEmpty &&
       windowsPathsEqual(owner.executablePath, singBoxBinary)) {
-    return '端口 $port 仍被上次运行遗留的 sing-box（PID ${owner.pid}）占用，sing-box 未启动';
+    return SingBoxMessage(
+      SingBoxMsg.portBusyLeftoverSingBox,
+      args: {'port': port, 'pid': owner.pid},
+    );
   }
   final imageName = owner.imageName.isNotEmpty
       ? owner.imageName
       : owner.executablePath.split('\\').last;
   if (imageName.toLowerCase() == 'vesselcore.exe') {
-    return '端口 $port 仍被本应用 mihomo 核心进程（PID ${owner.pid}）占用，sing-box 未启动';
+    return SingBoxMessage(
+      SingBoxMsg.portBusyOwnMihomo,
+      args: {'port': port, 'pid': owner.pid},
+    );
   }
   if (imageName.isEmpty) {
-    return '端口 $port 仍被未知程序（PID ${owner.pid}）占用，sing-box 未启动';
+    return SingBoxMessage(
+      SingBoxMsg.portBusyUnknownProgram,
+      args: {'port': port, 'pid': owner.pid},
+    );
   }
-  return '端口 $port 仍被 $imageName（PID ${owner.pid}）占用，sing-box 未启动';
+  return SingBoxMessage(
+    SingBoxMsg.portBusyNamedProgram,
+    args: {'port': port, 'name': imageName, 'pid': owner.pid},
+  );
 }
 
-/// Polls [probe] until it answers; on timeout, the last error's text.
-Future<String?> waitForSingBoxApi(
+/// The occupied-port sentence as an English diagnostic, for log lines
+/// that report it outside the presented detail channel.
+String portOccupiedLogText(SingBoxMessage message) {
+  final port = message.args['port'];
+  final pid = message.args['pid'];
+  return switch (message.code) {
+    SingBoxMsg.portBusyUnknown =>
+      'port $port is still held by another program (owner unknown); '
+          'sing-box not started',
+    SingBoxMsg.portBusyLeftoverSingBox =>
+      'port $port is still held by a leftover sing-box (PID $pid); '
+          'sing-box not started',
+    SingBoxMsg.portBusyOwnMihomo =>
+      "port $port is still held by this app's mihomo core process "
+          '(PID $pid); sing-box not started',
+    SingBoxMsg.portBusyUnknownProgram =>
+      'port $port is still held by an unknown program (PID $pid); '
+          'sing-box not started',
+    SingBoxMsg.portBusyNamedProgram =>
+      'port $port is still held by ${message.args['name']} (PID $pid); '
+          'sing-box not started',
+    _ => 'port $port is still occupied; sing-box not started',
+  };
+}
+
+/// Polls [probe] until it answers; on timeout, the coded detail.
+Future<SingBoxDetail?> waitForSingBoxApi(
   Future<void> Function() probe, {
   Duration timeout = const Duration(seconds: 10),
   Duration interval = const Duration(milliseconds: 500),
@@ -1214,7 +1313,10 @@ Future<String?> waitForSingBoxApi(
       lastError = error;
     }
     if (!DateTime.now().isBefore(deadline)) {
-      return 'sing-box 已启动，但面板接口未响应（$lastError）';
+      return SingBoxDetail(
+        messages: const [SingBoxMessage(SingBoxMsg.detailPanelUnresponsive)],
+        rawDetail: '（$lastError）',
+      );
     }
     await (pause?.call(interval) ?? Future<void>.delayed(interval));
   }

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kfusion/core/singbox/singbox_message.dart';
 import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
@@ -67,10 +68,10 @@ void main() {
           stopMihomo: () async => false,
         ),
         throwsA(
-          isA<StateError>().having(
-            (e) => e.message,
-            'message',
-            'mihomo 未能停止，sing-box 未启动，避免双核心同时运行。',
+          isA<SingBoxMihomoStopException>().having(
+            (e) => e.message.code,
+            'code',
+            SingBoxMsg.detailMihomoStopFailed,
           ),
         ),
       );
@@ -97,10 +98,10 @@ void main() {
           verifyStopped: () async => false,
         ),
         throwsA(
-          isA<StateError>().having(
-            (e) => e.message,
-            'message',
-            'mihomo 已应答停止，但运行状态或端口尚未释放，sing-box 未启动。',
+          isA<SingBoxMihomoStopException>().having(
+            (e) => e.message.code,
+            'code',
+            SingBoxMsg.detailMihomoStopUnreleased,
           ),
         ),
       );
@@ -116,7 +117,10 @@ void main() {
         singBoxBinary: binary,
         findOwner: (_) async => null,
       );
-      expect(detail, '端口 7890 仍被其他程序占用（未能判定属主），sing-box 未启动');
+      expect(
+        detail,
+        const SingBoxMessage(SingBoxMsg.portBusyUnknown, args: {'port': 7890}),
+      );
     });
 
     test('names a leftover sing-box of this app', () async {
@@ -129,7 +133,13 @@ void main() {
           executablePath: binary,
         ),
       );
-      expect(detail, '端口 7890 仍被上次运行遗留的 sing-box（PID 777）占用，sing-box 未启动');
+      expect(
+        detail,
+        const SingBoxMessage(
+          SingBoxMsg.portBusyLeftoverSingBox,
+          args: {'port': 7890, 'pid': 777},
+        ),
+      );
     });
 
     test('names the app mihomo core process', () async {
@@ -142,7 +152,13 @@ void main() {
           executablePath: r'C:\Program Files\Vessel\VesselCore.exe',
         ),
       );
-      expect(detail, '端口 7890 仍被本应用 mihomo 核心进程（PID 888）占用，sing-box 未启动');
+      expect(
+        detail,
+        const SingBoxMessage(
+          SingBoxMsg.portBusyOwnMihomo,
+          args: {'port': 7890, 'pid': 888},
+        ),
+      );
     });
 
     test('names a foreign program by image and pid', () async {
@@ -152,7 +168,13 @@ void main() {
         findOwner: (_) async =>
             const PortOwnerInfo(pid: 999, imageName: 'other.exe'),
       );
-      expect(detail, '端口 7890 仍被 other.exe（PID 999）占用，sing-box 未启动');
+      expect(
+        detail,
+        const SingBoxMessage(
+          SingBoxMsg.portBusyNamedProgram,
+          args: {'port': 7890, 'name': 'other.exe', 'pid': 999},
+        ),
+      );
     });
 
     test(
@@ -167,7 +189,13 @@ void main() {
             executablePath: r'C:\tools\proxy.exe',
           ),
         );
-        expect(detail, '端口 7890 仍被 proxy.exe（PID 555）占用，sing-box 未启动');
+        expect(
+          detail,
+          const SingBoxMessage(
+            SingBoxMsg.portBusyNamedProgram,
+            args: {'port': 7890, 'name': 'proxy.exe', 'pid': 555},
+          ),
+        );
       },
     );
 
@@ -177,7 +205,13 @@ void main() {
         singBoxBinary: binary,
         findOwner: (_) async => const PortOwnerInfo(pid: 556, imageName: ''),
       );
-      expect(detail, '端口 7890 仍被未知程序（PID 556）占用，sing-box 未启动');
+      expect(
+        detail,
+        const SingBoxMessage(
+          SingBoxMsg.portBusyUnknownProgram,
+          args: {'port': 7890, 'pid': 556},
+        ),
+      );
     });
   });
 
@@ -206,7 +240,10 @@ void main() {
         pause: noPause,
       );
       expect(detail, isNotNull);
-      expect(detail, contains('connection refused'));
+      expect(detail!.messages, const [
+        SingBoxMessage(SingBoxMsg.detailPanelUnresponsive),
+      ]);
+      expect(detail.rawDetail, contains('connection refused'));
     });
   });
 
@@ -328,7 +365,9 @@ void main() {
         info: infos.add,
         warning: warnings.add,
       );
-      expect(infos, ['启动自检回收了 2 个遗留 sing-box 进程']);
+      expect(infos, [
+        'startup self-check reclaimed 2 leftover sing-box processes',
+      ]);
       expect(warnings, isEmpty);
     });
 
@@ -345,7 +384,9 @@ void main() {
         info: (_) {},
         warning: warnings.add,
       );
-      expect(warnings, ['启动自检：端口 7890 仍被其他程序占用（未能判定属主），sing-box 未启动']);
+      expect(warnings, [
+        'startup self-check: 端口 7890 仍被其他程序占用（未能判定属主），sing-box 未启动',
+      ]);
     });
 
     test('reports a locate failure instead of throwing', () async {
@@ -358,7 +399,12 @@ void main() {
         info: (_) {},
         warning: warnings.add,
       );
-      expect(warnings.single, contains('启动自检回收遗留 sing-box 失败'));
+      expect(
+        warnings.single,
+        contains(
+          'startup self-check failed to reclaim leftover sing-box processes',
+        ),
+      );
       expect(warnings.single, contains('disk gone'));
     });
 
@@ -372,7 +418,12 @@ void main() {
         info: (_) {},
         warning: warnings.add,
       );
-      expect(warnings.single, contains('启动自检回收遗留 sing-box 失败'));
+      expect(
+        warnings.single,
+        contains(
+          'startup self-check failed to reclaim leftover sing-box processes',
+        ),
+      );
     });
   });
 
@@ -457,7 +508,7 @@ void main() {
         mode: Mode.rule,
         warning: warnings.add,
       );
-      expect(warnings.single, contains('sing-box 模式同步失败'));
+      expect(warnings.single, contains('sing-box mode sync failed'));
     });
   });
 }

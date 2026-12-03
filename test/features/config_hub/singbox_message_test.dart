@@ -137,6 +137,42 @@ void main() {
     },
   );
 
+  test('a status line renders its sentence, suffix and crash tail', () {
+    expect(singBoxStatusText(zh, null), '');
+    expect(
+      singBoxStatusText(
+        zh,
+        const SingBoxMessage(
+          SingBoxMsg.runningRenderedProxy,
+          args: {'port': 7890},
+        ),
+        suffix: const SingBoxMessage(
+          SingBoxMsg.runningUntranslatedSuffix,
+          args: {'count': 3},
+        ),
+      ),
+      'sing-box 运行中，系统代理 127.0.0.1:7890（3 条规则或节点未翻译，见导出说明）',
+    );
+    expect(
+      singBoxStatusText(
+        zh,
+        const SingBoxMessage(
+          SingBoxMsg.crashedExit,
+          args: {'code': 1},
+          rawTail: 'last log line',
+        ),
+      ),
+      'sing-box 意外退出（退出码 1）：last log line',
+    );
+    expect(
+      singBoxStatusText(
+        zh,
+        const SingBoxMessage(SingBoxMsg.crashedExit, args: {'code': 1}),
+      ),
+      'sing-box 意外退出（退出码 1）：无日志',
+    );
+  });
+
   test('the unknown-code sentence names the code it could not render', () {
     expect(en.singBoxMsgUnknown('leftoverCode'), contains('leftoverCode'));
     expect(zh.singBoxMsgUnknown('leftoverCode'), contains('leftoverCode'));

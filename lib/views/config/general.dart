@@ -66,7 +66,11 @@ String coreSwitchStageText(AppLocalizations l10n, SingBoxStatus status) {
     ),
     CoreSwitchStage.applying => l10n.coreSwitchApplying,
     CoreSwitchStage.restoring => l10n.coreSwitchRestoring,
-    null => status.message,
+    null => singBoxStatusText(
+      l10n,
+      status.message,
+      suffix: status.messageSuffix,
+    ),
   };
   final detail = status.stageDetail;
   final route = status.stageRoute;
@@ -230,11 +234,15 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
       statusText = coreSwitchStageText(l10n, status);
     } else {
       // The Android branch text is pending real-device verification.
-      statusText = status.message.isEmpty
+      statusText = status.message == null
           ? (system.isAndroid
                 ? l10n.androidSingBoxRuntimeStatus
                 : l10n.notRunning)
-          : status.message;
+          : singBoxStatusText(
+              l10n,
+              status.message,
+              suffix: status.messageSuffix,
+            );
     }
     final mihomoRunning = ref.watch(isStartProvider);
     return CoreSwitchCard(

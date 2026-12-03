@@ -456,7 +456,6 @@ void main() {
         'lib/models/config.dart': 11,
         'lib/views/profiles/singbox_degradations.dart': 10,
         'lib/features/config_hub/singbox_render.dart': 12,
-        'lib/features/config_hub/singbox_action.dart': 25,
       };
       bool inScope(String path) {
         if (path.startsWith('lib/l10n/intl/')) return false;

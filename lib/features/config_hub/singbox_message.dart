@@ -126,6 +126,25 @@ String singBoxMsgText(AppLocalizations l10n, SingBoxMessage message) {
   };
 }
 
+/// Renders a status line: its coded sentence, a crash's log tail (or
+/// the no-log sentence), then any coded suffix.
+String singBoxStatusText(
+  AppLocalizations l10n,
+  SingBoxMessage? message, {
+  SingBoxMessage? suffix,
+}) {
+  if (message == null) return '';
+  var text = singBoxMsgText(l10n, message);
+  if (message.code == SingBoxMsg.crashedExit) {
+    final tail = message.rawTail.isNotEmpty
+        ? message.rawTail
+        : l10n.singBoxStatusCrashNoLog;
+    text = '$text：$tail';
+  }
+  if (suffix != null) text += singBoxMsgText(l10n, suffix);
+  return text;
+}
+
 /// Renders a structured detail line in [l10n]'s language.
 String singBoxDetailText(AppLocalizations l10n, SingBoxDetail detail) {
   final parts = [
