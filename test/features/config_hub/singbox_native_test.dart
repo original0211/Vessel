@@ -1,10 +1,8 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/features/config_hub/core_switch.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/features/config_hub/singbox_message.dart';
 import 'package:kfusion/features/config_hub/singbox_native.dart';
-import 'package:kfusion/l10n/l10n.dart';
 
 const _native = '''
 {
@@ -29,12 +27,6 @@ proxies:
 ''';
 
 void main() {
-  // Preparation renders a problem code through the current locale, so
-  // the suite loads the Chinese one its sentences were written in.
-  setUpAll(() async {
-    await AppLocalizations.load(const Locale('zh_CN'));
-  });
-
   group('recognition', () {
     test('a sing-box JSON is native; clash and share links are not', () {
       expect(isNativeSingBoxConfig(_native), isTrue);
@@ -132,13 +124,23 @@ void main() {
         ' "server_port": 443, "uuid": "u"}]}',
       );
       expect(result.prepared, isNull);
-      expect(result.problem, contains('clash_api'));
+      expect(
+        result.problem,
+        const SingBoxDetail(
+          rawDetail: '原生配置未声明 clash_api（experimental.clash_api），Vessel 无法接管其面板',
+        ),
+      );
     });
 
     test('a broken native config names its problem', () {
       final result = prepareNativeSingBox('{"outbounds": []}');
       expect(result.prepared, isNull);
-      expect(result.problem, contains('outbounds'));
+      expect(
+        result.problem,
+        const SingBoxDetail(
+          messages: [SingBoxMessage(SingBoxMsg.nativeMissingOutbounds)],
+        ),
+      );
     });
   });
 
@@ -146,7 +148,12 @@ void main() {
     test('a native profile is refused with the reason spelled out', () {
       final verdict = mihomoProfileVerdict(_native);
       expect(verdict.failure, CoreSwitchFailure.profileNotRenderable);
-      expect(verdict.detail, contains('sing-box 原生配置'));
+      expect(
+        verdict.detail,
+        const SingBoxDetail(
+          rawDetail: '该配置是 sing-box 原生配置，mihomo 无法使用，请切换到 sing-box 核心',
+        ),
+      );
     });
 
     test('a clash profile still passes, as before', () {
@@ -156,7 +163,7 @@ void main() {
     test('an empty profile is still not renderable, without detail', () {
       final verdict = mihomoProfileVerdict('');
       expect(verdict.failure, CoreSwitchFailure.profileNotRenderable);
-      expect(verdict.detail, isEmpty);
+      expect(verdict.detail.isEmpty, isTrue);
     });
   });
 }

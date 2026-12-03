@@ -32,7 +32,7 @@ class SingBoxStatus {
     this.failedStage,
     this.restored = false,
     this.stageDetail = '',
-    this.failureDetail = '',
+    this.failureDetail = SingBoxDetail.empty,
   });
 
   final SingBoxState state;
@@ -62,7 +62,7 @@ class SingBoxStatus {
   final String stageDetail;
 
   /// The failing layer's own message, shown under the failure sentence.
-  final String failureDetail;
+  final SingBoxDetail failureDetail;
 }
 
 const int singBoxMixedPort = 7890;
@@ -256,7 +256,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           if (clashMap.isEmpty) {
             return const CoreSwitchStepResult(
               failure: CoreSwitchFailure.profileNotRenderable,
-              detail: '配置内容为空或不是可识别的 Clash 配置',
+              detail: SingBoxDetail(rawDetail: '配置内容为空或不是可识别的 Clash 配置'),
             );
           }
           final secret = generateSingBoxSecret();
@@ -677,7 +677,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       if (startError.isNotEmpty) {
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
-          detail: startError,
+          detail: SingBoxDetail(rawDetail: startError),
         );
       }
       _api = SingBoxClashApi(port: prepared.apiPort, secret: prepared.secret);
@@ -686,7 +686,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       if (probeDetail != null) {
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
-          detail: probeDetail,
+          detail: SingBoxDetail(rawDetail: probeDetail),
         );
       }
       await _syncModeToSingBox(prepared);
@@ -732,9 +732,11 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       if (!await CoreSwitch().awaitPortFree(prepared.mixedPort)) {
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
-          detail: await portOccupiedDetail(
-            port: prepared.mixedPort,
-            singBoxBinary: binary,
+          detail: SingBoxDetail(
+            rawDetail: await portOccupiedDetail(
+              port: prepared.mixedPort,
+              singBoxBinary: binary,
+            ),
           ),
         );
       }
@@ -759,10 +761,12 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         final tail = result.tailLines.isEmpty ? '' : result.tailLines.last;
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
-          detail: [
-            result.message,
-            tail,
-          ].where((part) => part.isNotEmpty).join(' · '),
+          detail: SingBoxDetail(
+            rawDetail: [
+              result.message,
+              tail,
+            ].where((part) => part.isNotEmpty).join(' · '),
+          ),
         );
       }
       _runner = runner;
@@ -773,7 +777,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     } on SingBoxBinaryException catch (error) {
       return CoreSwitchStepResult(
         failure: CoreSwitchFailure.binaryUnavailable,
-        detail: error.message,
+        detail: SingBoxDetail(rawDetail: error.message),
       );
     } catch (_) {
       return const CoreSwitchStepResult(failure: CoreSwitchFailure.startFailed);
@@ -922,7 +926,9 @@ CoreSwitchStepResult mihomoProfileVerdict(String text) {
   if (isNativeSingBoxConfig(text)) {
     return const CoreSwitchStepResult(
       failure: CoreSwitchFailure.profileNotRenderable,
-      detail: '该配置是 sing-box 原生配置，mihomo 无法使用，请切换到 sing-box 核心',
+      detail: SingBoxDetail(
+        rawDetail: '该配置是 sing-box 原生配置，mihomo 无法使用，请切换到 sing-box 核心',
+      ),
     );
   }
   try {
@@ -938,16 +944,13 @@ CoreSwitchStepResult mihomoProfileVerdict(String text) {
 
 /// Makes a native config ready to hand to the kernel verbatim; it
 /// must bring its own clash_api for the panel and readiness probe.
-({String? problem, _PreparedSingBox? prepared}) prepareNativeSingBox(
+({SingBoxDetail? problem, _PreparedSingBox? prepared}) prepareNativeSingBox(
   String text,
 ) {
   final problemCode = nativeSingBoxConfigProblem(text);
   if (problemCode != null) {
     return (
-      problem: singBoxMsgText(
-        currentAppLocalizations,
-        SingBoxMessage(problemCode),
-      ),
+      problem: SingBoxDetail(messages: [SingBoxMessage(problemCode)]),
       prepared: null,
     );
   }
@@ -955,7 +958,9 @@ CoreSwitchStepResult mihomoProfileVerdict(String text) {
   final api = nativeSingBoxClashApi(doc);
   if (api == null) {
     return (
-      problem: '原生配置未声明 clash_api（experimental.clash_api），Vessel 无法接管其面板',
+      problem: const SingBoxDetail(
+        rawDetail: '原生配置未声明 clash_api（experimental.clash_api），Vessel 无法接管其面板',
+      ),
       prepared: null,
     );
   }

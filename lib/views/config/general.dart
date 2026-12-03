@@ -244,7 +244,7 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
       ),
       mihomoRunning: mihomoRunning,
       singBoxRunning: status.state == SingBoxState.running,
-      failureDetail: status.failureDetail,
+      failureDetail: singBoxDetailText(l10n, status.failureDetail),
       switching: switching || _downloading,
       onSelectCore: (target) {
         ref.read(singBoxActionProvider.notifier).switchCore(target);

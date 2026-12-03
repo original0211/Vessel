@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:kfusion/features/config_hub/singbox_message.dart';
+
 /// The stage a core switch is currently in; the card names each one.
 enum CoreSwitchStage { stopping, starting, applying, restoring }
 
@@ -23,7 +25,7 @@ class CoreSwitchOutcome {
     this.failure,
     this.failedStage,
     this.restored = false,
-    this.detail = '',
+    this.detail = SingBoxDetail.empty,
   });
 
   final CoreSwitchFailure? failure;
@@ -33,18 +35,20 @@ class CoreSwitchOutcome {
   final bool restored;
 
   /// The failing layer's own words, kept under the sentence the user reads.
-  final String detail;
+  final SingBoxDetail detail;
 
   bool get succeeded => failure == null;
 }
 
 class CoreSwitchStepResult {
-  const CoreSwitchStepResult({this.failure, this.detail = ''});
+  const CoreSwitchStepResult({this.failure, this.detail = SingBoxDetail.empty});
 
-  const CoreSwitchStepResult.ok() : failure = null, detail = '';
+  const CoreSwitchStepResult.ok()
+    : failure = null,
+      detail = SingBoxDetail.empty;
 
   final CoreSwitchFailure? failure;
-  final String detail;
+  final SingBoxDetail detail;
 }
 
 /// What the Android plugin returns when both native check attempts timed
@@ -62,20 +66,29 @@ CoreSwitchStepResult singBoxCheckOutcome(String checkError) {
   }
   return CoreSwitchStepResult(
     failure: CoreSwitchFailure.profileNotRenderable,
-    detail: checkError,
+    detail: SingBoxDetail(rawDetail: checkError),
   );
 }
 
 /// The failure detail for a render that left sing-box no usable outbound:
-/// what the renderer dropped, in its own terms (empty list = nothing dropped).
-String singBoxNoUsableOutboundDetail(List<String> unsupported) {
+/// what the renderer dropped, as coded segments (an empty drop list
+/// blames the profile itself, not the renderer).
+SingBoxDetail singBoxNoUsableOutboundDetail(List<String> unsupported) {
   if (unsupported.isEmpty) {
-    return '没有可供 sing-box 使用的代理出站，配置中仅有 direct/block 出站';
+    return const SingBoxDetail(
+      messages: [SingBoxMessage(SingBoxMsg.detailNoUsableOutbound)],
+    );
   }
-  return '没有可用的代理出站；${_singBoxDropSummary(unsupported)}';
+  return SingBoxDetail(
+    messages: [
+      const SingBoxMessage(SingBoxMsg.detailNoUsableOutboundSummary),
+      ..._singBoxDropSegments(unsupported),
+    ],
+    joiner: '；',
+  );
 }
 
-String _singBoxDropSummary(List<String> unsupported) {
+List<SingBoxMessage> _singBoxDropSegments(List<String> unsupported) {
   final nodePattern = RegExp(r'^proxy type "([^"]+)"');
   final protocols = <String, int>{};
   var unusableNodes = 0;
@@ -103,20 +116,50 @@ String _singBoxDropSummary(List<String> unsupported) {
       others++;
     }
   }
-  final parts = <String>[];
+  final segments = <SingBoxMessage>[];
   if (protocols.isNotEmpty) {
     final skipped = protocols.entries
         .map((entry) => '${entry.key} ×${entry.value}')
         .join('、');
-    parts.add('节点协议不受 sing-box 支持：$skipped');
+    segments.add(
+      SingBoxMessage(SingBoxMsg.dropProtocols, args: {'entries': skipped}),
+    );
   }
-  if (unusableNodes > 0) parts.add('节点不可用 ×$unusableNodes');
-  if (deadGroups > 0) parts.add('分组无可用成员 ×$deadGroups');
-  if (groupTypes > 0) parts.add('分组类型不受支持 ×$groupTypes');
-  if (rejectMembers > 0) parts.add('REJECT 成员被跳过 ×$rejectMembers');
-  if (rules > 0) parts.add('规则未翻译 ×$rules');
-  if (others > 0) parts.add('其他未翻译项 ×$others');
-  return parts.join('；');
+  if (unusableNodes > 0) {
+    segments.add(
+      SingBoxMessage(
+        SingBoxMsg.dropNodesUnusable,
+        args: {'count': unusableNodes},
+      ),
+    );
+  }
+  if (deadGroups > 0) {
+    segments.add(
+      SingBoxMessage(SingBoxMsg.dropGroupsDead, args: {'count': deadGroups}),
+    );
+  }
+  if (groupTypes > 0) {
+    segments.add(
+      SingBoxMessage(SingBoxMsg.dropGroupTypes, args: {'count': groupTypes}),
+    );
+  }
+  if (rejectMembers > 0) {
+    segments.add(
+      SingBoxMessage(
+        SingBoxMsg.dropRejectMembers,
+        args: {'count': rejectMembers},
+      ),
+    );
+  }
+  if (rules > 0) {
+    segments.add(SingBoxMessage(SingBoxMsg.dropRules, args: {'count': rules}));
+  }
+  if (others > 0) {
+    segments.add(
+      SingBoxMessage(SingBoxMsg.dropOthers, args: {'count': others}),
+    );
+  }
+  return segments;
 }
 
 typedef CoreSwitchStep = Future<CoreSwitchStepResult> Function();

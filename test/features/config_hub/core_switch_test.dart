@@ -1,11 +1,19 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/features/config_hub/core_switch.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
+import 'package:kfusion/l10n/l10n.dart';
 
 const _ok = CoreSwitchStepResult.ok();
 
-CoreSwitchStepResult _failed(CoreSwitchFailure failure, [String detail = '']) {
+CoreSwitchStepResult _failed(
+  CoreSwitchFailure failure, [
+  SingBoxDetail detail = SingBoxDetail.empty,
+]) {
   return CoreSwitchStepResult(failure: failure, detail: detail);
 }
+
+SingBoxDetail _raw(String text) => SingBoxDetail(rawDetail: text);
 
 void main() {
   group('runCoreSwitch', () {
@@ -172,21 +180,21 @@ void main() {
         stopCurrent: () async => true,
         startTarget: () async => _failed(
           CoreSwitchFailure.startFailed,
-          'FATAL[0000] unknown outbound type: block',
+          _raw('FATAL[0000] unknown outbound type: block'),
         ),
         applyTarget: () async => _ok,
         restoreOriginal: () async => true,
         onStage: (_) {},
       );
       expect(outcome.failure, CoreSwitchFailure.startFailed);
-      expect(outcome.detail, 'FATAL[0000] unknown outbound type: block');
+      expect(outcome.detail, _raw('FATAL[0000] unknown outbound type: block'));
     });
 
     test('a preflight detail reaches the outcome untouched', () async {
       final outcome = await runCoreSwitch(
         preflight: () async => _failed(
           CoreSwitchFailure.profileNotRenderable,
-          'checkConfig: legacy block outbound',
+          _raw('checkConfig: legacy block outbound'),
         ),
         stopCurrent: () async => true,
         startTarget: () async => _ok,
@@ -195,7 +203,7 @@ void main() {
         onStage: (_) {},
       );
       expect(outcome.failure, CoreSwitchFailure.profileNotRenderable);
-      expect(outcome.detail, 'checkConfig: legacy block outbound');
+      expect(outcome.detail, _raw('checkConfig: legacy block outbound'));
     });
   });
 
@@ -209,26 +217,35 @@ void main() {
       () {
         final outcome = singBoxCheckOutcome(singBoxCheckTimeoutSentinel);
         expect(outcome.failure, CoreSwitchFailure.checkUnresponsive);
-        expect(outcome.detail, isEmpty);
+        expect(outcome.detail.isEmpty, isTrue);
       },
     );
 
     test('a real check error still means the profile is not renderable', () {
       final outcome = singBoxCheckOutcome('unknown outbound type: block');
       expect(outcome.failure, CoreSwitchFailure.profileNotRenderable);
-      expect(outcome.detail, 'unknown outbound type: block');
+      expect(outcome.detail, _raw('unknown outbound type: block'));
     });
 
     test('the pre-plugin-retry timeout wording is just an error string', () {
       final outcome = singBoxCheckOutcome('sing-box 配置校验超时');
       expect(outcome.failure, CoreSwitchFailure.profileNotRenderable);
-      expect(outcome.detail, 'sing-box 配置校验超时');
+      expect(outcome.detail, _raw('sing-box 配置校验超时'));
     });
   });
 
   group('singBoxNoUsableOutboundDetail', () {
+    late AppLocalizations zh;
+
+    setUpAll(() async {
+      zh = await AppLocalizations.load(const Locale('zh_CN'));
+    });
+
+    String shown(List<String> unsupported) =>
+        singBoxDetailText(zh, singBoxNoUsableOutboundDetail(unsupported));
+
     test('skipped node protocols are named and counted', () {
-      final detail = singBoxNoUsableOutboundDetail(const [
+      final detail = shown(const [
         'proxy type "openvpn" (JP-家宽-01)',
         'proxy type "openvpn" (JP-家宽-02)',
         'proxy type "tuic" (SG-01)',
@@ -240,7 +257,7 @@ void main() {
     });
 
     test('dead groups and untranslated rules ride along', () {
-      final detail = singBoxNoUsableOutboundDetail(const [
+      final detail = shown(const [
         'proxy type "openvpn" (KR-家宽-01)',
         'proxy-group "家宽自动" has no usable member',
         'rule "DOMAIN-SUFFIX,example.com,家宽自动"',
@@ -252,15 +269,13 @@ void main() {
     });
 
     test('a drop list without node skips stays honest', () {
-      final detail = singBoxNoUsableOutboundDetail(const [
-        'rule "MATCH,DIRECT"',
-      ]);
+      final detail = shown(const ['rule "MATCH,DIRECT"']);
       expect(detail, contains('规则未翻译 ×1'));
       expect(detail, isNot(contains('节点协议')));
     });
 
     test('wireguard, group-type, REJECT and other drops are counted', () {
-      final detail = singBoxNoUsableOutboundDetail(const [
+      final detail = shown(const [
         'wireguard node "WG-01" has no local address (ip/ipv6)',
         'proxy-group type "fallback" (G)',
         'REJECT in proxy-group "G"',
@@ -273,10 +288,7 @@ void main() {
     });
 
     test('an empty drop list blames the profile itself', () {
-      expect(
-        singBoxNoUsableOutboundDetail(const []),
-        '没有可供 sing-box 使用的代理出站，配置中仅有 direct/block 出站',
-      );
+      expect(shown(const []), '没有可供 sing-box 使用的代理出站，配置中仅有 direct/block 出站');
     });
   });
 }
