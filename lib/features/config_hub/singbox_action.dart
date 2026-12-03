@@ -1051,7 +1051,8 @@ Future<String> writeRenderedSingBoxConfig(
   );
   await degradationsFile.writeAsString(
     jsonEncode([
-      for (final degradation in rendered.degradations) degradation.toJson(),
+      for (final degradation in rendered.degradations)
+        await singBoxDegradationLedgerEntry(degradation),
     ]),
   );
   return configFile.path;

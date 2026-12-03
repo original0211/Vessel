@@ -6994,6 +6994,136 @@ class AppLocalizations {
     );
   }
 
+  /// `Its members form a reference cycle; the whole group is not carried over`
+  String get singBoxDegradationReasonGroupCycle {
+    return Intl.message(
+      'Its members form a reference cycle; the whole group is not carried over',
+      name: 'singBoxDegradationReasonGroupCycle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subscription routing rules`
+  String get singBoxDegradationRoutingItemName {
+    return Intl.message(
+      'Subscription routing rules',
+      name: 'singBoxDegradationRoutingItemName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Protocol {type} is outside the sing-box render contract`
+  String singBoxDegradationSourceProtocol(Object type) {
+    return Intl.message(
+      'Protocol $type is outside the sing-box render contract',
+      name: 'singBoxDegradationSourceProtocol',
+      desc: '',
+      args: [type],
+    );
+  }
+
+  /// `WireGuard node is missing its local address (ip/ipv6)`
+  String get singBoxDegradationSourceWireguard {
+    return Intl.message(
+      'WireGuard node is missing its local address (ip/ipv6)',
+      name: 'singBoxDegradationSourceWireguard',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group type {type} is not carried over (the contract keeps only select / url-test)`
+  String singBoxDegradationSourceGroupType(Object type) {
+    return Intl.message(
+      'Group type $type is not carried over (the contract keeps only select / url-test)',
+      name: 'singBoxDegradationSourceGroupType',
+      desc: '',
+      args: [type],
+    );
+  }
+
+  /// `Group members form a reference cycle; the whole group is not carried over`
+  String get singBoxDegradationSourceGroupCycle {
+    return Intl.message(
+      'Group members form a reference cycle; the whole group is not carried over',
+      name: 'singBoxDegradationSourceGroupCycle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group members nest deeper than one level; the whole group is not carried over`
+  String get singBoxDegradationSourceGroupNested {
+    return Intl.message(
+      'Group members nest deeper than one level; the whole group is not carried over',
+      name: 'singBoxDegradationSourceGroupNested',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `REJECT members have no outbound in sing-box 1.13+ and were dropped`
+  String get singBoxDegradationSourceReject {
+    return Intl.message(
+      'REJECT members have no outbound in sing-box 1.13+ and were dropped',
+      name: 'singBoxDegradationSourceReject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Member {member} is unusable in sing-box and was dropped`
+  String singBoxDegradationSourceMember(Object member) {
+    return Intl.message(
+      'Member $member is unusable in sing-box and was dropped',
+      name: 'singBoxDegradationSourceMember',
+      desc: '',
+      args: [member],
+    );
+  }
+
+  /// `All group members are unusable`
+  String get singBoxDegradationSourceGroupDropped {
+    return Intl.message(
+      'All group members are unusable',
+      name: 'singBoxDegradationSourceGroupDropped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A total of {count} subscription rules were not carried over; the built-in template applies`
+  String singBoxDegradationSourceRouting(Object count) {
+    return Intl.message(
+      'A total of $count subscription rules were not carried over; the built-in template applies',
+      name: 'singBoxDegradationSourceRouting',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `The chained dialer target is unusable in sing-box; no detour was written`
+  String get singBoxDegradationSourceChain {
+    return Intl.message(
+      'The chained dialer target is unusable in sing-box; no detour was written',
+      name: 'singBoxDegradationSourceChain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Group-level dialer-proxy has no sing-box field`
+  String get singBoxDegradationSourceChainGroup {
+    return Intl.message(
+      'Group-level dialer-proxy has no sing-box field',
+      name: 'singBoxDegradationSourceChainGroup',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Main`
   String get mainScreen {
     return Intl.message('Main', name: 'mainScreen', desc: '', args: []);

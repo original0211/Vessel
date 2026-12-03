@@ -60,13 +60,50 @@ String singBoxDegradationKindTitle(
   };
 }
 
-/// Reason strings are renderer templates in one language; this maps each
-/// back onto its localized template. An unmatched reason shows verbatim,
-/// so renderer drift stays visible instead of being hidden.
+/// The title an item lists under; only the routing name is localized.
+String singBoxDegradationItemName(
+  AppLocalizations localizations,
+  SingBoxDegradation item,
+) {
+  if (item.kind == SingBoxDegradationKind.routing && item.name.isEmpty) {
+    return localizations.singBoxDegradationRoutingItemName;
+  }
+  return item.name;
+}
+
+/// Coded reasons render from their code; uncoded ones match below.
 String localizedSingBoxDegradationReason(
   AppLocalizations localizations,
   SingBoxDegradation item,
 ) {
+  final code = item.reasonCode;
+  if (code != null) {
+    final args = item.reasonArgs;
+    return switch (code) {
+      SingBoxDegradationReason.protocolNotInContract =>
+        localizations.singBoxDegradationReasonNodeProtocol(args['type'] ?? ''),
+      SingBoxDegradationReason.wireguardMissingAddress =>
+        localizations.singBoxDegradationReasonNodeUnusable,
+      SingBoxDegradationReason.groupTypeNotCarried =>
+        localizations.singBoxDegradationReasonGroupType(args['type'] ?? ''),
+      SingBoxDegradationReason.groupMemberCycle =>
+        localizations.singBoxDegradationReasonGroupCycle,
+      SingBoxDegradationReason.groupNestedTooDeep =>
+        localizations.singBoxDegradationReasonGroupNested,
+      SingBoxDegradationReason.rejectMemberDropped =>
+        localizations.singBoxDegradationReasonGroupMemberReject,
+      SingBoxDegradationReason.memberUnusable =>
+        localizations.singBoxDegradationReasonGroupMember(args['member'] ?? ''),
+      SingBoxDegradationReason.groupAllMembersUnusable =>
+        localizations.singBoxDegradationReasonGroupDropped,
+      SingBoxDegradationReason.routingRulesReplaced =>
+        localizations.singBoxDegradationReasonRouting(args['count'] ?? ''),
+      SingBoxDegradationReason.chainTargetUnusable =>
+        localizations.singBoxDegradationReasonChain,
+      SingBoxDegradationReason.groupDialerProxy =>
+        localizations.singBoxDegradationReasonChainGroup,
+    };
+  }
   final reason = item.reason;
   String? capture(RegExp pattern) => pattern.firstMatch(reason)?.group(1);
   switch (item.kind) {
@@ -85,6 +122,12 @@ String localizedSingBoxDegradationReason(
         return localizations.singBoxDegradationReasonGroupType(type);
       }
     case SingBoxDegradationKind.groupNested:
+      if (reason.contains('引用成环')) {
+        return localizations.singBoxDegradationReasonGroupCycle;
+      }
+      if (reason.contains('嵌套超过一层')) {
+        return localizations.singBoxDegradationReasonGroupNested;
+      }
       if (reason.contains('组成员包含其他组')) {
         return localizations.singBoxDegradationReasonGroupNested;
       }
@@ -208,7 +251,7 @@ class SingBoxDegradationsView extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              item.name,
+                              singBoxDegradationItemName(localizations, item),
                               style: HaraText.nodeName(
                                 context,
                                 palette.ink,

@@ -162,98 +162,106 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m68(count) => "${count} 条订阅分流规则未移植，由内置模板替代";
 
-  static String m69(count) => "sing-box 降级 ${count} 项";
+  static String m69(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
 
-  static String m70(count) => "这份配置有 ${count} 项在 sing-box 下被降级，点名清单可逐项查看。";
+  static String m70(member) => "成员 ${member} 在 sing-box 下不可用，已剪除";
 
-  static String m71(seconds) => "sing-box 未能在 ${seconds} 秒内就绪。";
+  static String m71(type) => "协议 ${type} 不在 sing-box 渲染契约内";
 
-  static String m72(port) => "旧核心未释放端口 ${port}，切换已中止。";
+  static String m72(count) => "共 ${count} 条订阅规则未移植，由内置模板替代";
 
-  static String m73(routes) => "下载 sing-box 失败：已依次尝试${routes}，均未成功。请检查网络后重试。";
+  static String m73(count) => "sing-box 降级 ${count} 项";
 
-  static String m74(statusCode) => "下载 sing-box 失败：服务器返回 ${statusCode}。";
+  static String m74(count) => "这份配置有 ${count} 项在 sing-box 下被降级，点名清单可逐项查看。";
 
-  static String m75(arch) => "不支持的 Windows 架构：${arch}。";
+  static String m75(seconds) => "sing-box 未能在 ${seconds} 秒内就绪。";
 
-  static String m76(percent) => "正在下载 sing-box…${percent}%";
+  static String m76(port) => "旧核心未释放端口 ${port}，切换已中止。";
 
-  static String m77(count) => "分组类型不受支持 ×${count}";
+  static String m77(routes) => "下载 sing-box 失败：已依次尝试${routes}，均未成功。请检查网络后重试。";
 
-  static String m78(count) => "分组无可用成员 ×${count}";
+  static String m78(statusCode) => "下载 sing-box 失败：服务器返回 ${statusCode}。";
 
-  static String m79(count) => "节点不可用 ×${count}";
+  static String m79(arch) => "不支持的 Windows 架构：${arch}。";
 
-  static String m80(count) => "其他未翻译项 ×${count}";
+  static String m80(percent) => "正在下载 sing-box…${percent}%";
 
-  static String m81(entries) => "节点协议不受 sing-box 支持：${entries}";
+  static String m81(count) => "分组类型不受支持 ×${count}";
 
-  static String m82(count) => "REJECT 成员被跳过 ×${count}";
+  static String m82(count) => "分组无可用成员 ×${count}";
 
-  static String m83(count) => "规则未翻译 ×${count}";
+  static String m83(count) => "节点不可用 ×${count}";
 
-  static String m84(version, path) => "应用托管的二进制（版本 ${version}）：${path}";
+  static String m84(count) => "其他未翻译项 ×${count}";
 
-  static String m85(code) => "未知的 sing-box 消息（${code}）";
+  static String m85(entries) => "节点协议不受 sing-box 支持：${entries}";
 
-  static String m86(port, pid) =>
-      "端口 ${port} 仍被上次运行遗留的 sing-box（PID ${pid}）占用，sing-box 未启动";
+  static String m86(count) => "REJECT 成员被跳过 ×${count}";
 
-  static String m87(port, name, pid) =>
-      "端口 ${port} 仍被 ${name}（PID ${pid}）占用，sing-box 未启动";
+  static String m87(count) => "规则未翻译 ×${count}";
 
-  static String m88(port, pid) =>
-      "端口 ${port} 仍被本应用 mihomo 核心进程（PID ${pid}）占用，sing-box 未启动";
+  static String m88(version, path) => "应用托管的二进制（版本 ${version}）：${path}";
 
-  static String m89(port) => "端口 ${port} 仍被其他程序占用（未能判定属主），sing-box 未启动";
+  static String m89(code) => "未知的 sing-box 消息（${code}）";
 
   static String m90(port, pid) =>
+      "端口 ${port} 仍被上次运行遗留的 sing-box（PID ${pid}）占用，sing-box 未启动";
+
+  static String m91(port, name, pid) =>
+      "端口 ${port} 仍被 ${name}（PID ${pid}）占用，sing-box 未启动";
+
+  static String m92(port, pid) =>
+      "端口 ${port} 仍被本应用 mihomo 核心进程（PID ${pid}）占用，sing-box 未启动";
+
+  static String m93(port) => "端口 ${port} 仍被其他程序占用（未能判定属主），sing-box 未启动";
+
+  static String m94(port, pid) =>
       "端口 ${port} 仍被未知程序（PID ${pid}）占用，sing-box 未启动";
 
-  static String m91(code) => "sing-box 意外退出（退出码 ${code}）";
+  static String m95(code) => "sing-box 意外退出（退出码 ${code}）";
 
-  static String m92(port) => "sing-box 运行中，系统代理 127.0.0.1:${port}（原生配置直通）";
+  static String m96(port) => "sing-box 运行中，系统代理 127.0.0.1:${port}（原生配置直通）";
 
-  static String m93(port) =>
+  static String m97(port) =>
       "sing-box 运行中（Android TUN，原生配置直通，面板 127.0.0.1:${port}）";
 
-  static String m94(port) => "sing-box 运行中，系统代理 127.0.0.1:${port}";
+  static String m98(port) => "sing-box 运行中，系统代理 127.0.0.1:${port}";
 
-  static String m95(port) => "sing-box 运行中（Android TUN，面板 127.0.0.1:${port}）";
+  static String m99(port) => "sing-box 运行中（Android TUN，面板 127.0.0.1:${port}）";
 
-  static String m96(port) => "sing-box 运行中，系统代理 127.0.0.1:${port}";
+  static String m100(port) => "sing-box 运行中，系统代理 127.0.0.1:${port}";
 
-  static String m97(count) => "（${count} 条规则或节点未翻译，见导出说明）";
+  static String m101(count) => "（${count} 条规则或节点未翻译，见导出说明）";
 
-  static String m98(label) => "${label}只能是一项";
+  static String m102(label) => "${label}只能是一项";
 
-  static String m99(mbps) => "↓ ${mbps} Mbps · 单连接";
+  static String m103(mbps) => "↓ ${mbps} Mbps · 单连接";
 
-  static String m100(format, count) => "检测到：${format}，${count} 个节点";
+  static String m104(format, count) => "检测到：${format}，${count} 个节点";
 
-  static String m101(error) => "订阅下载失败：${error}";
+  static String m105(error) => "订阅下载失败：${error}";
 
-  static String m102(error) => "导出失败：${error}";
+  static String m106(error) => "导出失败：${error}";
 
-  static String m103(uri) => "sing-box 配置已保存到 ${uri}";
+  static String m107(uri) => "sing-box 配置已保存到 ${uri}";
 
-  static String m104(error) => "导入失败：${error}";
+  static String m108(error) => "导入失败：${error}";
 
-  static String m105(error) => "文件读取失败：${error}";
+  static String m109(error) => "文件读取失败：${error}";
 
-  static String m106(error) => "无法解析：${error}";
+  static String m110(error) => "无法解析：${error}";
 
-  static String m107(items) => "，跳过：${items}";
+  static String m111(items) => "，跳过：${items}";
 
-  static String m108(items) => "，不支持：${items}";
+  static String m112(items) => "，不支持：${items}";
 
-  static String m109(items) => "，未翻译：${items}";
+  static String m113(items) => "，未翻译：${items}";
 
-  static String m110(label) => "${label}必须为URL";
+  static String m114(label) => "${label}必须为URL";
 
-  static String m111(count) => "${count} 年前";
+  static String m115(count) => "${count} 年前";
 
-  static String m112(count) => "${count} 年前";
+  static String m116(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1216,6 +1224,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationReasonChainGroup": MessageLookupByLibrary.simpleMessage(
       "组级 dialer-proxy 在 sing-box 无对应字段",
     ),
+    "singBoxDegradationReasonGroupCycle": MessageLookupByLibrary.simpleMessage(
+      "组成员引用成环，整组未承接",
+    ),
     "singBoxDegradationReasonGroupDropped":
         MessageLookupByLibrary.simpleMessage("组内成员全部不可用，整组已跳过"),
     "singBoxDegradationReasonGroupMember": m65,
@@ -1231,11 +1242,38 @@ class MessageLookup extends MessageLookupByLibrary {
           "缺少 sing-box 所需参数（WireGuard 本地地址）",
         ),
     "singBoxDegradationReasonRouting": m68,
+    "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
+      "订阅分流规则",
+    ),
+    "singBoxDegradationSourceChain": MessageLookupByLibrary.simpleMessage(
+      "链式前置目标在 sing-box 下不可用，未写 detour",
+    ),
+    "singBoxDegradationSourceChainGroup": MessageLookupByLibrary.simpleMessage(
+      "组级 dialer-proxy 在 sing-box 无对应字段",
+    ),
+    "singBoxDegradationSourceGroupCycle": MessageLookupByLibrary.simpleMessage(
+      "组成员引用成环，整组未承接",
+    ),
+    "singBoxDegradationSourceGroupDropped":
+        MessageLookupByLibrary.simpleMessage("组内成员全部不可用"),
+    "singBoxDegradationSourceGroupNested": MessageLookupByLibrary.simpleMessage(
+      "组成员嵌套超过一层，整组未承接",
+    ),
+    "singBoxDegradationSourceGroupType": m69,
+    "singBoxDegradationSourceMember": m70,
+    "singBoxDegradationSourceProtocol": m71,
+    "singBoxDegradationSourceReject": MessageLookupByLibrary.simpleMessage(
+      "REJECT 成员在 sing-box 1.13+ 无对应出站，已剪除",
+    ),
+    "singBoxDegradationSourceRouting": m72,
+    "singBoxDegradationSourceWireguard": MessageLookupByLibrary.simpleMessage(
+      "wireguard 节点缺少本地地址（ip/ipv6）",
+    ),
     "singBoxDegradationsAllCarried": MessageLookupByLibrary.simpleMessage(
       "全部承接，sing-box 下无降级",
     ),
-    "singBoxDegradationsCount": m69,
-    "singBoxDegradationsImportSummary": m70,
+    "singBoxDegradationsCount": m73,
+    "singBoxDegradationsImportSummary": m74,
     "singBoxDegradationsImportTitle": MessageLookupByLibrary.simpleMessage(
       "导入完成（有 sing-box 降级）",
     ),
@@ -1275,17 +1313,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDetailStartExitedEarly": MessageLookupByLibrary.simpleMessage(
       "sing-box 启动后很快退出。",
     ),
-    "singBoxDetailStartNotReady": m71,
-    "singBoxDetailSwitchPortNotReleased": m72,
+    "singBoxDetailStartNotReady": m75,
+    "singBoxDetailSwitchPortNotReleased": m76,
     "singBoxDownload": MessageLookupByLibrary.simpleMessage("下载 sing-box"),
     "singBoxDownloadChecksumMismatch": MessageLookupByLibrary.simpleMessage(
       "下载的 sing-box 压缩包校验不符，已删除，请重试。",
     ),
-    "singBoxDownloadFailedAllRoutes": m73,
+    "singBoxDownloadFailedAllRoutes": m77,
     "singBoxDownloadFailedGeneric": MessageLookupByLibrary.simpleMessage(
       "下载 sing-box 失败，请检查网络后重试。",
     ),
-    "singBoxDownloadFailedHttp": m74,
+    "singBoxDownloadFailedHttp": m78,
     "singBoxDownloadHint": MessageLookupByLibrary.simpleMessage(
       "sing-box 未随包附带。可下载官方钉版（约 33 MB）到应用数据目录，应用升级不会丢失；也可按 tools/singbox/README.md 手工摆放 sing-box.exe。",
     ),
@@ -1303,17 +1341,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDownloadTimeout": MessageLookupByLibrary.simpleMessage(
       "下载 sing-box 超时，请检查网络后重试。",
     ),
-    "singBoxDownloadUnsupportedArch": m75,
-    "singBoxDownloading": m76,
-    "singBoxDropGroupTypes": m77,
-    "singBoxDropGroupsDead": m78,
-    "singBoxDropNodesUnusable": m79,
-    "singBoxDropOthers": m80,
-    "singBoxDropProtocols": m81,
-    "singBoxDropRejectMembers": m82,
-    "singBoxDropRules": m83,
-    "singBoxManagedBinary": m84,
-    "singBoxMsgUnknown": m85,
+    "singBoxDownloadUnsupportedArch": m79,
+    "singBoxDownloading": m80,
+    "singBoxDropGroupTypes": m81,
+    "singBoxDropGroupsDead": m82,
+    "singBoxDropNodesUnusable": m83,
+    "singBoxDropOthers": m84,
+    "singBoxDropProtocols": m85,
+    "singBoxDropRejectMembers": m86,
+    "singBoxDropRules": m87,
+    "singBoxManagedBinary": m88,
+    "singBoxMsgUnknown": m89,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
       "配置不是合法的 JSON，无法按 sing-box 原生配置使用",
     ),
@@ -1323,25 +1361,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用",
     ),
-    "singBoxPortBusyLeftover": m86,
-    "singBoxPortBusyNamedProgram": m87,
-    "singBoxPortBusyOwnMihomo": m88,
-    "singBoxPortBusyUnknown": m89,
-    "singBoxPortBusyUnknownProgram": m90,
+    "singBoxPortBusyLeftover": m90,
+    "singBoxPortBusyNamedProgram": m91,
+    "singBoxPortBusyOwnMihomo": m92,
+    "singBoxPortBusyUnknown": m93,
+    "singBoxPortBusyUnknownProgram": m94,
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage("无日志"),
-    "singBoxStatusCrashed": m91,
-    "singBoxStatusRunningNativeProxy": m92,
-    "singBoxStatusRunningNativeTun": m93,
-    "singBoxStatusRunningRenderedProxy": m94,
-    "singBoxStatusRunningRenderedTun": m95,
-    "singBoxStatusRunningSystemProxy": m96,
+    "singBoxStatusCrashed": m95,
+    "singBoxStatusRunningNativeProxy": m96,
+    "singBoxStatusRunningNativeTun": m97,
+    "singBoxStatusRunningRenderedProxy": m98,
+    "singBoxStatusRunningRenderedTun": m99,
+    "singBoxStatusRunningSystemProxy": m100,
     "singBoxStatusRunningTun": MessageLookupByLibrary.simpleMessage(
       "sing-box 运行中（Android TUN）",
     ),
-    "singBoxStatusUntranslatedSuffix": m97,
+    "singBoxStatusUntranslatedSuffix": m101,
     "singleAdd": MessageLookupByLibrary.simpleMessage("单条添加"),
     "singleImport": MessageLookupByLibrary.simpleMessage("单条导入"),
-    "singleValueTip": m98,
+    "singleValueTip": m102,
     "skipCertVerify": MessageLookupByLibrary.simpleMessage("跳过证书验证"),
     "skipDomain": MessageLookupByLibrary.simpleMessage("跳过域名"),
     "skipDstAddress": MessageLookupByLibrary.simpleMessage("跳过目标地址"),
@@ -1354,7 +1392,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "specialRules": MessageLookupByLibrary.simpleMessage("特殊规则"),
     "speedStatistics": MessageLookupByLibrary.simpleMessage("网速统计"),
     "speedTest": MessageLookupByLibrary.simpleMessage("测速"),
-    "speedTestReading": m99,
+    "speedTestReading": m103,
     "speedTestTrafficNotice": MessageLookupByLibrary.simpleMessage(
       "测速将经该节点下载约 20–100 MB 数据，移动网络下请注意流量。",
     ),
@@ -1445,21 +1483,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportDefaultLabel": MessageLookupByLibrary.simpleMessage(
       "Vessel 导入",
     ),
-    "universalImportDetected": m100,
-    "universalImportDownloadFailed": m101,
+    "universalImportDetected": m104,
+    "universalImportDownloadFailed": m105,
     "universalImportDownloadParse": MessageLookupByLibrary.simpleMessage(
       "下载并解析",
     ),
     "universalImportExportCancelled": MessageLookupByLibrary.simpleMessage(
       "已取消导出。",
     ),
-    "universalImportExportFailed": m102,
-    "universalImportExportSaved": m103,
+    "universalImportExportFailed": m106,
+    "universalImportExportSaved": m107,
     "universalImportExportSingBox": MessageLookupByLibrary.simpleMessage(
       "导出 sing-box 配置",
     ),
-    "universalImportFailed": m104,
-    "universalImportFileReadFailed": m105,
+    "universalImportFailed": m108,
+    "universalImportFileReadFailed": m109,
     "universalImportFromFile": MessageLookupByLibrary.simpleMessage("从文件导入"),
     "universalImportFromFileDesc": MessageLookupByLibrary.simpleMessage(
       "Clash YAML / sing-box JSON / 链接文本",
@@ -1483,12 +1521,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportNoNodesToImport": MessageLookupByLibrary.simpleMessage(
       "没有可导入的节点。",
     ),
-    "universalImportParseFailed": m106,
+    "universalImportParseFailed": m110,
     "universalImportParseText": MessageLookupByLibrary.simpleMessage("解析文本"),
     "universalImportPasteHint": MessageLookupByLibrary.simpleMessage("粘贴配置文本…"),
     "universalImportPickFile": MessageLookupByLibrary.simpleMessage("选择文件"),
     "universalImportPreviewTitle": MessageLookupByLibrary.simpleMessage("解析结果"),
-    "universalImportSkippedSuffix": m107,
+    "universalImportSkippedSuffix": m111,
     "universalImportSubtitle": MessageLookupByLibrary.simpleMessage(
       "Clash / sing-box / 分享链接 / 订阅，一次导入",
     ),
@@ -1496,8 +1534,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "路由模板",
     ),
     "universalImportTitle": MessageLookupByLibrary.simpleMessage("万能导入"),
-    "universalImportUnsupportedSuffix": m108,
-    "universalImportUntranslatedSuffix": m109,
+    "universalImportUnsupportedSuffix": m112,
+    "universalImportUntranslatedSuffix": m113,
     "universalImportUrlEmpty": MessageLookupByLibrary.simpleMessage(
       "请先填写订阅链接。",
     ),
@@ -1509,7 +1547,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("更新"),
     "upload": MessageLookupByLibrary.simpleMessage("上传"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m110,
+    "urlTip": m114,
     "useHosts": MessageLookupByLibrary.simpleMessage("使用Hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("使用系统Hosts"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("已用流量"),
@@ -1525,8 +1563,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnIpv6": MessageLookupByLibrary.simpleMessage("VPN IPv6"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("白名单模式"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("写入系统"),
-    "yearsAgo": m111,
-    "yearsAgoShort": m112,
+    "yearsAgo": m115,
+    "yearsAgoShort": m116,
     "zhCN": MessageLookupByLibrary.simpleMessage("中文简体"),
   };
 }

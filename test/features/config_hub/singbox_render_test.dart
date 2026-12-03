@@ -177,7 +177,8 @@ void main() {
     expect(result.degradations.length, 1);
     final routing = result.degradations.single;
     expect(routing.kind, SingBoxDegradationKind.routing);
-    expect(routing.reason, contains('8'));
+    expect(routing.reasonCode, SingBoxDegradationReason.routingRulesReplaced);
+    expect(routing.reasonArgs['count'], 8);
     expect(result.unsupported.length, 1);
   });
 
@@ -364,7 +365,10 @@ void main() {
       SingBoxDegradationKind.groupMember,
     );
     expect(memberDrops.single.name, 'Pick');
-    expect(memberDrops.single.reason, contains('REJECT'));
+    expect(
+      memberDrops.single.reasonCode,
+      SingBoxDegradationReason.rejectMemberDropped,
+    );
   });
 
   test('source MATCH is ignored; final is the primary selector group', () {
@@ -1084,7 +1088,7 @@ void main() {
     expect(result.degradations, isEmpty);
   });
 
-  test('degradation ledger serializes to a stable json shape', () {
+  test('degradation ledger serializes to a stable json shape', () async {
     final result = renderSingBoxFromClash(
       _homeBroadbandShape(),
       secret: 'test-secret',
@@ -1093,17 +1097,26 @@ void main() {
         jsonDecode(
               jsonEncode([
                 for (final degradation in result.degradations)
-                  degradation.toJson(),
+                  await singBoxDegradationLedgerEntry(degradation),
               ]),
             )
             as List;
     expect(decoded.length, result.degradations.length);
     final kindNames = SingBoxDegradationKind.values.map((k) => k.name).toSet();
+    final reasonNames = SingBoxDegradationReason.values
+        .map((k) => k.name)
+        .toSet();
     for (final entry in decoded) {
       final map = entry as Map;
-      expect(map.keys.toSet(), {'kind', 'name', 'reason'});
+      expect(map.keys.toSet(), {
+        'kind',
+        'name',
+        'reason',
+        'reasonCode',
+        'reasonArgs',
+      });
       expect(kindNames, contains(map['kind']));
-      expect((map['name'] as String).isNotEmpty, isTrue);
+      expect(reasonNames, contains(map['reasonCode']));
       expect((map['reason'] as String).isNotEmpty, isTrue);
     }
     expect(result.unsupported.length, result.degradations.length);

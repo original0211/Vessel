@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/core/singbox/singbox_message.dart';
+import 'package:kfusion/features/config_hub/singbox_degradations.dart';
 import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
@@ -323,7 +324,8 @@ void main() {
           jsonDecode(await File('${dir.path}/degradations.json').readAsString())
               as List;
       expect(ledger, [
-        for (final degradation in rendered.degradations) degradation.toJson(),
+        for (final degradation in rendered.degradations)
+          await singBoxDegradationLedgerEntry(degradation),
       ]);
       expect(ledger, isNotEmpty);
     });

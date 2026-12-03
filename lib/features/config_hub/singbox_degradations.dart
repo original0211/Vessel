@@ -5,8 +5,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kfusion/common/common.dart';
 import 'package:kfusion/enum/enum.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
 import 'package:kfusion/features/config_hub/singbox_native.dart';
 import 'package:kfusion/features/config_hub/singbox_render.dart';
+
+/// One ledger entry as stored, canonical sentence filled from its code.
+Future<Map<String, Object?>> singBoxDegradationLedgerEntry(
+  SingBoxDegradation item,
+) async {
+  final json = item.toJson();
+  if (item.reasonCode != null && item.reason.isEmpty) {
+    json['reason'] = await singBoxDegradationReasonSourceText(item);
+  }
+  return json;
+}
 
 /// The core switch preflight's own render, run on the stored file: the
 /// ledger ignores secret, ports and TUN, so the scan passes placeholders.
@@ -53,6 +65,8 @@ class SingBoxDegradationStore {
               name: entry['name']?.toString() ?? '',
               reason: entry['reason']?.toString() ?? '',
               message: entry['reason']?.toString() ?? '',
+              reasonCode: _reasonCodeOf(entry['reasonCode']),
+              reasonArgs: _reasonArgsOf(entry['reasonArgs']),
             ),
       ];
     } catch (_) {
@@ -67,7 +81,9 @@ class SingBoxDegradationStore {
     }
     final file = File(await _filePath(profileId));
     await file.writeAsString(
-      jsonEncode([for (final item in items) item.toJson()]),
+      jsonEncode([
+        for (final item in items) await singBoxDegradationLedgerEntry(item),
+      ]),
     );
   }
 
@@ -91,6 +107,23 @@ SingBoxDegradationKind? _kindOf(Object? name) {
     if (kind.name == name) return kind;
   }
   return null;
+}
+
+SingBoxDegradationReason? _reasonCodeOf(Object? name) {
+  for (final code in SingBoxDegradationReason.values) {
+    if (code.name == name) return code;
+  }
+  return null;
+}
+
+Map<String, Object> _reasonArgsOf(Object? value) {
+  if (value is Map) {
+    return {
+      for (final entry in value.entries)
+        entry.key.toString(): (entry.value ?? '') as Object,
+    };
+  }
+  return const {};
 }
 
 final singBoxDegradationStoreProvider = Provider<SingBoxDegradationStore>(

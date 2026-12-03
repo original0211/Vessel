@@ -12,6 +12,21 @@ enum SingBoxDegradationKind {
   routing,
 }
 
+/// Which reason template a degradation carries, with its arguments.
+enum SingBoxDegradationReason {
+  protocolNotInContract,
+  wireguardMissingAddress,
+  groupTypeNotCarried,
+  groupMemberCycle,
+  groupNestedTooDeep,
+  rejectMemberDropped,
+  memberUnusable,
+  groupAllMembersUnusable,
+  routingRulesReplaced,
+  chainTargetUnusable,
+  groupDialerProxy,
+}
+
 /// One named item the render degraded; the render's single drop ledger.
 class SingBoxDegradation {
   const SingBoxDegradation({
@@ -19,18 +34,27 @@ class SingBoxDegradation {
     required this.name,
     required this.reason,
     required this.message,
+    this.reasonCode,
+    this.reasonArgs = const {},
   });
 
   final SingBoxDegradationKind kind;
   final String name;
+
+  /// The canonical sentence; new entries let the write path fill it.
   final String reason;
 
   final String message;
+
+  final SingBoxDegradationReason? reasonCode;
+  final Map<String, Object> reasonArgs;
 
   Map<String, Object?> toJson() => {
     'kind': kind.name,
     'name': name,
     'reason': reason,
+    if (reasonCode != null) 'reasonCode': reasonCode!.name,
+    if (reasonCode != null) 'reasonArgs': reasonArgs,
   };
 }
 
@@ -183,7 +207,9 @@ SingBoxDegradation _nodeProtocolDegradation(IrNode node) {
   return SingBoxDegradation(
     kind: SingBoxDegradationKind.nodeProtocol,
     name: node.name,
-    reason: '协议 ${node.type} 不在 sing-box 渲染契约内',
+    reason: '',
+    reasonCode: SingBoxDegradationReason.protocolNotInContract,
+    reasonArgs: {'type': node.type},
     message: 'proxy type "${node.type}" (${node.name})',
   );
 }
@@ -307,7 +333,8 @@ Map<String, Object?>? _wireGuardEndpoint(
       SingBoxDegradation(
         kind: SingBoxDegradationKind.nodeUnusable,
         name: node.name,
-        reason: 'wireguard 节点缺少本地地址（ip/ipv6）',
+        reason: '',
+        reasonCode: SingBoxDegradationReason.wireguardMissingAddress,
         message: 'wireguard node "${node.name}" has no local address (ip/ipv6)',
       ),
     );
@@ -381,7 +408,9 @@ List<_FilteredGroup> _resolveGroups(
         SingBoxDegradation(
           kind: SingBoxDegradationKind.groupType,
           name: name,
-          reason: '组类型 $type 未承接（契约只保留 select / url-test）',
+          reason: '',
+          reasonCode: SingBoxDegradationReason.groupTypeNotCarried,
+          reasonArgs: {'type': type},
           message: 'proxy-group type "$type" ($name)',
         ),
       );
@@ -441,7 +470,8 @@ List<_FilteredGroup> _resolveGroups(
         SingBoxDegradation(
           kind: SingBoxDegradationKind.groupNested,
           name: candidate.name,
-          reason: '组成员引用成环，整组未承接',
+          reason: '',
+          reasonCode: SingBoxDegradationReason.groupMemberCycle,
           message:
               'proxy-group "${candidate.name}" is part of a reference '
               'cycle',
@@ -453,7 +483,8 @@ List<_FilteredGroup> _resolveGroups(
         SingBoxDegradation(
           kind: SingBoxDegradationKind.groupNested,
           name: candidate.name,
-          reason: '组成员嵌套超过一层，整组未承接',
+          reason: '',
+          reasonCode: SingBoxDegradationReason.groupNestedTooDeep,
           message:
               'proxy-group "${candidate.name}" nests proxy-groups '
               'deeper than one level',
@@ -476,7 +507,8 @@ List<_FilteredGroup> _resolveGroups(
             SingBoxDegradation(
               kind: SingBoxDegradationKind.groupMember,
               name: name,
-              reason: 'REJECT 成员在 sing-box 1.13+ 无对应出站，已剪除',
+              reason: '',
+              reasonCode: SingBoxDegradationReason.rejectMemberDropped,
               message:
                   'REJECT in proxy-group "$name" (no block outbound in '
                   'sing-box 1.13+)',
@@ -494,7 +526,9 @@ List<_FilteredGroup> _resolveGroups(
             SingBoxDegradation(
               kind: SingBoxDegradationKind.groupMember,
               name: name,
-              reason: '成员 $member 在 sing-box 下不可用，已剪除',
+              reason: '',
+              reasonCode: SingBoxDegradationReason.memberUnusable,
+              reasonArgs: {'member': member},
               message:
                   'proxy-group "$name" member "$member" has no sing-box '
                   'outbound',
@@ -507,7 +541,8 @@ List<_FilteredGroup> _resolveGroups(
           SingBoxDegradation(
             kind: SingBoxDegradationKind.groupDropped,
             name: name,
-            reason: '组内成员全部不可用',
+            reason: '',
+            reasonCode: SingBoxDegradationReason.groupAllMembersUnusable,
             message: 'proxy-group "$name" has no usable member',
           ),
         );
@@ -744,8 +779,10 @@ SingBoxRenderResult renderSingBox(
     degradations.add(
       SingBoxDegradation(
         kind: SingBoxDegradationKind.routing,
-        name: '订阅分流规则',
-        reason: '共 $sourceRuleCount 条订阅规则未移植，由内置模板替代',
+        name: '',
+        reason: '',
+        reasonCode: SingBoxDegradationReason.routingRulesReplaced,
+        reasonArgs: {'count': sourceRuleCount},
         message:
             'subscription routing replaced by the built-in template '
             '($sourceRuleCount rule lines)',
@@ -867,7 +904,8 @@ void _applyDialerDetours(
         SingBoxDegradation(
           kind: SingBoxDegradationKind.chain,
           name: tag,
-          reason: '链式前置目标在 sing-box 下不可用，未写 detour',
+          reason: '',
+          reasonCode: SingBoxDegradationReason.chainTargetUnusable,
           message:
               'dialer-proxy "$dialer" of "$tag" has no sing-box '
               'outbound',
@@ -888,7 +926,8 @@ void _applyDialerDetours(
           SingBoxDegradation(
             kind: SingBoxDegradationKind.chain,
             name: tag,
-            reason: '组级 dialer-proxy 在 sing-box 无对应字段',
+            reason: '',
+            reasonCode: SingBoxDegradationReason.groupDialerProxy,
             message:
                 'dialer-proxy on proxy-group "$tag" is not supported '
                 'in sing-box',

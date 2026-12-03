@@ -454,8 +454,7 @@ void main() {
       const exemptions = <String, int>{
         'lib/common/country_name.dart': 59,
         'lib/models/config.dart': 11,
-        'lib/views/profiles/singbox_degradations.dart': 10,
-        'lib/features/config_hub/singbox_render.dart': 12,
+        'lib/views/profiles/singbox_degradations.dart': 12,
       };
       bool inScope(String path) {
         if (path.startsWith('lib/l10n/intl/')) return false;

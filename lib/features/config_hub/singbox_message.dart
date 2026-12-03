@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:kfusion/core/singbox/singbox_message.dart';
+import 'package:kfusion/features/config_hub/singbox_render.dart';
+import 'package:kfusion/l10n/intl/messages_all.dart';
 import 'package:kfusion/l10n/l10n.dart';
 
 export 'package:kfusion/core/singbox/singbox_message.dart';
@@ -143,6 +145,44 @@ String singBoxStatusText(
   }
   if (suffix != null) text += singBoxMsgText(l10n, suffix);
   return text;
+}
+
+/// The ledger's canonical sentence for [item], in its source language.
+Future<String> singBoxDegradationReasonSourceText(
+  SingBoxDegradation item,
+) async {
+  final code = item.reasonCode;
+  if (code == null) return item.reason;
+  await initializeMessages('zh_CN');
+  final l10n = AppLocalizations();
+  final args = item.reasonArgs;
+  return Intl.withLocale(
+    'zh_CN',
+    () => switch (code) {
+      SingBoxDegradationReason.protocolNotInContract =>
+        l10n.singBoxDegradationSourceProtocol(_arg(args, 'type')),
+      SingBoxDegradationReason.wireguardMissingAddress =>
+        l10n.singBoxDegradationSourceWireguard,
+      SingBoxDegradationReason.groupTypeNotCarried =>
+        l10n.singBoxDegradationSourceGroupType(_arg(args, 'type')),
+      SingBoxDegradationReason.groupMemberCycle =>
+        l10n.singBoxDegradationSourceGroupCycle,
+      SingBoxDegradationReason.groupNestedTooDeep =>
+        l10n.singBoxDegradationSourceGroupNested,
+      SingBoxDegradationReason.rejectMemberDropped =>
+        l10n.singBoxDegradationSourceReject,
+      SingBoxDegradationReason.memberUnusable =>
+        l10n.singBoxDegradationSourceMember(_arg(args, 'member')),
+      SingBoxDegradationReason.groupAllMembersUnusable =>
+        l10n.singBoxDegradationSourceGroupDropped,
+      SingBoxDegradationReason.routingRulesReplaced =>
+        l10n.singBoxDegradationSourceRouting(_intArg(args, 'count')),
+      SingBoxDegradationReason.chainTargetUnusable =>
+        l10n.singBoxDegradationSourceChain,
+      SingBoxDegradationReason.groupDialerProxy =>
+        l10n.singBoxDegradationSourceChainGroup,
+    },
+  );
 }
 
 /// Renders a structured detail line in [l10n]'s language.

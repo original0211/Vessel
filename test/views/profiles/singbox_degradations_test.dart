@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/features/config_hub/config_hub.dart';
+import 'package:kfusion/l10n/l10n.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/providers/providers.dart';
 import 'package:kfusion/state.dart';
@@ -195,5 +196,83 @@ void main() {
     await tester.tap(find.text('View list'));
     await tester.pumpAndSettle();
     expect(await summary, isTrue);
+  });
+
+  group('reason presentation', () {
+    late AppLocalizations zh;
+
+    setUpAll(() async {
+      zh = await AppLocalizations.load(const Locale('zh_CN'));
+    });
+
+    SingBoxDegradation item({
+      SingBoxDegradationKind kind = SingBoxDegradationKind.groupNested,
+      String name = 'G',
+      String reason = '',
+      SingBoxDegradationReason? reasonCode,
+      Map<String, Object> reasonArgs = const {},
+    }) {
+      return SingBoxDegradation(
+        kind: kind,
+        name: name,
+        reason: reason,
+        message: '',
+        reasonCode: reasonCode,
+        reasonArgs: reasonArgs,
+      );
+    }
+
+    test(
+      'a coded cycle renders the cycle sentence in both languages',
+      () async {
+        final coded = item(
+          reasonCode: SingBoxDegradationReason.groupMemberCycle,
+        );
+        expect(localizedSingBoxDegradationReason(zh, coded), '组成员引用成环，整组未承接');
+        // Rendering follows the loaded locale; English needs its own load.
+        final enLoaded = await AppLocalizations.load(const Locale('en'));
+        expect(
+          localizedSingBoxDegradationReason(enLoaded, coded),
+          contains('reference cycle'),
+        );
+        await AppLocalizations.load(const Locale('zh_CN'));
+      },
+    );
+
+    test('a v1.4.5 cycle sentence reaches the same presentation', () {
+      final legacy = item(reason: '组成员引用成环，整组未承接');
+      expect(
+        localizedSingBoxDegradationReason(zh, legacy),
+        localizedSingBoxDegradationReason(
+          zh,
+          item(reasonCode: SingBoxDegradationReason.groupMemberCycle),
+        ),
+      );
+      final nested = item(reason: '组成员嵌套超过一层，整组未承接');
+      expect(localizedSingBoxDegradationReason(zh, nested), '成员包含其他组，嵌套组未承接');
+    });
+
+    test(
+      'a coded routing entry renders its count and localized title',
+      () async {
+        final coded = item(
+          kind: SingBoxDegradationKind.routing,
+          name: '',
+          reasonCode: SingBoxDegradationReason.routingRulesReplaced,
+          reasonArgs: const {'count': 3},
+        );
+        expect(
+          localizedSingBoxDegradationReason(zh, coded),
+          '3 条订阅分流规则未移植，由内置模板替代',
+        );
+        expect(singBoxDegradationItemName(zh, coded), '订阅分流规则');
+        final enLoaded = await AppLocalizations.load(const Locale('en'));
+        expect(
+          singBoxDegradationItemName(enLoaded, coded),
+          'Subscription routing rules',
+        );
+        await AppLocalizations.load(const Locale('zh_CN'));
+      },
+    );
   });
 }

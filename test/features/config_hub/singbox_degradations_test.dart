@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/common/common.dart';
 import 'package:kfusion/features/config_hub/singbox_degradations.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
 import 'package:kfusion/features/config_hub/singbox_render.dart';
 
 import '../../helpers/app_paths.dart';
@@ -55,6 +57,22 @@ rules:
 List<(SingBoxDegradationKind, String, String)> _triples(
   List<SingBoxDegradation> items,
 ) => [for (final item in items) (item.kind, item.name, item.reason)];
+
+/// What a write/read round trip must preserve: identity and code, with
+/// the stored reason filled from the item's coded source text.
+Future<void> expectStored(
+  List<SingBoxDegradation> read,
+  List<SingBoxDegradation> items,
+) async {
+  expect(read.length, items.length);
+  for (var i = 0; i < items.length; i++) {
+    expect(read[i].kind, items[i].kind);
+    expect(read[i].name, items[i].name);
+    expect(read[i].reasonCode, items[i].reasonCode);
+    expect(read[i].reasonArgs, items[i].reasonArgs);
+    expect(read[i].reason, await singBoxDegradationReasonSourceText(items[i]));
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -115,7 +133,7 @@ void main() {
       final items = singBoxDegradationsOf(_yaml);
       expect(items, isNotEmpty);
       await store.write(7, items);
-      expect(_triples((await store.read(7))!), _triples(items));
+      await expectStored((await store.read(7))!, items);
       expect(await store.read(8), isEmpty);
     });
 
@@ -131,12 +149,37 @@ void main() {
       expect(await store.read(7), isEmpty);
     });
 
+    test('reads a v1.4.5 ledger, written before coded reasons', () async {
+      final file = File('${dir.path}/7.degradations.json');
+      await file.writeAsString(
+        jsonEncode([
+          {'kind': 'groupNested', 'name': 'CycleG', 'reason': '组成员引用成环，整组未承接'},
+          {
+            'kind': 'routing',
+            'name': '订阅分流规则',
+            'reason': '共 3 条订阅规则未移植，由内置模板替代',
+          },
+          {
+            'kind': 'nodeProtocol',
+            'name': 'OVPN-1',
+            'reason': '协议 openvpn 不在 sing-box 渲染契约内',
+          },
+        ]),
+      );
+      final items = await store.read(7);
+      expect(items, hasLength(3));
+      expect(items![0].reasonCode, isNull);
+      expect(items[0].reason, '组成员引用成环，整组未承接');
+      expect(items[1].name, '订阅分流规则');
+      expect(items[2].reason, '协议 openvpn 不在 sing-box 渲染契约内');
+    });
+
     test('a native marker reads as not-applicable, never as empty', () async {
       await store.writeNative(7);
       expect(await store.read(7), isNull);
       final items = singBoxDegradationsOf(_yaml);
       await store.write(7, items);
-      expect(_triples((await store.read(7))!), _triples(items));
+      await expectStored((await store.read(7))!, items);
       await store.writeNative(7);
       expect(await store.read(7), isNull);
       await store.remove(7);
@@ -153,7 +196,7 @@ void main() {
       final served = await container.read(
         profileDegradationsProvider(7).future,
       );
-      expect(_triples(served!), _triples(items));
+      await expectStored(served!, items);
       expect(
         await container.read(profileDegradationsProvider(8).future),
         isEmpty,
@@ -206,7 +249,7 @@ void main() {
         );
         addTearDown(next.dispose);
         final served = await next.read(profileDegradationsProvider(7).future);
-        expect(_triples(served!), _triples(items));
+        await expectStored(served!, items);
       },
     );
   });

@@ -190,112 +190,120 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m68(count) =>
       "Правила подписки (${count}) не перенесены; применяется встроенный шаблон";
 
-  static String m69(count) => "Деградаций sing-box: ${count}";
+  static String m69(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
 
-  static String m70(count) =>
+  static String m70(member) => "成员 ${member} 在 sing-box 下不可用，已剪除";
+
+  static String m71(type) => "协议 ${type} 不在 sing-box 渲染契约内";
+
+  static String m72(count) => "共 ${count} 条订阅规则未移植，由内置模板替代";
+
+  static String m73(count) => "Деградаций sing-box: ${count}";
+
+  static String m74(count) =>
       "В этом профиле ${count} элементов деградируют в sing-box; список называет каждый.";
 
-  static String m71(seconds) => "sing-box не был готов за ${seconds} с.";
+  static String m75(seconds) => "sing-box не был готов за ${seconds} с.";
 
-  static String m72(port) =>
+  static String m76(port) =>
       "Предыдущее ядро не освободило порт ${port}; переключение отменено.";
 
-  static String m73(routes) =>
+  static String m77(routes) =>
       "Не удалось скачать sing-box: по очереди попробованы ${routes}, ни один не сработал. Проверьте сеть и повторите.";
 
-  static String m74(statusCode) =>
+  static String m78(statusCode) =>
       "Не удалось скачать sing-box: сервер вернул ${statusCode}.";
 
-  static String m75(arch) => "Неподдерживаемая архитектура Windows: ${arch}.";
+  static String m79(arch) => "Неподдерживаемая архитектура Windows: ${arch}.";
 
-  static String m76(percent) => "Загрузка sing-box… ${percent}%";
+  static String m80(percent) => "Загрузка sing-box… ${percent}%";
 
-  static String m77(count) => "Неподдерживаемые типы групп ×${count}";
+  static String m81(count) => "Неподдерживаемые типы групп ×${count}";
 
-  static String m78(count) => "Группы без пригодного участника ×${count}";
+  static String m82(count) => "Группы без пригодного участника ×${count}";
 
-  static String m79(count) => "Непригодные узлы ×${count}";
+  static String m83(count) => "Непригодные узлы ×${count}";
 
-  static String m80(count) => "Прочие непреобразованные элементы ×${count}";
+  static String m84(count) => "Прочие непреобразованные элементы ×${count}";
 
-  static String m81(entries) =>
+  static String m85(entries) =>
       "Протоколы узлов, не поддерживаемые sing-box: ${entries}";
 
-  static String m82(count) => "Пропущенные участники REJECT ×${count}";
+  static String m86(count) => "Пропущенные участники REJECT ×${count}";
 
-  static String m83(count) => "Непреобразованные правила ×${count}";
+  static String m87(count) => "Непреобразованные правила ×${count}";
 
-  static String m84(version, path) =>
+  static String m88(version, path) =>
       "Управляемый приложением бинарный файл (версия ${version}): ${path}";
 
-  static String m85(code) => "Неизвестное сообщение sing-box (${code})";
-
-  static String m86(port, pid) =>
-      "Порт ${port} всё ещё занят оставшимся от прошлого запуска sing-box (PID ${pid}); sing-box не был запущен";
-
-  static String m87(port, name, pid) =>
-      "Порт ${port} всё ещё занят программой ${name} (PID ${pid}); sing-box не был запущен";
-
-  static String m88(port, pid) =>
-      "Порт ${port} всё ещё занят процессом ядра mihomo этого приложения (PID ${pid}); sing-box не был запущен";
-
-  static String m89(port) =>
-      "Порт ${port} всё ещё занят другой программой (владелец не определён); sing-box не был запущен";
+  static String m89(code) => "Неизвестное сообщение sing-box (${code})";
 
   static String m90(port, pid) =>
-      "Порт ${port} всё ещё занят неизвестной программой (PID ${pid}); sing-box не был запущен";
+      "Порт ${port} всё ещё занят оставшимся от прошлого запуска sing-box (PID ${pid}); sing-box не был запущен";
 
-  static String m91(code) =>
-      "sing-box неожиданно завершил работу (код выхода ${code})";
+  static String m91(port, name, pid) =>
+      "Порт ${port} всё ещё занят программой ${name} (PID ${pid}); sing-box не был запущен";
 
-  static String m92(port) =>
-      "sing-box работает, системный прокси 127.0.0.1:${port} (нативная конфигурация напрямую)";
+  static String m92(port, pid) =>
+      "Порт ${port} всё ещё занят процессом ядра mihomo этого приложения (PID ${pid}); sing-box не был запущен";
 
   static String m93(port) =>
-      "sing-box работает (Android TUN, нативная конфигурация напрямую, панель 127.0.0.1:${port})";
+      "Порт ${port} всё ещё занят другой программой (владелец не определён); sing-box не был запущен";
 
-  static String m94(port) =>
-      "sing-box работает, системный прокси 127.0.0.1:${port}";
+  static String m94(port, pid) =>
+      "Порт ${port} всё ещё занят неизвестной программой (PID ${pid}); sing-box не был запущен";
 
-  static String m95(port) =>
-      "sing-box работает (Android TUN, панель 127.0.0.1:${port})";
+  static String m95(code) =>
+      "sing-box неожиданно завершил работу (код выхода ${code})";
 
   static String m96(port) =>
+      "sing-box работает, системный прокси 127.0.0.1:${port} (нативная конфигурация напрямую)";
+
+  static String m97(port) =>
+      "sing-box работает (Android TUN, нативная конфигурация напрямую, панель 127.0.0.1:${port})";
+
+  static String m98(port) =>
       "sing-box работает, системный прокси 127.0.0.1:${port}";
 
-  static String m97(count) =>
+  static String m99(port) =>
+      "sing-box работает (Android TUN, панель 127.0.0.1:${port})";
+
+  static String m100(port) =>
+      "sing-box работает, системный прокси 127.0.0.1:${port}";
+
+  static String m101(count) =>
       " (${count} правил или узлов не преобразовано; см. примечания к экспорту)";
 
-  static String m98(label) => "«${label}» — только одно значение";
+  static String m102(label) => "«${label}» — только одно значение";
 
-  static String m99(mbps) => "↓ ${mbps} Mbps · одно соединение";
+  static String m103(mbps) => "↓ ${mbps} Mbps · одно соединение";
 
-  static String m100(format, count) => "Обнаружено: ${format}, узлов: ${count}";
+  static String m104(format, count) => "Обнаружено: ${format}, узлов: ${count}";
 
-  static String m101(error) => "Не удалось скачать подписку: ${error}";
+  static String m105(error) => "Не удалось скачать подписку: ${error}";
 
-  static String m102(error) => "Экспорт не удался: ${error}";
+  static String m106(error) => "Экспорт не удался: ${error}";
 
-  static String m103(uri) => "Конфигурация sing-box сохранена в ${uri}";
+  static String m107(uri) => "Конфигурация sing-box сохранена в ${uri}";
 
-  static String m104(error) => "Импорт не удался: ${error}";
+  static String m108(error) => "Импорт не удался: ${error}";
 
-  static String m105(error) => "Не удалось прочитать файл: ${error}";
+  static String m109(error) => "Не удалось прочитать файл: ${error}";
 
-  static String m106(error) => "Не удалось разобрать: ${error}";
+  static String m110(error) => "Не удалось разобрать: ${error}";
 
-  static String m107(items) => ", пропущено: ${items}";
+  static String m111(items) => ", пропущено: ${items}";
 
-  static String m108(items) => ", не поддерживается: ${items}";
+  static String m112(items) => ", не поддерживается: ${items}";
 
-  static String m109(items) => ", не преобразовано: ${items}";
+  static String m113(items) => ", не преобразовано: ${items}";
 
-  static String m110(label) => "Значение «${label}» должно быть URL";
+  static String m114(label) => "Значение «${label}» должно быть URL";
 
-  static String m111(count) =>
+  static String m115(count) =>
       "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
 
-  static String m112(count) =>
+  static String m116(count) =>
       "${Intl.plural(count, one: '${count} г. назад', few: '${count} г. назад', many: '${count} л. назад', other: '${count} г. назад')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -1592,6 +1600,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationReasonChainGroup": MessageLookupByLibrary.simpleMessage(
       "Для группового dialer-proxy нет эквивалента в sing-box",
     ),
+    "singBoxDegradationReasonGroupCycle": MessageLookupByLibrary.simpleMessage(
+      "Участники образуют цикл ссылок; вся группа не переносится",
+    ),
     "singBoxDegradationReasonGroupDropped":
         MessageLookupByLibrary.simpleMessage(
           "Все участники недоступны, поэтому группа удалена",
@@ -1611,11 +1622,38 @@ class MessageLookup extends MessageLookupByLibrary {
           "Не хватает поля, нужного sing-box (локальный адрес WireGuard)",
         ),
     "singBoxDegradationReasonRouting": m68,
+    "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
+      "Правила маршрутизации подписки",
+    ),
+    "singBoxDegradationSourceChain": MessageLookupByLibrary.simpleMessage(
+      "链式前置目标在 sing-box 下不可用，未写 detour",
+    ),
+    "singBoxDegradationSourceChainGroup": MessageLookupByLibrary.simpleMessage(
+      "组级 dialer-proxy 在 sing-box 无对应字段",
+    ),
+    "singBoxDegradationSourceGroupCycle": MessageLookupByLibrary.simpleMessage(
+      "组成员引用成环，整组未承接",
+    ),
+    "singBoxDegradationSourceGroupDropped":
+        MessageLookupByLibrary.simpleMessage("组内成员全部不可用"),
+    "singBoxDegradationSourceGroupNested": MessageLookupByLibrary.simpleMessage(
+      "组成员嵌套超过一层，整组未承接",
+    ),
+    "singBoxDegradationSourceGroupType": m69,
+    "singBoxDegradationSourceMember": m70,
+    "singBoxDegradationSourceProtocol": m71,
+    "singBoxDegradationSourceReject": MessageLookupByLibrary.simpleMessage(
+      "REJECT 成员在 sing-box 1.13+ 无对应出站，已剪除",
+    ),
+    "singBoxDegradationSourceRouting": m72,
+    "singBoxDegradationSourceWireguard": MessageLookupByLibrary.simpleMessage(
+      "wireguard 节点缺少本地地址（ip/ipv6）",
+    ),
     "singBoxDegradationsAllCarried": MessageLookupByLibrary.simpleMessage(
       "Всё переносится в sing-box",
     ),
-    "singBoxDegradationsCount": m69,
-    "singBoxDegradationsImportSummary": m70,
+    "singBoxDegradationsCount": m73,
+    "singBoxDegradationsImportSummary": m74,
     "singBoxDegradationsImportTitle": MessageLookupByLibrary.simpleMessage(
       "Импортировано, с деградациями sing-box",
     ),
@@ -1659,17 +1697,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDetailStartExitedEarly": MessageLookupByLibrary.simpleMessage(
       "sing-box завершил работу вскоре после запуска.",
     ),
-    "singBoxDetailStartNotReady": m71,
-    "singBoxDetailSwitchPortNotReleased": m72,
+    "singBoxDetailStartNotReady": m75,
+    "singBoxDetailSwitchPortNotReleased": m76,
     "singBoxDownload": MessageLookupByLibrary.simpleMessage("Скачать sing-box"),
     "singBoxDownloadChecksumMismatch": MessageLookupByLibrary.simpleMessage(
       "Скачанный архив sing-box не прошёл проверку контрольной суммы и был удалён. Повторите попытку.",
     ),
-    "singBoxDownloadFailedAllRoutes": m73,
+    "singBoxDownloadFailedAllRoutes": m77,
     "singBoxDownloadFailedGeneric": MessageLookupByLibrary.simpleMessage(
       "Не удалось скачать sing-box. Проверьте сеть и повторите.",
     ),
-    "singBoxDownloadFailedHttp": m74,
+    "singBoxDownloadFailedHttp": m78,
     "singBoxDownloadHint": MessageLookupByLibrary.simpleMessage(
       "sing-box не входит в комплект. Скачайте закреплённую официальную сборку (около 33 МБ) в папку данных приложения — она сохранится при обновлениях. Можно также разместить sing-box.exe вручную, см. tools/singbox/README.md.",
     ),
@@ -1691,17 +1729,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDownloadTimeout": MessageLookupByLibrary.simpleMessage(
       "Время скачивания sing-box истекло. Проверьте сеть и повторите.",
     ),
-    "singBoxDownloadUnsupportedArch": m75,
-    "singBoxDownloading": m76,
-    "singBoxDropGroupTypes": m77,
-    "singBoxDropGroupsDead": m78,
-    "singBoxDropNodesUnusable": m79,
-    "singBoxDropOthers": m80,
-    "singBoxDropProtocols": m81,
-    "singBoxDropRejectMembers": m82,
-    "singBoxDropRules": m83,
-    "singBoxManagedBinary": m84,
-    "singBoxMsgUnknown": m85,
+    "singBoxDownloadUnsupportedArch": m79,
+    "singBoxDownloading": m80,
+    "singBoxDropGroupTypes": m81,
+    "singBoxDropGroupsDead": m82,
+    "singBoxDropNodesUnusable": m83,
+    "singBoxDropOthers": m84,
+    "singBoxDropProtocols": m85,
+    "singBoxDropRejectMembers": m86,
+    "singBoxDropRules": m87,
+    "singBoxManagedBinary": m88,
+    "singBoxMsgUnknown": m89,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
       "Конфигурация не является допустимым JSON и не может использоваться как нативная конфигурация sing-box",
     ),
@@ -1711,27 +1749,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "Верхний уровень конфигурации не является объектом JSON и не может использоваться как нативная конфигурация sing-box",
     ),
-    "singBoxPortBusyLeftover": m86,
-    "singBoxPortBusyNamedProgram": m87,
-    "singBoxPortBusyOwnMihomo": m88,
-    "singBoxPortBusyUnknown": m89,
-    "singBoxPortBusyUnknownProgram": m90,
+    "singBoxPortBusyLeftover": m90,
+    "singBoxPortBusyNamedProgram": m91,
+    "singBoxPortBusyOwnMihomo": m92,
+    "singBoxPortBusyUnknown": m93,
+    "singBoxPortBusyUnknownProgram": m94,
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage(
       "вывода журнала нет",
     ),
-    "singBoxStatusCrashed": m91,
-    "singBoxStatusRunningNativeProxy": m92,
-    "singBoxStatusRunningNativeTun": m93,
-    "singBoxStatusRunningRenderedProxy": m94,
-    "singBoxStatusRunningRenderedTun": m95,
-    "singBoxStatusRunningSystemProxy": m96,
+    "singBoxStatusCrashed": m95,
+    "singBoxStatusRunningNativeProxy": m96,
+    "singBoxStatusRunningNativeTun": m97,
+    "singBoxStatusRunningRenderedProxy": m98,
+    "singBoxStatusRunningRenderedTun": m99,
+    "singBoxStatusRunningSystemProxy": m100,
     "singBoxStatusRunningTun": MessageLookupByLibrary.simpleMessage(
       "sing-box работает (Android TUN)",
     ),
-    "singBoxStatusUntranslatedSuffix": m97,
+    "singBoxStatusUntranslatedSuffix": m101,
     "singleAdd": MessageLookupByLibrary.simpleMessage("По одному"),
     "singleImport": MessageLookupByLibrary.simpleMessage("По одному"),
-    "singleValueTip": m98,
+    "singleValueTip": m102,
     "skipCertVerify": MessageLookupByLibrary.simpleMessage(
       "Пропускать проверку сертификата",
     ),
@@ -1752,7 +1790,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Статистика скорости",
     ),
     "speedTest": MessageLookupByLibrary.simpleMessage("Замер скорости"),
-    "speedTestReading": m99,
+    "speedTestReading": m103,
     "speedTestTrafficNotice": MessageLookupByLibrary.simpleMessage(
       "Замер скорости скачает через этот узел около 20–100 МБ. В мобильной сети учитывайте свой тариф.",
     ),
@@ -1869,21 +1907,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportDefaultLabel": MessageLookupByLibrary.simpleMessage(
       "Импорт Vessel",
     ),
-    "universalImportDetected": m100,
-    "universalImportDownloadFailed": m101,
+    "universalImportDetected": m104,
+    "universalImportDownloadFailed": m105,
     "universalImportDownloadParse": MessageLookupByLibrary.simpleMessage(
       "Скачать и разобрать",
     ),
     "universalImportExportCancelled": MessageLookupByLibrary.simpleMessage(
       "Экспорт отменён.",
     ),
-    "universalImportExportFailed": m102,
-    "universalImportExportSaved": m103,
+    "universalImportExportFailed": m106,
+    "universalImportExportSaved": m107,
     "universalImportExportSingBox": MessageLookupByLibrary.simpleMessage(
       "Экспорт конфигурации sing-box",
     ),
-    "universalImportFailed": m104,
-    "universalImportFileReadFailed": m105,
+    "universalImportFailed": m108,
+    "universalImportFileReadFailed": m109,
     "universalImportFromFile": MessageLookupByLibrary.simpleMessage(
       "Импорт из файла",
     ),
@@ -1915,7 +1953,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportNoNodesToImport": MessageLookupByLibrary.simpleMessage(
       "Нет узлов для импорта.",
     ),
-    "universalImportParseFailed": m106,
+    "universalImportParseFailed": m110,
     "universalImportParseText": MessageLookupByLibrary.simpleMessage(
       "Разобрать текст",
     ),
@@ -1928,7 +1966,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportPreviewTitle": MessageLookupByLibrary.simpleMessage(
       "Результат разбора",
     ),
-    "universalImportSkippedSuffix": m107,
+    "universalImportSkippedSuffix": m111,
     "universalImportSubtitle": MessageLookupByLibrary.simpleMessage(
       "Clash / sing-box / ссылки для обмена / подписки — всё в одном импорте",
     ),
@@ -1938,8 +1976,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportTitle": MessageLookupByLibrary.simpleMessage(
       "Универсальный импорт",
     ),
-    "universalImportUnsupportedSuffix": m108,
-    "universalImportUntranslatedSuffix": m109,
+    "universalImportUnsupportedSuffix": m112,
+    "universalImportUntranslatedSuffix": m113,
     "universalImportUrlEmpty": MessageLookupByLibrary.simpleMessage(
       "Сначала введите URL подписки.",
     ),
@@ -1953,7 +1991,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("Обновить"),
     "upload": MessageLookupByLibrary.simpleMessage("Отдача"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m110,
+    "urlTip": m114,
     "useHosts": MessageLookupByLibrary.simpleMessage("Использовать hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage(
       "Использовать системный hosts",
@@ -1977,8 +2015,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystem": MessageLookupByLibrary.simpleMessage(
       "Записывать в систему",
     ),
-    "yearsAgo": m111,
-    "yearsAgoShort": m112,
+    "yearsAgo": m115,
+    "yearsAgoShort": m116,
     "zhCN": MessageLookupByLibrary.simpleMessage("Упрощённый китайский"),
   };
 }
