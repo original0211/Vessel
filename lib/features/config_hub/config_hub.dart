@@ -7,5 +7,6 @@ export 'render.dart';
 export 'routing_template.dart';
 export 'singbox_action.dart';
 export 'singbox_degradations.dart';
+export 'singbox_message.dart';
 export 'singbox_native.dart';
 export 'singbox_render.dart';

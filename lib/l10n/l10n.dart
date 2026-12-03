@@ -6274,6 +6274,476 @@ class AppLocalizations {
     );
   }
 
+  /// `sing-box is running (Android TUN)`
+  String get singBoxStatusRunningTun {
+    return Intl.message(
+      'sing-box is running (Android TUN)',
+      name: 'singBoxStatusRunningTun',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sing-box is running, system proxy 127.0.0.1:{port}`
+  String singBoxStatusRunningSystemProxy(Object port) {
+    return Intl.message(
+      'sing-box is running, system proxy 127.0.0.1:$port',
+      name: 'singBoxStatusRunningSystemProxy',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// `sing-box is running (Android TUN, native config passed through, panel 127.0.0.1:{port})`
+  String singBoxStatusRunningNativeTun(Object port) {
+    return Intl.message(
+      'sing-box is running (Android TUN, native config passed through, panel 127.0.0.1:$port)',
+      name: 'singBoxStatusRunningNativeTun',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// `sing-box is running, system proxy 127.0.0.1:{port} (native config passed through)`
+  String singBoxStatusRunningNativeProxy(Object port) {
+    return Intl.message(
+      'sing-box is running, system proxy 127.0.0.1:$port (native config passed through)',
+      name: 'singBoxStatusRunningNativeProxy',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// `sing-box is running (Android TUN, panel 127.0.0.1:{port})`
+  String singBoxStatusRunningRenderedTun(Object port) {
+    return Intl.message(
+      'sing-box is running (Android TUN, panel 127.0.0.1:$port)',
+      name: 'singBoxStatusRunningRenderedTun',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// `sing-box is running, system proxy 127.0.0.1:{port}`
+  String singBoxStatusRunningRenderedProxy(Object port) {
+    return Intl.message(
+      'sing-box is running, system proxy 127.0.0.1:$port',
+      name: 'singBoxStatusRunningRenderedProxy',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// ` ({count} rules or nodes were not translated; see the export notes)`
+  String singBoxStatusUntranslatedSuffix(Object count) {
+    return Intl.message(
+      ' ($count rules or nodes were not translated; see the export notes)',
+      name: 'singBoxStatusUntranslatedSuffix',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `sing-box exited unexpectedly (exit code {code})`
+  String singBoxStatusCrashed(Object code) {
+    return Intl.message(
+      'sing-box exited unexpectedly (exit code $code)',
+      name: 'singBoxStatusCrashed',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `no log output`
+  String get singBoxStatusCrashNoLog {
+    return Intl.message(
+      'no log output',
+      name: 'singBoxStatusCrashNoLog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The config is empty or not a recognizable Clash config`
+  String get singBoxDetailEmptyOrUnknownClash {
+    return Intl.message(
+      'The config is empty or not a recognizable Clash config',
+      name: 'singBoxDetailEmptyOrUnknownClash',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This config is a native sing-box config that mihomo cannot use; switch to the sing-box core`
+  String get singBoxDetailNativeForMihomo {
+    return Intl.message(
+      'This config is a native sing-box config that mihomo cannot use; switch to the sing-box core',
+      name: 'singBoxDetailNativeForMihomo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The native config does not declare clash_api (experimental.clash_api), so Vessel cannot take over its panel`
+  String get singBoxDetailNativeNoClashApi {
+    return Intl.message(
+      'The native config does not declare clash_api (experimental.clash_api), so Vessel cannot take over its panel',
+      name: 'singBoxDetailNativeNoClashApi',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No outbound is usable by sing-box; the config only has direct/block outbounds`
+  String get singBoxDetailNoUsableOutbound {
+    return Intl.message(
+      'No outbound is usable by sing-box; the config only has direct/block outbounds',
+      name: 'singBoxDetailNoUsableOutbound',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No usable outbound`
+  String get singBoxDetailNoUsableOutboundSummary {
+    return Intl.message(
+      'No usable outbound',
+      name: 'singBoxDetailNoUsableOutboundSummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sing-box started, but its panel API did not respond`
+  String get singBoxDetailPanelUnresponsive {
+    return Intl.message(
+      'sing-box started, but its panel API did not respond',
+      name: 'singBoxDetailPanelUnresponsive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `mihomo could not be stopped, so sing-box was not started, to avoid both cores running at once.`
+  String get singBoxDetailMihomoStopFailed {
+    return Intl.message(
+      'mihomo could not be stopped, so sing-box was not started, to avoid both cores running at once.',
+      name: 'singBoxDetailMihomoStopFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `mihomo answered the stop, but its running state or ports are not released yet, so sing-box was not started.`
+  String get singBoxDetailMihomoStopUnreleased {
+    return Intl.message(
+      'mihomo answered the stop, but its running state or ports are not released yet, so sing-box was not started.',
+      name: 'singBoxDetailMihomoStopUnreleased',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Node protocols not supported by sing-box: {entries}`
+  String singBoxDropProtocols(Object entries) {
+    return Intl.message(
+      'Node protocols not supported by sing-box: $entries',
+      name: 'singBoxDropProtocols',
+      desc: '',
+      args: [entries],
+    );
+  }
+
+  /// `Unusable nodes ×{count}`
+  String singBoxDropNodesUnusable(Object count) {
+    return Intl.message(
+      'Unusable nodes ×$count',
+      name: 'singBoxDropNodesUnusable',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Groups with no usable member ×{count}`
+  String singBoxDropGroupsDead(Object count) {
+    return Intl.message(
+      'Groups with no usable member ×$count',
+      name: 'singBoxDropGroupsDead',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Unsupported group types ×{count}`
+  String singBoxDropGroupTypes(Object count) {
+    return Intl.message(
+      'Unsupported group types ×$count',
+      name: 'singBoxDropGroupTypes',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `REJECT members skipped ×{count}`
+  String singBoxDropRejectMembers(Object count) {
+    return Intl.message(
+      'REJECT members skipped ×$count',
+      name: 'singBoxDropRejectMembers',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Rules not translated ×{count}`
+  String singBoxDropRules(Object count) {
+    return Intl.message(
+      'Rules not translated ×$count',
+      name: 'singBoxDropRules',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Other untranslated items ×{count}`
+  String singBoxDropOthers(Object count) {
+    return Intl.message(
+      'Other untranslated items ×$count',
+      name: 'singBoxDropOthers',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `sing-box is already running.`
+  String get singBoxDetailStartAlreadyRunning {
+    return Intl.message(
+      'sing-box is already running.',
+      name: 'singBoxDetailStartAlreadyRunning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sing-box exited shortly after starting.`
+  String get singBoxDetailStartExitedEarly {
+    return Intl.message(
+      'sing-box exited shortly after starting.',
+      name: 'singBoxDetailStartExitedEarly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `sing-box was not ready within {seconds} seconds.`
+  String singBoxDetailStartNotReady(Object seconds) {
+    return Intl.message(
+      'sing-box was not ready within $seconds seconds.',
+      name: 'singBoxDetailStartNotReady',
+      desc: '',
+      args: [seconds],
+    );
+  }
+
+  /// `The previous core has not released port {port}; the switch was aborted.`
+  String singBoxDetailSwitchPortNotReleased(Object port) {
+    return Intl.message(
+      'The previous core has not released port $port; the switch was aborted.',
+      name: 'singBoxDetailSwitchPortNotReleased',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// `Direct`
+  String get singBoxDownloadRouteDirect {
+    return Intl.message(
+      'Direct',
+      name: 'singBoxDownloadRouteDirect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `System proxy`
+  String get singBoxDownloadRouteSystemProxy {
+    return Intl.message(
+      'System proxy',
+      name: 'singBoxDownloadRouteSystemProxy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Core proxy`
+  String get singBoxDownloadRouteAppProxy {
+    return Intl.message(
+      'Core proxy',
+      name: 'singBoxDownloadRouteAppProxy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Downloading sing-box failed: tried {routes} in turn, none succeeded. Check the network and retry.`
+  String singBoxDownloadFailedAllRoutes(Object routes) {
+    return Intl.message(
+      'Downloading sing-box failed: tried $routes in turn, none succeeded. Check the network and retry.',
+      name: 'singBoxDownloadFailedAllRoutes',
+      desc: '',
+      args: [routes],
+    );
+  }
+
+  /// `Downloading sing-box failed: the server returned {statusCode}.`
+  String singBoxDownloadFailedHttp(Object statusCode) {
+    return Intl.message(
+      'Downloading sing-box failed: the server returned $statusCode.',
+      name: 'singBoxDownloadFailedHttp',
+      desc: '',
+      args: [statusCode],
+    );
+  }
+
+  /// `Unsupported Windows architecture: {arch}.`
+  String singBoxDownloadUnsupportedArch(Object arch) {
+    return Intl.message(
+      'Unsupported Windows architecture: $arch.',
+      name: 'singBoxDownloadUnsupportedArch',
+      desc: '',
+      args: [arch],
+    );
+  }
+
+  /// `Downloading sing-box timed out. Check the network and retry.`
+  String get singBoxDownloadTimeout {
+    return Intl.message(
+      'Downloading sing-box timed out. Check the network and retry.',
+      name: 'singBoxDownloadTimeout',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Downloading sing-box failed. Check the network and retry.`
+  String get singBoxDownloadFailedGeneric {
+    return Intl.message(
+      'Downloading sing-box failed. Check the network and retry.',
+      name: 'singBoxDownloadFailedGeneric',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The downloaded sing-box archive failed its checksum and was deleted. Please retry.`
+  String get singBoxDownloadChecksumMismatch {
+    return Intl.message(
+      'The downloaded sing-box archive failed its checksum and was deleted. Please retry.',
+      name: 'singBoxDownloadChecksumMismatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The downloaded sing-box archive contains no usable sing-box.exe.`
+  String get singBoxDownloadNoBinaryInArchive {
+    return Intl.message(
+      'The downloaded sing-box archive contains no usable sing-box.exe.',
+      name: 'singBoxDownloadNoBinaryInArchive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The config is not valid JSON and cannot be used as a native sing-box config`
+  String get singBoxNativeInvalidJson {
+    return Intl.message(
+      'The config is not valid JSON and cannot be used as a native sing-box config',
+      name: 'singBoxNativeInvalidJson',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The config top level is not a JSON object and cannot be used as a native sing-box config`
+  String get singBoxNativeTopNotObject {
+    return Intl.message(
+      'The config top level is not a JSON object and cannot be used as a native sing-box config',
+      name: 'singBoxNativeTopNotObject',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The config has no outbounds and cannot be used as a native sing-box config`
+  String get singBoxNativeMissingOutbounds {
+    return Intl.message(
+      'The config has no outbounds and cannot be used as a native sing-box config',
+      name: 'singBoxNativeMissingOutbounds',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Port {port} is still held by another program (owner unknown); sing-box was not started`
+  String singBoxPortBusyUnknown(Object port) {
+    return Intl.message(
+      'Port $port is still held by another program (owner unknown); sing-box was not started',
+      name: 'singBoxPortBusyUnknown',
+      desc: '',
+      args: [port],
+    );
+  }
+
+  /// `Port {port} is still held by a leftover sing-box from the previous run (PID {pid}); sing-box was not started`
+  String singBoxPortBusyLeftover(Object port, Object pid) {
+    return Intl.message(
+      'Port $port is still held by a leftover sing-box from the previous run (PID $pid); sing-box was not started',
+      name: 'singBoxPortBusyLeftover',
+      desc: '',
+      args: [port, pid],
+    );
+  }
+
+  /// `Port {port} is still held by this app's mihomo core process (PID {pid}); sing-box was not started`
+  String singBoxPortBusyOwnMihomo(Object port, Object pid) {
+    return Intl.message(
+      'Port $port is still held by this app\'s mihomo core process (PID $pid); sing-box was not started',
+      name: 'singBoxPortBusyOwnMihomo',
+      desc: '',
+      args: [port, pid],
+    );
+  }
+
+  /// `Port {port} is still held by an unknown program (PID {pid}); sing-box was not started`
+  String singBoxPortBusyUnknownProgram(Object port, Object pid) {
+    return Intl.message(
+      'Port $port is still held by an unknown program (PID $pid); sing-box was not started',
+      name: 'singBoxPortBusyUnknownProgram',
+      desc: '',
+      args: [port, pid],
+    );
+  }
+
+  /// `Port {port} is still held by {name} (PID {pid}); sing-box was not started`
+  String singBoxPortBusyNamedProgram(Object port, Object name, Object pid) {
+    return Intl.message(
+      'Port $port is still held by $name (PID $pid); sing-box was not started',
+      name: 'singBoxPortBusyNamedProgram',
+      desc: '',
+      args: [port, name, pid],
+    );
+  }
+
+  /// `Unknown sing-box message ({code})`
+  String singBoxMsgUnknown(Object code) {
+    return Intl.message(
+      'Unknown sing-box message ($code)',
+      name: 'singBoxMsgUnknown',
+      desc: '',
+      args: [code],
+    );
+  }
+
   /// `Sing-box degradations`
   String get singBoxDegradationsTitle {
     return Intl.message(
