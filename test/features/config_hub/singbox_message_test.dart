@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/features/config_hub/singbox_message.dart';
+import 'package:kfusion/features/config_hub/singbox_render.dart';
 import 'package:kfusion/l10n/l10n.dart';
 
 /// One sample message per code, carrying every argument its template
@@ -110,6 +111,76 @@ void main() {
       );
     }
   });
+
+  test('no English rendering of any code carries a Han character', () async {
+    final han = RegExp(r'[一-鿿]');
+    // Rendering follows the loaded locale; English needs its own load.
+    final enLoaded = await AppLocalizations.load(const Locale('en'));
+    for (final code in SingBoxMsg.values) {
+      final sample = SingBoxMessage(
+        code,
+        args: const {
+          'port': 7890,
+          'pid': 4242,
+          'code': 3,
+          'count': 2,
+          'seconds': 15,
+          'statusCode': 503,
+          'arch': 'arm64',
+          'name': 'other.exe',
+          'entries': 'openvpn x2, tuic x1',
+          'routes': 'direct, system proxy',
+        },
+      );
+      expect(
+        han.hasMatch(singBoxMsgText(enLoaded, sample)),
+        isFalse,
+        reason: '$code',
+      );
+    }
+    await AppLocalizations.load(const Locale('zh_CN'));
+  });
+
+  test(
+    'the ledger source text keeps the original templates word for word',
+    () async {
+      const expected = <SingBoxDegradationReason, String>{
+        SingBoxDegradationReason.protocolNotInContract:
+            '协议 openvpn 不在 sing-box 渲染契约内',
+        SingBoxDegradationReason.wireguardMissingAddress:
+            'wireguard 节点缺少本地地址（ip/ipv6）',
+        SingBoxDegradationReason.groupTypeNotCarried:
+            '组类型 openvpn 未承接（契约只保留 select / url-test）',
+        SingBoxDegradationReason.groupMemberCycle: '组成员引用成环，整组未承接',
+        SingBoxDegradationReason.groupNestedTooDeep: '组成员嵌套超过一层，整组未承接',
+        SingBoxDegradationReason.rejectMemberDropped:
+            'REJECT 成员在 sing-box 1.13+ 无对应出站，已剪除',
+        SingBoxDegradationReason.memberUnusable: '成员 OVPN 在 sing-box 下不可用，已剪除',
+        SingBoxDegradationReason.groupAllMembersUnusable: '组内成员全部不可用',
+        SingBoxDegradationReason.routingRulesReplaced: '共 3 条订阅规则未移植，由内置模板替代',
+        SingBoxDegradationReason.chainTargetUnusable:
+            '链式前置目标在 sing-box 下不可用，未写 detour',
+        SingBoxDegradationReason.groupDialerProxy:
+            '组级 dialer-proxy 在 sing-box 无对应字段',
+      };
+      expect(expected.keys.toSet(), SingBoxDegradationReason.values.toSet());
+      for (final entry in expected.entries) {
+        final item = SingBoxDegradation(
+          kind: SingBoxDegradationKind.groupMember,
+          name: 'G',
+          reason: '',
+          message: '',
+          reasonCode: entry.key,
+          reasonArgs: const {'type': 'openvpn', 'member': 'OVPN', 'count': 3},
+        );
+        expect(
+          await singBoxDegradationReasonSourceText(item),
+          entry.value,
+          reason: '${entry.key}',
+        );
+      }
+    },
+  );
 
   test(
     'an all-routes failure lists the attempted routes per language',

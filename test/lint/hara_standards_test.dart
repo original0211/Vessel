@@ -449,8 +449,9 @@ void main() {
     });
 
     test('no Han string literals in lib beyond the pinned exemptions', () {
-      // The pinned files hold locale data, match patterns and the
-      // sing-box layer's one-language message channel (D28-FIX-SWEEP).
+      // The pinned files hold locale data, config match patterns and
+      // the degradation ledger's pre-code match layer, kept so ledgers
+      // written before coded reasons still present localized.
       const exemptions = <String, int>{
         'lib/common/country_name.dart': 59,
         'lib/models/config.dart': 11,

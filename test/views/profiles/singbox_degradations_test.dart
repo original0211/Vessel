@@ -252,6 +252,23 @@ void main() {
       expect(localizedSingBoxDegradationReason(zh, nested), '成员包含其他组，嵌套组未承接');
     });
 
+    test('no English rendering of any reason code carries Han', () async {
+      final han = RegExp(r'[一-鿿]');
+      final enLoaded = await AppLocalizations.load(const Locale('en'));
+      for (final code in SingBoxDegradationReason.values) {
+        final coded = item(
+          reasonCode: code,
+          reasonArgs: const {'type': 'openvpn', 'member': 'OVPN', 'count': 3},
+        );
+        expect(
+          han.hasMatch(localizedSingBoxDegradationReason(enLoaded, coded)),
+          isFalse,
+          reason: '$code',
+        );
+      }
+      await AppLocalizations.load(const Locale('zh_CN'));
+    });
+
     test(
       'a coded routing entry renders its count and localized title',
       () async {
