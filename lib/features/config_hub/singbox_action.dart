@@ -9,6 +9,7 @@ import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/features/config_hub/core_kind.dart';
 import 'package:kfusion/features/config_hub/core_switch.dart';
 import 'package:kfusion/features/config_hub/singbox_degradations.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
 import 'package:kfusion/features/config_hub/singbox_native.dart';
 import 'package:kfusion/features/config_hub/singbox_render.dart';
 import 'package:kfusion/features/config_hub/singbox_speedtest.dart';
@@ -940,9 +941,15 @@ CoreSwitchStepResult mihomoProfileVerdict(String text) {
 ({String? problem, _PreparedSingBox? prepared}) prepareNativeSingBox(
   String text,
 ) {
-  final problem = nativeSingBoxConfigProblem(text);
-  if (problem != null) {
-    return (problem: problem, prepared: null);
+  final problemCode = nativeSingBoxConfigProblem(text);
+  if (problemCode != null) {
+    return (
+      problem: singBoxMsgText(
+        currentAppLocalizations,
+        SingBoxMessage(problemCode),
+      ),
+      prepared: null,
+    );
   }
   final doc = decodeSingBoxConfig(text)!;
   final api = nativeSingBoxClashApi(doc);

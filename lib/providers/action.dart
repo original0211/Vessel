@@ -16,6 +16,7 @@ import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/features/config_hub/singbox_speedtest.dart';
 import 'package:kfusion/features/proxies/speed_test.dart';
 import 'package:kfusion/features/config_hub/singbox_degradations.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
 import 'package:kfusion/features/config_hub/singbox_native.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/plugins/app.dart';

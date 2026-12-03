@@ -1,7 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/features/config_hub/core_switch.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
 import 'package:kfusion/features/config_hub/singbox_native.dart';
+import 'package:kfusion/l10n/l10n.dart';
 
 const _native = '''
 {
@@ -26,6 +29,12 @@ proxies:
 ''';
 
 void main() {
+  // Preparation renders a problem code through the current locale, so
+  // the suite loads the Chinese one its sentences were written in.
+  setUpAll(() async {
+    await AppLocalizations.load(const Locale('zh_CN'));
+  });
+
   group('recognition', () {
     test('a sing-box JSON is native; clash and share links are not', () {
       expect(isNativeSingBoxConfig(_native), isTrue);
@@ -46,12 +55,15 @@ void main() {
       expect(nativeSingBoxConfigProblem(_native), isNull);
     });
 
-    test('garbage is refused in plain words', () {
-      expect(nativeSingBoxConfigProblem('{oops'), contains('JSON'));
-      expect(nativeSingBoxConfigProblem('"text"'), contains('顶层'));
+    test('garbage is refused with its own code', () {
+      expect(nativeSingBoxConfigProblem('{oops'), SingBoxMsg.nativeInvalidJson);
+      expect(
+        nativeSingBoxConfigProblem('"text"'),
+        SingBoxMsg.nativeTopNotObject,
+      );
       expect(
         nativeSingBoxConfigProblem('{"outbounds": []}'),
-        contains('outbounds'),
+        SingBoxMsg.nativeMissingOutbounds,
       );
     });
 
@@ -60,7 +72,7 @@ void main() {
         nativeSingBoxConfigProblem(
           '{"outbounds": [{"type": "direct", "tag": "d"}]}',
         ),
-        contains('direct/block'),
+        SingBoxMsg.detailNoUsableOutbound,
       );
     });
 

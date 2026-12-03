@@ -160,7 +160,10 @@ class ProfilesAction extends _$ProfilesAction {
       Uint8List.fromList(utf8.encode(jsonText)),
       validate: (path, _) async {
         final text = await File(path).readAsString();
-        return nativeSingBoxConfigProblem(text) ?? '';
+        final problem = nativeSingBoxConfigProblem(text);
+        return problem == null
+            ? ''
+            : singBoxMsgText(currentAppLocalizations, SingBoxMessage(problem));
       },
     );
     putProfile(saved);

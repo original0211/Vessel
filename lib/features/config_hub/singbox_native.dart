@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:kfusion/features/config_hub/format.dart';
+import 'package:kfusion/features/config_hub/singbox_message.dart';
 
 /// Whether [text] is a native sing-box JSON config, by the import layer's own sniff.
 bool isNativeSingBoxConfig(String text) {
@@ -24,21 +25,22 @@ Map<dynamic, dynamic>? _decodeJsonObject(String text) {
   }
 }
 
-/// Why a native config cannot be handed to the kernel as-is; null
-/// when its structure is sound — the kernel's check is the deep verdict.
-String? nativeSingBoxConfigProblem(String text) {
+/// Why a native config cannot be handed to the kernel as-is, as a
+/// message code; null when its structure is sound — the kernel's check
+/// is the deep verdict.
+SingBoxMsg? nativeSingBoxConfigProblem(String text) {
   final Object? decoded;
   try {
     decoded = json.decode(text);
   } catch (_) {
-    return '配置不是合法的 JSON，无法按 sing-box 原生配置使用';
+    return SingBoxMsg.nativeInvalidJson;
   }
   if (decoded is! Map) {
-    return '配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用';
+    return SingBoxMsg.nativeTopNotObject;
   }
   final outbounds = decoded['outbounds'];
   if (outbounds is! List || outbounds.isEmpty) {
-    return '配置缺少 outbounds，无法按 sing-box 原生配置使用';
+    return SingBoxMsg.nativeMissingOutbounds;
   }
   final usableOutbound = outbounds.any(
     (outbound) =>
@@ -50,7 +52,7 @@ String? nativeSingBoxConfigProblem(String text) {
   final endpoints = decoded['endpoints'];
   final usableEndpoint = endpoints is List && endpoints.isNotEmpty;
   if (!usableOutbound && !usableEndpoint) {
-    return '没有可供 sing-box 使用的代理出站，配置中仅有 direct/block 出站';
+    return SingBoxMsg.detailNoUsableOutbound;
   }
   return null;
 }

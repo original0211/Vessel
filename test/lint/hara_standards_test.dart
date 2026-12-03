@@ -458,7 +458,6 @@ void main() {
         'lib/features/config_hub/singbox_render.dart': 12,
         'lib/features/config_hub/singbox_action.dart': 25,
         'lib/features/config_hub/core_switch.dart': 9,
-        'lib/features/config_hub/singbox_native.dart': 4,
         'lib/core/singbox/singbox_binary.dart': 12,
         'lib/core/singbox/singbox_runner.dart': 7,
       };
