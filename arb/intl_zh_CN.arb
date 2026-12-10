@@ -903,5 +903,15 @@
   "runningCore": "运行核心",
   "noProfileSelected": "未选择配置",
   "profileCoreAndroidNote": "Android 由 sing-box VPN 运行时接管。",
-  "profileCoreWindowsNote": "Windows 下由 sing-box 子进程运行，需先放好二进制。"
+  "profileCoreWindowsNote": "Windows 下由 sing-box 子进程运行，需先放好二进制。",
+  "importingProfile": "正在导入配置…",
+  "profileImportedSummary": "已导入「{label}」：{nodes} 个节点、{rules} 条规则。",
+  "profileImportedSummaryUnknown": "已导入「{label}」（节点与规则数未知）。",
+  "profileImportedNextStepCurrent": "已设为当前配置，回到主屏点圆环即可连接。",
+  "profileImportedNextStepOther": "可在订阅页点选切换使用。",
+  "profilesImportedCount": "已导入 {count} 个配置。",
+  "firstRunImportHint": "第一步：导入订阅链接或配置文件。",
+  "outboundProbeFailed": "出口探测失败",
+  "outboundProbeFailedNextStep": "核心仍在运行，可能是探测目标不可达。重试探测，或切换节点后再试。",
+  "retryProbe": "重试探测"
 }

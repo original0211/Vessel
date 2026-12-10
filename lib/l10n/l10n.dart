@@ -7738,6 +7738,101 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Importing profile…`
+  String get importingProfile {
+    return Intl.message(
+      'Importing profile…',
+      name: 'importingProfile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Imported “{label}”: {nodes} node(s), {rules} rule(s).`
+  String profileImportedSummary(Object label, Object nodes, Object rules) {
+    return Intl.message(
+      'Imported “$label”: $nodes node(s), $rules rule(s).',
+      name: 'profileImportedSummary',
+      desc: '',
+      args: [label, nodes, rules],
+    );
+  }
+
+  /// `Imported “{label}” (node and rule counts unknown).`
+  String profileImportedSummaryUnknown(Object label) {
+    return Intl.message(
+      'Imported “$label” (node and rule counts unknown).',
+      name: 'profileImportedSummaryUnknown',
+      desc: '',
+      args: [label],
+    );
+  }
+
+  /// `It is now the current profile. Tap the ring on the home screen to connect.`
+  String get profileImportedNextStepCurrent {
+    return Intl.message(
+      'It is now the current profile. Tap the ring on the home screen to connect.',
+      name: 'profileImportedNextStepCurrent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select it on the profiles page to use it.`
+  String get profileImportedNextStepOther {
+    return Intl.message(
+      'Select it on the profiles page to use it.',
+      name: 'profileImportedNextStepOther',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Imported {count} profile(s).`
+  String profilesImportedCount(Object count) {
+    return Intl.message(
+      'Imported $count profile(s).',
+      name: 'profilesImportedCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `First step: import a subscription link or a config file.`
+  String get firstRunImportHint {
+    return Intl.message(
+      'First step: import a subscription link or a config file.',
+      name: 'firstRunImportHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Outbound probe failed`
+  String get outboundProbeFailed {
+    return Intl.message(
+      'Outbound probe failed',
+      name: 'outboundProbeFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The core is still running; the probe target may be unreachable. Retry the probe, or switch nodes and try again.`
+  String get outboundProbeFailedNextStep {
+    return Intl.message(
+      'The core is still running; the probe target may be unreachable. Retry the probe, or switch nodes and try again.',
+      name: 'outboundProbeFailedNextStep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry probe`
+  String get retryProbe {
+    return Intl.message('Retry probe', name: 'retryProbe', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

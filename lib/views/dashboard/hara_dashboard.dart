@@ -16,7 +16,7 @@ import 'package:kfusion/providers/providers.dart';
 import 'package:kfusion/providers/routed_probe.dart';
 import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/ui/ui.dart';
-import 'package:kfusion/views/profiles/universal_import.dart';
+import 'package:kfusion/views/profiles/add.dart';
 import 'package:kfusion/views/proxies/hara_proxies.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -91,6 +91,23 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     super.initState();
     _scrollController = sheetScrollController(context);
     _probe = ref.read(outboundIpProbeProvider.notifier)..watch(routedOutbound);
+    ref.listenManual(
+      outboundIpProbeProvider.select((state) => state.entryOf(routedOutbound)),
+      (previous, next) {
+        final wasFailed =
+            previous != null &&
+            shownPhase(previous) == ProbePhase.failed &&
+            previous.value == null;
+        final isFailed =
+            shownPhase(next) == ProbePhase.failed && next.value == null;
+        if (isFailed && !wasFailed && ref.read(isStartProvider)) {
+          commonPrint.log(
+            'outbound probe failed while core is running',
+            logLevel: LogLevel.warning,
+          );
+        }
+      },
+    );
     ref.listenManual(isStartProvider, (previous, next) {
       if (!mounted) return;
       if (previous != next && _pending == next) {
@@ -571,10 +588,10 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
       _Phase.connected => appLocalizations.connected,
       _Phase.disconnecting => appLocalizations.disconnecting,
       _Phase.suspended => appLocalizations.suspended,
-      _Phase.error => appLocalizations.connectionFailed,
+      _Phase.error => appLocalizations.outboundProbeFailed,
     };
     final statusColor = switch (phase) {
-      _Phase.error => palette.danger,
+      _Phase.error => palette.warning,
       _Phase.disconnected || _Phase.disconnecting => palette.sub,
       _Phase.noProfile => palette.sub,
       _ => palette.ink,
@@ -624,8 +641,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
             child: InkWell(
               customBorder: AppShape.circle,
               onTap: phase == _Phase.noProfile
-                  ? () =>
-                        BaseNavigator.push(context, const UniversalImportView())
+                  ? () => showAddProfilePage(context)
                   : (runningCore == CoreKind.singbox
                         ? _toggleSingBox
                         : _toggle),
@@ -638,7 +654,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
             ),
           ),
           const SizedBox(height: HaraSpace.statusTopGap),
-          if (phase == _Phase.noProfile)
+          if (phase == _Phase.noProfile) ...[
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Text(
@@ -646,8 +662,17 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
                 textAlign: TextAlign.center,
                 style: HaraText.statusNode(context, palette.sub),
               ),
-            )
-          else
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                appLocalizations.firstRunImportHint,
+                textAlign: TextAlign.center,
+                style: HaraText.statusNode(context, palette.dim),
+              ),
+            ),
+          ] else
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -663,10 +688,30 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
             ),
           if (phase == _Phase.error) ...[
             const SizedBox(height: 8),
-            Text(
-              appLocalizations.serviceFailed,
-              textAlign: TextAlign.center,
-              style: HaraText.statusNode(context, palette.sub),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                appLocalizations.outboundProbeFailedNextStep,
+                textAlign: TextAlign.center,
+                style: HaraText.statusNode(context, palette.sub),
+              ),
+            ),
+            const SizedBox(height: 4),
+            InkWell(
+              customBorder: AppShape.none,
+              onTap: () => _probe.refresh([routedOutbound]),
+              child: MinTapTarget(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  child: Text(
+                    appLocalizations.retryProbe,
+                    style: HaraText.pageAction(context, palette.ink),
+                  ),
+                ),
+              ),
             ),
           ],
           if (phase != _Phase.noProfile) ...[
@@ -692,7 +737,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     final appLocalizations = context.appLocalizations;
     return InkWell(
       customBorder: AppShape.none,
-      onTap: () => BaseNavigator.push(context, const UniversalImportView()),
+      onTap: () => showAddProfilePage(context),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 15),
         child: Row(

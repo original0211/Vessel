@@ -903,5 +903,15 @@
   "runningCore": "Núcleo en ejecución",
   "noProfileSelected": "Ningún perfil seleccionado",
   "profileCoreAndroidNote": "En Android, el tiempo de ejecución VPN de sing-box toma el control.",
-  "profileCoreWindowsNote": "En Windows, sing-box se ejecuta como un subproceso, así que coloque primero su binario."
+  "profileCoreWindowsNote": "En Windows, sing-box se ejecuta como un subproceso, así que coloque primero su binario.",
+  "importingProfile": "Importando perfil…",
+  "profileImportedSummary": "Se importó «{label}»: {nodes} nodo(s), {rules} regla(s).",
+  "profileImportedSummaryUnknown": "Se importó «{label}» (número de nodos y reglas desconocido).",
+  "profileImportedNextStepCurrent": "Ahora es el perfil actual. Toca el anillo en la pantalla principal para conectarte.",
+  "profileImportedNextStepOther": "Selecciónalo en la página de perfiles para usarlo.",
+  "profilesImportedCount": "Se importaron {count} perfil(es).",
+  "firstRunImportHint": "Primer paso: importa un enlace de suscripción o un archivo de configuración.",
+  "outboundProbeFailed": "La sonda de salida falló",
+  "outboundProbeFailedNextStep": "El núcleo sigue en marcha; el destino de la sonda puede ser inalcanzable. Reintenta la sonda o cambia de nodo.",
+  "retryProbe": "Reintentar sonda"
 }

@@ -95,6 +95,46 @@ ConfigCounts configCountsOf(Map<Object?, Object?> config) {
   );
 }
 
+/// Null when unreadable as Clash YAML or native sing-box JSON; the
+/// import summary then says unknown rather than inventing a zero.
+Future<ConfigCounts?> profileCountsTask(String path) {
+  return compute(_profileCounts, path);
+}
+
+ConfigCounts? _profileCounts(String path) {
+  final String content;
+  try {
+    content = utf8.decode(File(path).readAsBytesSync());
+  } catch (_) {
+    return null;
+  }
+  try {
+    final decoded = loadPlainYaml(content);
+    if (decoded is Map<String, Object?> &&
+        (decoded.containsKey('proxies') ||
+            decoded.containsKey('proxy-groups') ||
+            decoded.containsKey('rules'))) {
+      return configCountsOf(decoded);
+    }
+  } catch (_) {
+  }
+  try {
+    final decoded = json.decode(content);
+    if (decoded is Map<String, Object?> && decoded['outbounds'] is List) {
+      final route = decoded['route'];
+      final rules = route is Map<String, Object?> ? route['rules'] : null;
+      return (
+        groups: 0,
+        proxies: (decoded['outbounds'] as List).length,
+        rules: rules is List ? rules.length : 0,
+      );
+    }
+  } catch (_) {
+    return null;
+  }
+  return null;
+}
+
 Future<RealProfile> makeRealProfileTask(MakeRealProfileState data) async {
   return compute<MakeRealProfileState, RealProfile>(_makeRealProfileTask, data);
 }

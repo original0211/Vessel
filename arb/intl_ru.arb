@@ -903,5 +903,15 @@
   "runningCore": "Запущенное ядро",
   "noProfileSelected": "Профиль не выбран",
   "profileCoreAndroidNote": "На Android управление берёт на себя среда выполнения VPN sing-box.",
-  "profileCoreWindowsNote": "На Windows sing-box работает как подпроцесс, поэтому сначала разместите его бинарный файл."
+  "profileCoreWindowsNote": "На Windows sing-box работает как подпроцесс, поэтому сначала разместите его бинарный файл.",
+  "importingProfile": "Импорт профиля…",
+  "profileImportedSummary": "Импортирован «{label}»: узлов — {nodes}, правил — {rules}.",
+  "profileImportedSummaryUnknown": "Импортирован «{label}» (число узлов и правил неизвестно).",
+  "profileImportedNextStepCurrent": "Он стал текущим профилем. Нажмите кольцо на главном экране, чтобы подключиться.",
+  "profileImportedNextStepOther": "Выберите его на странице профилей, чтобы использовать.",
+  "profilesImportedCount": "Импортировано профилей: {count}.",
+  "firstRunImportHint": "Первый шаг: импортируйте ссылку подписки или файл конфигурации.",
+  "outboundProbeFailed": "Проверка выхода не удалась",
+  "outboundProbeFailedNextStep": "Ядро всё ещё работает; цель проверки может быть недоступна. Повторите проверку или смените узел.",
+  "retryProbe": "Повторить проверку"
 }

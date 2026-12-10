@@ -903,5 +903,15 @@
   "runningCore": "Noyau en cours d'exécution",
   "noProfileSelected": "Aucun profil sélectionné",
   "profileCoreAndroidNote": "Sur Android, le runtime VPN sing-box prend le relais.",
-  "profileCoreWindowsNote": "Sous Windows, sing-box fonctionne comme un sous-processus ; placez d'abord son binaire."
+  "profileCoreWindowsNote": "Sous Windows, sing-box fonctionne comme un sous-processus ; placez d'abord son binaire.",
+  "importingProfile": "Importation du profil…",
+  "profileImportedSummary": "« {label} » importé : {nodes} nœud(s), {rules} règle(s).",
+  "profileImportedSummaryUnknown": "« {label} » importé (nombre de nœuds et de règles inconnu).",
+  "profileImportedNextStepCurrent": "C’est maintenant le profil actuel. Touchez l’anneau sur l’écran d’accueil pour vous connecter.",
+  "profileImportedNextStepOther": "Sélectionnez-le sur la page des profils pour l’utiliser.",
+  "profilesImportedCount": "{count} profil(s) importé(s).",
+  "firstRunImportHint": "Première étape : importez un lien d’abonnement ou un fichier de configuration.",
+  "outboundProbeFailed": "Échec de la sonde de sortie",
+  "outboundProbeFailedNextStep": "Le noyau fonctionne toujours ; la cible de la sonde est peut-être injoignable. Réessayez la sonde ou changez de nœud.",
+  "retryProbe": "Réessayer la sonde"
 }

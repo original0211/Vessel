@@ -122,6 +122,29 @@ class ProfilesAction extends _$ProfilesAction {
     ref.read(currentProfileIdProvider.notifier).value = profile.id;
   }
 
+  /// Import success summary plus next step; also the log trace.
+  Future<void> announceImported(Profile profile) async {
+    final appLocalizations = currentAppLocalizations;
+    final counts = await profileCountsTask(
+      await appPath.getProfilePath(profile.id.toString()),
+    );
+    commonPrint.log(
+      'profile imported: ${profile.realLabel} '
+      'nodes=${counts?.proxies} rules=${counts?.rules}',
+    );
+    final summary = counts == null
+        ? appLocalizations.profileImportedSummaryUnknown(profile.realLabel)
+        : appLocalizations.profileImportedSummary(
+            profile.realLabel,
+            counts.proxies,
+            counts.rules,
+          );
+    final nextStep = ref.read(currentProfileIdProvider) == profile.id
+        ? appLocalizations.profileImportedNextStepCurrent
+        : appLocalizations.profileImportedNextStepOther;
+    dialogs.showNotifier('$summary$nextStep', level: MessageLevel.success);
+  }
+
   Future<void> updateProfiles() async {
     for (final id in [
       for (final profile in ref.read(profilesProvider)) profile.id,
@@ -190,6 +213,7 @@ class ProfilesAction extends _$ProfilesAction {
     );
     if (profile != null) {
       putProfile(profile);
+      await announceImported(profile);
     }
   }
 
@@ -262,6 +286,7 @@ class ProfilesAction extends _$ProfilesAction {
     );
     if (profile != null) {
       putProfile(profile);
+      await announceImported(profile);
     }
   }
 
@@ -273,6 +298,7 @@ class ProfilesAction extends _$ProfilesAction {
       for (final link in links)
         if (link.isShareLink) link,
     ];
+    var imported = 0;
     await globalState.batchRun(
       [
         for (final link in links)
@@ -281,15 +307,25 @@ class ProfilesAction extends _$ProfilesAction {
           else if (link == shareLinks.first)
             (profile: Profile.normal(), shareLinks: shareLinks),
       ],
-      (item) async => putProfile(
-        await (item.shareLinks.isEmpty
-            ? _download(item.profile)
-            : _fromShareLinks(item.profile, item.shareLinks)),
-      ),
+      (item) async {
+        putProfile(
+          await (item.shareLinks.isEmpty
+              ? _download(item.profile)
+              : _fromShareLinks(item.profile, item.shareLinks)),
+        );
+        imported++;
+      },
       label: (item) => item.shareLinks.firstOrNull ?? item.profile.url,
       concurrency: maxConcurrentImports,
       tag: LoadingTag.profiles,
     );
+    if (imported > 0) {
+      commonPrint.log('profiles imported: count=$imported');
+      dialogs.showNotifier(
+        currentAppLocalizations.profilesImportedCount(imported),
+        level: MessageLevel.success,
+      );
+    }
   }
 
   Future<Profile> _download(Profile profile) {

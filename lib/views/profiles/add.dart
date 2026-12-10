@@ -121,10 +121,10 @@ class AddProfileView extends ConsumerWidget {
               HaraSection(
                 rows: [
                   _HaraEntryRow(
-                    glyph: AppGlyphs.qrCode,
-                    title: appLocalizations.qrcode,
-                    subtitle: appLocalizations.qrcodeDesc,
-                    onTap: () => _toScan(ref),
+                    glyph: AppGlyphs.cloudDownload,
+                    title: appLocalizations.link,
+                    subtitle: appLocalizations.linkDesc,
+                    onTap: () => _toAdd(ref),
                   ),
                   _HaraEntryRow(
                     glyph: AppGlyphs.importFile,
@@ -133,10 +133,10 @@ class AddProfileView extends ConsumerWidget {
                     onTap: () => _handleAddProfileFormFile(ref),
                   ),
                   _HaraEntryRow(
-                    glyph: AppGlyphs.cloudDownload,
-                    title: appLocalizations.link,
-                    subtitle: appLocalizations.linkDesc,
-                    onTap: () => _toAdd(ref),
+                    glyph: AppGlyphs.qrCode,
+                    title: appLocalizations.qrcode,
+                    subtitle: appLocalizations.qrcodeDesc,
+                    onTap: () => _toScan(ref),
                   ),
                   _HaraEntryRow(
                     glyph: AppGlyphs.sparkle,

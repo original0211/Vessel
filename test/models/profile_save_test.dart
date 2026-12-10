@@ -57,6 +57,44 @@ void main() {
       expect(await savedFile.readAsString(), 'proxies: []');
     });
 
+    test('a failed save keeps the previous bytes and no residue', () async {
+      final profile = Profile.normal(label: 'p');
+      await profile.saveFile(
+        Uint8List.fromList(utf8.encode('proxies: [old]')),
+        validate: (_, _) async => '',
+      );
+
+      await expectLater(
+        profile.saveFile(
+          Uint8List.fromList(utf8.encode('bad: [')),
+          validate: (_, _) async => 'invalid config',
+        ),
+        throwsA(isA<MessageException>()),
+      );
+
+      final savedFile = await profile.file;
+      expect(await savedFile.readAsString(), 'proxies: [old]');
+      final residue = savedFile.parent
+          .listSync()
+          .where((e) => e.path.endsWith('.tmp'))
+          .toList();
+      expect(residue, isEmpty);
+    });
+
+    test('a valid save replaces the previous bytes', () async {
+      final profile = Profile.normal(label: 'p');
+      await profile.saveFile(
+        Uint8List.fromList(utf8.encode('proxies: [old]')),
+        validate: (_, _) async => '',
+      );
+      await profile.saveFile(
+        Uint8List.fromList(utf8.encode('proxies: [new]')),
+        validate: (_, _) async => '',
+      );
+      final savedFile = await profile.file;
+      expect(await savedFile.readAsString(), 'proxies: [new]');
+    });
+
     test('validates with the profile age key', () async {
       final profile = Profile.normal(
         label: 'p',

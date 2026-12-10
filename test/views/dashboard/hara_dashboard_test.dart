@@ -207,7 +207,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a failed probe reads as an error in red text only', (
+  testWidgets('a failed probe names the probe, not the connection', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(412, 800);
@@ -224,10 +224,12 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 6));
 
-    final status = tester.widget<Text>(find.text('Connection failed'));
-    final context = tester.element(find.text('Connection failed'));
-    expect(status.style!.color, context.haraPalette.danger);
-    expect(find.text('Check failed'), findsOneWidget);
+    final status = tester.widget<Text>(find.text('Outbound probe failed'));
+    final context = tester.element(find.text('Outbound probe failed'));
+    expect(status.style!.color, context.haraPalette.warning);
+    expect(find.text('Connection failed'), findsNothing);
+    expect(find.textContaining('The core is still running'), findsOneWidget);
+    expect(find.text('Retry probe'), findsOneWidget);
     expect(find.byType(HaraDot), findsNothing);
     expect(tester.widget<DiscRingMotif>(_ring()).lit, isFalse);
     expect(tester.takeException(), isNull);
@@ -242,6 +244,10 @@ void main() {
     await tester.pump();
 
     expect(find.text('Add profile'), findsWidgets);
+    expect(
+      find.text('First step: import a subscription link or a config file.'),
+      findsOneWidget,
+    );
     expect(find.text('Delay'), findsNothing);
     expect(find.text('Rule'), findsNothing);
     expect(find.byType(HaraDot), findsNothing);

@@ -903,5 +903,15 @@
   "runningCore": "実行中のコア",
   "noProfileSelected": "プロファイルが選択されていません",
   "profileCoreAndroidNote": "Android では sing-box VPN ランタイムが引き継ぎます。",
-  "profileCoreWindowsNote": "Windows では sing-box がサブプロセスとして動作します。先にバイナリを配置してください。"
+  "profileCoreWindowsNote": "Windows では sing-box がサブプロセスとして動作します。先にバイナリを配置してください。",
+  "importingProfile": "プロファイルをインポート中…",
+  "profileImportedSummary": "「{label}」をインポートしました：ノード {nodes} 件、ルール {rules} 件。",
+  "profileImportedSummaryUnknown": "「{label}」をインポートしました（ノード数とルール数は不明）。",
+  "profileImportedNextStepCurrent": "現在のプロファイルに設定されました。ホーム画面のリングをタップして接続してください。",
+  "profileImportedNextStepOther": "プロファイル画面で選択して使用できます。",
+  "profilesImportedCount": "{count} 件のプロファイルをインポートしました。",
+  "firstRunImportHint": "最初のステップ：購読リンクまたは設定ファイルをインポートしてください。",
+  "outboundProbeFailed": "出口プローブに失敗しました",
+  "outboundProbeFailedNextStep": "コアは動作中です。プローブ先に到達できない可能性があります。再試行するか、ノードを切り替えてください。",
+  "retryProbe": "プローブを再試行"
 }

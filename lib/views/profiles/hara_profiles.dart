@@ -68,6 +68,8 @@ class _HaraProfilesViewState extends ConsumerState<HaraProfilesView> {
                   sliver: SliverMainAxisGroup(
                     slivers: [
                       SliverToBoxAdapter(child: _header(profiles)),
+                      if (ref.watch(loadingProvider(LoadingTag.profiles)))
+                        SliverToBoxAdapter(child: _importingRow()),
                       if (profiles.isEmpty)
                         const SliverToBoxAdapter(child: _HaraProfilesEmpty())
                       else ...[
@@ -99,6 +101,23 @@ class _HaraProfilesViewState extends ConsumerState<HaraProfilesView> {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Widget _importingRow() {
+    final palette = context.haraPalette;
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Row(
+        children: [
+          const CommonCircleLoading(size: 20),
+          const SizedBox(width: 8),
+          Text(
+            context.appLocalizations.importingProfile,
+            style: HaraText.statusNode(context, palette.sub),
+          ),
+        ],
       ),
     );
   }

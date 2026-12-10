@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:kfusion/common/common.dart';
+import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/features/config_hub/config_hub.dart';
 import 'package:kfusion/features/form/form.dart';
@@ -170,6 +171,9 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
       if (!mounted) return;
       globalState.navigatorKey.currentState?.popUntil((route) => route.isFirst);
       ref.read(currentPageLabelProvider.notifier).toProfiles();
+      unawaited(
+        ref.read(profilesActionProvider.notifier).announceImported(saved),
+      );
       if (viewList) {
         final homeContext = globalState.navigatorKey.currentContext;
         if (homeContext != null && homeContext.mounted) {
@@ -182,6 +186,10 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
         }
       }
     } catch (e) {
+      commonPrint.log(
+        'universal import failed: ${compactError(e)}',
+        logLevel: LogLevel.warning,
+      );
       setState(() => _error = _l10n.universalImportFailed(compactError(e)));
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -252,6 +260,20 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                 l10n.universalImportSubtitle,
                 style: HaraText.statusNode(context, palette.sub),
               ),
+
+              if (_busy) ...[
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    const CommonCircleLoading(size: 20),
+                    const SizedBox(width: 8),
+                    Text(
+                      l10n.importingProfile,
+                      style: HaraText.statusNode(context, palette.sub),
+                    ),
+                  ],
+                ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 16),
                 Row(

@@ -903,5 +903,15 @@
   "runningCore": "Running core",
   "noProfileSelected": "No profile selected",
   "profileCoreAndroidNote": "On Android, the sing-box VPN runtime takes over.",
-  "profileCoreWindowsNote": "On Windows, sing-box runs as a subprocess, so place its binary first."
+  "profileCoreWindowsNote": "On Windows, sing-box runs as a subprocess, so place its binary first.",
+  "importingProfile": "Importing profile…",
+  "profileImportedSummary": "Imported “{label}”: {nodes} node(s), {rules} rule(s).",
+  "profileImportedSummaryUnknown": "Imported “{label}” (node and rule counts unknown).",
+  "profileImportedNextStepCurrent": "It is now the current profile. Tap the ring on the home screen to connect.",
+  "profileImportedNextStepOther": "Select it on the profiles page to use it.",
+  "profilesImportedCount": "Imported {count} profile(s).",
+  "firstRunImportHint": "First step: import a subscription link or a config file.",
+  "outboundProbeFailed": "Outbound probe failed",
+  "outboundProbeFailedNextStep": "The core is still running; the probe target may be unreachable. Retry the probe, or switch nodes and try again.",
+  "retryProbe": "Retry probe"
 }

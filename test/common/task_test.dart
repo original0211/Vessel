@@ -787,4 +787,44 @@ void main() {
     expect(encoded, contains('first'));
     expect(encoded, contains('\n'));
   });
+
+  group('profileCountsTask', () {
+    Future<File> writeTemp(String content) async {
+      final file = File(
+        join(
+          Directory.systemTemp.createTempSync('counts').path,
+          'profile.yaml',
+        ),
+      );
+      await file.writeAsString(content);
+      return file;
+    }
+
+    test('counts nodes and rules of a Clash YAML profile', () async {
+      final file = await writeTemp(
+        'proxies:\n  - {name: a}\n  - {name: b}\n'
+        'proxy-groups:\n  - {name: G}\n'
+        'rules:\n  - MATCH,G\n',
+      );
+      final counts = await profileCountsTask(file.path);
+      expect(counts?.proxies, 2);
+      expect(counts?.groups, 1);
+      expect(counts?.rules, 1);
+    });
+
+    test('counts outbounds of a native sing-box JSON profile', () async {
+      final file = await writeTemp(
+        '{"outbounds": [{}, {}, {}], "route": {"rules": [{}]}}',
+      );
+      final counts = await profileCountsTask(file.path);
+      expect(counts?.proxies, 3);
+      expect(counts?.rules, 1);
+    });
+
+    test('unreadable content counts as unknown, not zero', () async {
+      final file = await writeTemp('not a config at all: [');
+      expect(await profileCountsTask(file.path), isNull);
+      expect(await profileCountsTask('${file.path}.missing'), isNull);
+    });
+  });
 }

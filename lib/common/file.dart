@@ -54,6 +54,10 @@ extension FileExt on File {
     }
   }
 
+  /// Renames over [target], retrying while a reader holds it open.
+  Future<void> renameReplacing(String target) =>
+      _renameRetryingWhileHeldOpen(target);
+
   Future<void> _renameRetryingWhileHeldOpen(String target) async {
     for (var attempt = 1; ; attempt++) {
       try {

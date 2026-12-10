@@ -179,20 +179,26 @@ extension ProfileExtension on Profile {
     );
   }
 
+  /// Validates [bytes] in a sibling temporary file and renames it over
+  /// the saved file only on success, so a failed import or update leaves
+  /// the previous configuration byte for byte intact.
   Future<Profile> saveFile(
     Uint8List bytes, {
     required ValidateConfig validate,
   }) async {
-    final path = await appPath.tempFilePath;
-    final tempFile = File(path);
-    await tempFile.safeWriteAsBytes(bytes);
-    final message = await validate(path, ageSecretKey);
-    if (message.isNotEmpty) {
-      throw MessageException(message);
+    final mFile = await _getFile(false);
+    final tempFile = File('${mFile.path}.$uniqueId.tmp');
+    try {
+      await tempFile.safeWriteAsBytes(bytes);
+      final message = await validate(tempFile.path, ageSecretKey);
+      if (message.isNotEmpty) {
+        throw MessageException(message);
+      }
+      await tempFile.renameReplacing(mFile.path);
+    } catch (_) {
+      await tempFile.safeDelete();
+      rethrow;
     }
-    final mFile = await file;
-    await tempFile.copy(mFile.path);
-    await tempFile.safeDelete();
     return copyWith(lastUpdateDate: DateTime.now());
   }
 }

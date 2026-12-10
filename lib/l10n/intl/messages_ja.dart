@@ -154,147 +154,154 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m60(label) => "「${label}」を削除しました";
 
-  static String m61(name, count) => "${name} など${count}件のプロキシ";
+  static String m61(label, nodes, rules) =>
+      "「${label}」をインポートしました：ノード ${nodes} 件、ルール ${rules} 件。";
 
-  static String m62(count) => "${count} 件のキャッシュファイルを削除しました。";
+  static String m62(label) => "「${label}」をインポートしました（ノード数とルール数は不明）。";
 
-  static String m63(count) =>
+  static String m63(count) => "${count} 件のプロファイルをインポートしました。";
+
+  static String m64(name, count) => "${name} など${count}件のプロキシ";
+
+  static String m65(count) => "${count} 件のキャッシュファイルを削除しました。";
+
+  static String m66(count) =>
       "${count} 件のカスタムプロファイルを通常のプロファイルに変換しました（効果はプロファイルファイルに固定されています）";
 
-  static String m64(path) => "復元前のスナップショットを ${path} に保存しました。";
+  static String m67(path) => "復元前のスナップショットを ${path} に保存しました。";
 
-  static String m65(names) => "変換できませんでした：${names}。変更せず保持され、適用されていません。";
+  static String m68(names) => "変換できませんでした：${names}。変更せず保持され、適用されていません。";
 
-  static String m66(appName) => "${appName}（セーフモード）";
+  static String m69(appName) => "${appName}（セーフモード）";
 
-  static String m67(count) => "${count} 秒";
+  static String m70(count) => "${count} 秒";
 
-  static String m68(link) => "${link} からプロキシを読み取れませんでした";
+  static String m71(link) => "${link} からプロキシを読み取れませんでした";
 
-  static String m69(member) =>
+  static String m72(member) =>
       "メンバー ${member} は sing-box で利用できないため除外されました。これを有効にするには、mihomo コアに切り替えてください。";
 
-  static String m70(type) =>
+  static String m73(type) =>
       "グループ種別 ${type} は引き継がれません。select と url-test のみです。グループ種別を select か url-test に変えて再インポートするか、mihomo コアに切り替えてください。";
 
-  static String m71(type) =>
+  static String m74(type) =>
       "プロトコル ${type} は sing-box でサポートされていません。これを有効にするには、mihomo コアに切り替えてください。";
 
-  static String m72(count) =>
+  static String m75(count) =>
       "サブスクリプションのルール ${count} 件は引き継がれず、組み込みテンプレートが適用されます。サブスクリプションのルールを有効にするには、mihomo コアに切り替えるか、ルーティングテンプレートを調整してください。";
 
-  static String m73(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
+  static String m76(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
 
-  static String m74(member) => "成员 ${member} 在 sing-box 下不可用，已剪除";
+  static String m77(member) => "成员 ${member} 在 sing-box 下不可用，已剪除";
 
-  static String m75(type) => "协议 ${type} 不在 sing-box 渲染契约内";
+  static String m78(type) => "协议 ${type} 不在 sing-box 渲染契约内";
 
-  static String m76(count) => "共 ${count} 条订阅规则未移植，由内置模板替代";
+  static String m79(count) => "共 ${count} 条订阅规则未移植，由内置模板替代";
 
-  static String m77(count) => "sing-box 降格 ${count} 件";
+  static String m80(count) => "sing-box 降格 ${count} 件";
 
-  static String m78(count) =>
+  static String m81(count) =>
       "このプロファイルには sing-box で降格される項目が ${count} 件あります。一覧で各項目を確認できます。";
 
-  static String m79(seconds) => "sing-box は ${seconds} 秒以内に準備できませんでした。";
+  static String m82(seconds) => "sing-box は ${seconds} 秒以内に準備できませんでした。";
 
-  static String m80(port) => "前のコアがポート ${port} を解放していないため、切り替えを中止しました。";
+  static String m83(port) => "前のコアがポート ${port} を解放していないため、切り替えを中止しました。";
 
-  static String m81(routes) =>
+  static String m84(routes) =>
       "sing-box のダウンロードに失敗しました：${routes} を順に試しましたが、すべて失敗しました。ネットワークを確認して再試行してください。";
 
-  static String m82(statusCode) =>
+  static String m85(statusCode) =>
       "sing-box のダウンロードに失敗しました：サーバーが ${statusCode} を返しました。しばらくしてから再試行してください。失敗が続く場合はネットワークを確認して再度ダウンロードしてください。";
 
-  static String m83(arch) =>
+  static String m86(arch) =>
       "対応していない Windows アーキテクチャ：${arch}。このマシンに合ったビルドを使うか、mihomo コアをそのまま使ってください。";
 
-  static String m84(percent) => "sing-box をダウンロード中… ${percent}%";
+  static String m87(percent) => "sing-box をダウンロード中… ${percent}%";
 
-  static String m85(count) => "対応しないグループタイプ ×${count}";
+  static String m88(count) => "対応しないグループタイプ ×${count}";
 
-  static String m86(count) => "使用可能なメンバーのないグループ ×${count}";
+  static String m89(count) => "使用可能なメンバーのないグループ ×${count}";
 
-  static String m87(count) => "使用できないノード ×${count}";
+  static String m90(count) => "使用できないノード ×${count}";
 
-  static String m88(count) => "その他の未変換項目 ×${count}";
+  static String m91(count) => "その他の未変換項目 ×${count}";
 
-  static String m89(entries) => "sing-box が対応しないノードプロトコル：${entries}";
+  static String m92(entries) => "sing-box が対応しないノードプロトコル：${entries}";
 
-  static String m90(count) => "スキップされた REJECT メンバー ×${count}";
+  static String m93(count) => "スキップされた REJECT メンバー ×${count}";
 
-  static String m91(count) => "変換されなかったルール ×${count}";
+  static String m94(count) => "変換されなかったルール ×${count}";
 
-  static String m92(version, path) => "アプリ管理のバイナリ（バージョン ${version}）：${path}";
+  static String m95(version, path) => "アプリ管理のバイナリ（バージョン ${version}）：${path}";
 
-  static String m93(code) => "不明な sing-box メッセージ（${code}）";
+  static String m96(code) => "不明な sing-box メッセージ（${code}）";
 
-  static String m94(port, pid) =>
+  static String m97(port, pid) =>
       "ポート ${port} は前回の実行で残った sing-box（PID ${pid}）に使用されています。sing-box は起動しませんでした";
 
-  static String m95(port, name, pid) =>
+  static String m98(port, name, pid) =>
       "ポート ${port} は ${name}（PID ${pid}）に使用されています。sing-box は起動しませんでした";
 
-  static String m96(port, pid) =>
+  static String m99(port, pid) =>
       "ポート ${port} はこのアプリの mihomo コアプロセス（PID ${pid}）に使用されています。sing-box は起動しませんでした";
 
-  static String m97(port) =>
+  static String m100(port) =>
       "ポート ${port} は他のプログラムに使用されています（所有者を判定できません）。sing-box は起動しませんでした";
 
-  static String m98(port, pid) =>
+  static String m101(port, pid) =>
       "ポート ${port} は不明なプログラム（PID ${pid}）に使用されています。sing-box は起動しませんでした";
 
-  static String m99(code) => "sing-box が予期せず終了しました（終了コード ${code}）";
+  static String m102(code) => "sing-box が予期せず終了しました（終了コード ${code}）";
 
-  static String m100(port) =>
+  static String m103(port) =>
       "sing-box 実行中、システムプロキシ 127.0.0.1:${port}（ネイティブ設定をそのまま使用）";
 
-  static String m101(port) =>
+  static String m104(port) =>
       "sing-box 実行中（Android TUN、ネイティブ設定をそのまま使用、パネル 127.0.0.1:${port}）";
 
-  static String m102(port) => "sing-box 実行中、システムプロキシ 127.0.0.1:${port}";
+  static String m105(port) => "sing-box 実行中、システムプロキシ 127.0.0.1:${port}";
 
-  static String m103(port) => "sing-box 実行中（Android TUN、パネル 127.0.0.1:${port}）";
+  static String m106(port) => "sing-box 実行中（Android TUN、パネル 127.0.0.1:${port}）";
 
-  static String m104(port) => "sing-box 実行中、システムプロキシ 127.0.0.1:${port}";
+  static String m107(port) => "sing-box 実行中、システムプロキシ 127.0.0.1:${port}";
 
-  static String m105(count) =>
+  static String m108(count) =>
       "（${count} 件のルールまたはノードが変換されませんでした。エクスポートの説明をご覧ください）";
 
-  static String m106(label) => "${label}は1項目のみ指定できます";
+  static String m109(label) => "${label}は1項目のみ指定できます";
 
-  static String m107(mbps) => "↓ ${mbps} Mbps · 単一接続";
+  static String m110(mbps) => "↓ ${mbps} Mbps · 単一接続";
 
-  static String m108(format, count) => "検出：${format}、${count} 個のノード";
-
-  static String m109(error) =>
-      "サブスクリプションのダウンロードに失敗しました：${error}。リンクとネットワークを確認してから再試行してください。";
-
-  static String m110(error) =>
-      "エクスポートに失敗しました：${error}。保存先に書き込めるか確認してから再試行してください。";
-
-  static String m111(uri) => "sing-box 設定を ${uri} に保存しました";
+  static String m111(format, count) => "検出：${format}、${count} 個のノード";
 
   static String m112(error) =>
-      "インポートに失敗しました：${error}。設定を確認して再試行してください。それでも失敗する場合はログを確認してください。";
+      "サブスクリプションのダウンロードに失敗しました：${error}。リンクとネットワークを確認してから再試行してください。";
 
   static String m113(error) =>
+      "エクスポートに失敗しました：${error}。保存先に書き込めるか確認してから再試行してください。";
+
+  static String m114(uri) => "sing-box 設定を ${uri} に保存しました";
+
+  static String m115(error) =>
+      "インポートに失敗しました：${error}。設定を確認して再試行してください。それでも失敗する場合はログを確認してください。";
+
+  static String m116(error) =>
       "ファイルを読み取れませんでした：${error}。ファイルが移動・使用中でないか確認し、再度選択してください。";
 
-  static String m114(error) =>
+  static String m117(error) =>
       "解析できませんでした：${error}。内容が完全で形式が正しいか確認してから再試行してください。";
 
-  static String m115(items) => "、スキップ：${items}";
+  static String m118(items) => "、スキップ：${items}";
 
-  static String m116(items) => "、未対応：${items}";
+  static String m119(items) => "、未対応：${items}";
 
-  static String m117(items) => "、未変換：${items}";
+  static String m120(items) => "、未変換：${items}";
 
-  static String m118(label) => "${label}はURLである必要があります";
+  static String m121(label) => "${label}はURLである必要があります";
 
-  static String m119(count) => "${count} 年前";
+  static String m122(count) => "${count} 年前";
 
-  static String m120(count) => "${count} 年前";
+  static String m123(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -766,6 +773,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "filter": MessageLookupByLibrary.simpleMessage("フィルター"),
     "filters": MessageLookupByLibrary.simpleMessage("フィルター"),
     "findProcessMode": MessageLookupByLibrary.simpleMessage("プロセス検出"),
+    "firstRunImportHint": MessageLookupByLibrary.simpleMessage(
+      "最初のステップ：購読リンクまたは設定ファイルをインポートしてください。",
+    ),
     "followSystem": MessageLookupByLibrary.simpleMessage("システムに従う"),
     "fontSize": MessageLookupByLibrary.simpleMessage("サイズ"),
     "forceDnsMapping": MessageLookupByLibrary.simpleMessage("DNSマッピングを強制"),
@@ -810,6 +820,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "importFile": MessageLookupByLibrary.simpleMessage("ファイルからインポート"),
     "importFromLink": MessageLookupByLibrary.simpleMessage("リンクからインポート"),
+    "importingProfile": MessageLookupByLibrary.simpleMessage("プロファイルをインポート中…"),
     "inUse": MessageLookupByLibrary.simpleMessage("使用中"),
     "inbound": MessageLookupByLibrary.simpleMessage("インバウンド"),
     "includeInterface": MessageLookupByLibrary.simpleMessage("対象インターフェース"),
@@ -1059,6 +1070,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "other": MessageLookupByLibrary.simpleMessage("その他"),
     "outbound": MessageLookupByLibrary.simpleMessage("アウトバウンド"),
     "outboundIp": MessageLookupByLibrary.simpleMessage("アウトバウンド IP"),
+    "outboundProbeFailed": MessageLookupByLibrary.simpleMessage(
+      "出口プローブに失敗しました",
+    ),
+    "outboundProbeFailedNextStep": MessageLookupByLibrary.simpleMessage(
+      "コアは動作中です。プローブ先に到達できない可能性があります。再試行するか、ノードを切り替えてください。",
+    ),
     "overrideEntries": MessageLookupByLibrary.simpleMessage("上書き項目"),
     "parsePureIp": MessageLookupByLibrary.simpleMessage("純粋なIPを解析"),
     "password": MessageLookupByLibrary.simpleMessage("パスワード"),
@@ -1095,6 +1112,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "プロファイルが変更されています。自動更新を無効にしますか？",
     ),
+    "profileImportedNextStepCurrent": MessageLookupByLibrary.simpleMessage(
+      "現在のプロファイルに設定されました。ホーム画面のリングをタップして接続してください。",
+    ),
+    "profileImportedNextStepOther": MessageLookupByLibrary.simpleMessage(
+      "プロファイル画面で選択して使用できます。",
+    ),
+    "profileImportedSummary": m61,
+    "profileImportedSummaryUnknown": m62,
     "profileNameNullValidationDesc": MessageLookupByLibrary.simpleMessage(
       "プロファイル名を入力してください",
     ),
@@ -1105,18 +1130,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "プロファイルのURLを入力してください",
     ),
     "profiles": MessageLookupByLibrary.simpleMessage("プロファイル"),
+    "profilesImportedCount": m63,
     "profilesSort": MessageLookupByLibrary.simpleMessage("プロファイルの並べ替え"),
     "project": MessageLookupByLibrary.simpleMessage("プロジェクト"),
     "protocol": MessageLookupByLibrary.simpleMessage("プロトコル"),
     "protocolParam": MessageLookupByLibrary.simpleMessage("プロトコルパラメータ"),
     "proxies": MessageLookupByLibrary.simpleMessage("プロキシ"),
-    "proxiesProfileLabel": m61,
+    "proxiesProfileLabel": m64,
     "proxyGroup": MessageLookupByLibrary.simpleMessage("プロキシグループ"),
     "proxyProviders": MessageLookupByLibrary.simpleMessage("プロキシプロバイダー"),
     "proxySettings": MessageLookupByLibrary.simpleMessage("プロキシと速度テスト"),
     "proxyType": MessageLookupByLibrary.simpleMessage("プロキシタイプ"),
     "pruneCache": MessageLookupByLibrary.simpleMessage("キャッシュを整理"),
-    "pruneCacheDone": m62,
+    "pruneCacheDone": m65,
     "pruneCacheTip": MessageLookupByLibrary.simpleMessage(
       "どのプロファイルやプロバイダーからも参照されていない孤立キャッシュファイルを削除しますか？参照されているファイルは保持されます。",
     ),
@@ -1171,7 +1197,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restartCoreTip": MessageLookupByLibrary.simpleMessage("コアを再起動してもよろしいですか？"),
     "restore": MessageLookupByLibrary.simpleMessage("復元"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("すべてのデータを復元"),
-    "restoreConvertedProfiles": m63,
+    "restoreConvertedProfiles": m66,
     "restoreDefaults": MessageLookupByLibrary.simpleMessage("デフォルトに戻す"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage("プロファイルのみ復元"),
     "restoreOverwriteAllTip": MessageLookupByLibrary.simpleMessage(
@@ -1180,11 +1206,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "restoreOverwriteProfilesTip": MessageLookupByLibrary.simpleMessage(
       "復元すると、現在のプロファイルがバックアップの内容で上書きされます。上書きされたプロファイルは元に戻せません。実行前に現在のデータのスナップショットを保存するので、ロールバックできます。続けますか？",
     ),
-    "restoreSnapshotSaved": m64,
+    "restoreSnapshotSaved": m67,
     "restoreSuccess": MessageLookupByLibrary.simpleMessage("復元が完了しました"),
-    "restoreUnconvertedProfiles": m65,
+    "restoreUnconvertedProfiles": m68,
     "result": MessageLookupByLibrary.simpleMessage("結果"),
     "retry": MessageLookupByLibrary.simpleMessage("再試行"),
+    "retryProbe": MessageLookupByLibrary.simpleMessage("プローブを再試行"),
     "routeAddress": MessageLookupByLibrary.simpleMessage("ルートアドレス"),
     "routeExcludeAddress": MessageLookupByLibrary.simpleMessage("ルート除外アドレス"),
     "routingTemplateDefault": MessageLookupByLibrary.simpleMessage(
@@ -1326,13 +1353,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "runningCore": MessageLookupByLibrary.simpleMessage("実行中のコア"),
     "runtimeConfig": MessageLookupByLibrary.simpleMessage("ランタイム設定"),
     "safeMode": MessageLookupByLibrary.simpleMessage("セーフモード"),
-    "safeModeAppTitle": m66,
+    "safeModeAppTitle": m69,
     "saturation": MessageLookupByLibrary.simpleMessage("彩度"),
     "save": MessageLookupByLibrary.simpleMessage("保存"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("変更を保存しますか？"),
     "search": MessageLookupByLibrary.simpleMessage("検索"),
     "seconds": MessageLookupByLibrary.simpleMessage("秒"),
-    "secondsCount": m67,
+    "secondsCount": m70,
     "selectAll": MessageLookupByLibrary.simpleMessage("すべて選択"),
     "selected": MessageLookupByLibrary.simpleMessage("選択済み"),
     "server": MessageLookupByLibrary.simpleMessage("サーバー"),
@@ -1340,7 +1367,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "serviceFailed": MessageLookupByLibrary.simpleMessage("検出に失敗しました"),
     "serviceStatus": MessageLookupByLibrary.simpleMessage("サービスの状態"),
     "settings": MessageLookupByLibrary.simpleMessage("設定"),
-    "shareLinkUnreadable": m68,
+    "shareLinkUnreadable": m71,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "リンクからプロキシを読み取れませんでした。リンクが完全で期限切れでないか確認してから再試行してください。",
     ),
@@ -1390,7 +1417,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationReasonGroupDropped": MessageLookupByLibrary.simpleMessage(
       "利用可能なメンバーがないため、グループごと削除されました。メンバーノードが使えるか確認して再インポートするか、mihomo コアに切り替えてください。",
     ),
-    "singBoxDegradationReasonGroupMember": m69,
+    "singBoxDegradationReasonGroupMember": m72,
     "singBoxDegradationReasonGroupMemberReject":
         MessageLookupByLibrary.simpleMessage(
           "REJECT には sing-box のアウトバウンドがなく、除外されました。これを有効にするには、mihomo コアに切り替えてください。",
@@ -1398,12 +1425,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationReasonGroupNested": MessageLookupByLibrary.simpleMessage(
       "メンバーに他のグループが含まれます。ネストしたグループは引き継がれません。ネストしたグループをノードに展開して再インポートするか、mihomo コアに切り替えてください。",
     ),
-    "singBoxDegradationReasonGroupType": m70,
-    "singBoxDegradationReasonNodeProtocol": m71,
+    "singBoxDegradationReasonGroupType": m73,
+    "singBoxDegradationReasonNodeProtocol": m74,
     "singBoxDegradationReasonNodeUnusable": MessageLookupByLibrary.simpleMessage(
       "sing-box に必要な項目（WireGuard のローカルアドレス）が不足しています。WireGuard のローカルアドレスを追加して再インポートしてください。",
     ),
-    "singBoxDegradationReasonRouting": m72,
+    "singBoxDegradationReasonRouting": m75,
     "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
       "サブスクリプションの分流ルール",
     ),
@@ -1421,21 +1448,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationSourceGroupNested": MessageLookupByLibrary.simpleMessage(
       "组成员嵌套超过一层，整组未承接",
     ),
-    "singBoxDegradationSourceGroupType": m73,
-    "singBoxDegradationSourceMember": m74,
-    "singBoxDegradationSourceProtocol": m75,
+    "singBoxDegradationSourceGroupType": m76,
+    "singBoxDegradationSourceMember": m77,
+    "singBoxDegradationSourceProtocol": m78,
     "singBoxDegradationSourceReject": MessageLookupByLibrary.simpleMessage(
       "REJECT 成员在 sing-box 1.13+ 无对应出站，已剪除",
     ),
-    "singBoxDegradationSourceRouting": m76,
+    "singBoxDegradationSourceRouting": m79,
     "singBoxDegradationSourceWireguard": MessageLookupByLibrary.simpleMessage(
       "wireguard 节点缺少本地地址（ip/ipv6）",
     ),
     "singBoxDegradationsAllCarried": MessageLookupByLibrary.simpleMessage(
       "すべて sing-box に引き継がれます",
     ),
-    "singBoxDegradationsCount": m77,
-    "singBoxDegradationsImportSummary": m78,
+    "singBoxDegradationsCount": m80,
+    "singBoxDegradationsImportSummary": m81,
     "singBoxDegradationsImportTitle": MessageLookupByLibrary.simpleMessage(
       "インポート完了（sing-box 降格あり）",
     ),
@@ -1475,17 +1502,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDetailStartExitedEarly": MessageLookupByLibrary.simpleMessage(
       "sing-box は起動直後に終了しました。",
     ),
-    "singBoxDetailStartNotReady": m79,
-    "singBoxDetailSwitchPortNotReleased": m80,
+    "singBoxDetailStartNotReady": m82,
+    "singBoxDetailSwitchPortNotReleased": m83,
     "singBoxDownload": MessageLookupByLibrary.simpleMessage("sing-box をダウンロード"),
     "singBoxDownloadChecksumMismatch": MessageLookupByLibrary.simpleMessage(
       "ダウンロードした sing-box のアーカイブはチェックサムが一致せず削除されました。再試行してください。",
     ),
-    "singBoxDownloadFailedAllRoutes": m81,
+    "singBoxDownloadFailedAllRoutes": m84,
     "singBoxDownloadFailedGeneric": MessageLookupByLibrary.simpleMessage(
       "sing-box のダウンロードに失敗しました。ネットワークを確認して再試行してください。",
     ),
-    "singBoxDownloadFailedHttp": m82,
+    "singBoxDownloadFailedHttp": m85,
     "singBoxDownloadHint": MessageLookupByLibrary.simpleMessage(
       "sing-box は同梱されていません。ピン留めされた公式ビルド（約 33 MB）をアプリのデータフォルダーにダウンロードできます。アプリを更新しても残ります。tools/singbox/README.md の手順で sing-box.exe を手動配置することもできます。",
     ),
@@ -1503,17 +1530,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDownloadTimeout": MessageLookupByLibrary.simpleMessage(
       "sing-box のダウンロードがタイムアウトしました。ネットワークを確認して再試行してください。",
     ),
-    "singBoxDownloadUnsupportedArch": m83,
-    "singBoxDownloading": m84,
-    "singBoxDropGroupTypes": m85,
-    "singBoxDropGroupsDead": m86,
-    "singBoxDropNodesUnusable": m87,
-    "singBoxDropOthers": m88,
-    "singBoxDropProtocols": m89,
-    "singBoxDropRejectMembers": m90,
-    "singBoxDropRules": m91,
-    "singBoxManagedBinary": m92,
-    "singBoxMsgUnknown": m93,
+    "singBoxDownloadUnsupportedArch": m86,
+    "singBoxDownloading": m87,
+    "singBoxDropGroupTypes": m88,
+    "singBoxDropGroupsDead": m89,
+    "singBoxDropNodesUnusable": m90,
+    "singBoxDropOthers": m91,
+    "singBoxDropProtocols": m92,
+    "singBoxDropRejectMembers": m93,
+    "singBoxDropRules": m94,
+    "singBoxManagedBinary": m95,
+    "singBoxMsgUnknown": m96,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
       "設定は有効な JSON ではなく、sing-box ネイティブ設定として使用できません。設定を修正して再インポートするか、mihomo コアに切り替えてください。",
     ),
@@ -1523,28 +1550,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "設定のトップレベルが JSON オブジェクトではないため、sing-box ネイティブ設定として使用できません。トップレベルを JSON オブジェクトにして再インポートするか、mihomo コアに切り替えてください。",
     ),
-    "singBoxPortBusyLeftover": m94,
-    "singBoxPortBusyNamedProgram": m95,
-    "singBoxPortBusyOwnMihomo": m96,
-    "singBoxPortBusyUnknown": m97,
-    "singBoxPortBusyUnknownProgram": m98,
+    "singBoxPortBusyLeftover": m97,
+    "singBoxPortBusyNamedProgram": m98,
+    "singBoxPortBusyOwnMihomo": m99,
+    "singBoxPortBusyUnknown": m100,
+    "singBoxPortBusyUnknownProgram": m101,
     "singBoxStatusCrashNextStep": MessageLookupByLibrary.simpleMessage(
       "再接続してください。繰り返す場合はログを確認するか、mihomo コアに切り替えてください。",
     ),
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage("ログ出力なし"),
-    "singBoxStatusCrashed": m99,
-    "singBoxStatusRunningNativeProxy": m100,
-    "singBoxStatusRunningNativeTun": m101,
-    "singBoxStatusRunningRenderedProxy": m102,
-    "singBoxStatusRunningRenderedTun": m103,
-    "singBoxStatusRunningSystemProxy": m104,
+    "singBoxStatusCrashed": m102,
+    "singBoxStatusRunningNativeProxy": m103,
+    "singBoxStatusRunningNativeTun": m104,
+    "singBoxStatusRunningRenderedProxy": m105,
+    "singBoxStatusRunningRenderedTun": m106,
+    "singBoxStatusRunningSystemProxy": m107,
     "singBoxStatusRunningTun": MessageLookupByLibrary.simpleMessage(
       "sing-box 実行中（Android TUN）",
     ),
-    "singBoxStatusUntranslatedSuffix": m105,
+    "singBoxStatusUntranslatedSuffix": m108,
     "singleAdd": MessageLookupByLibrary.simpleMessage("個別追加"),
     "singleImport": MessageLookupByLibrary.simpleMessage("個別インポート"),
-    "singleValueTip": m106,
+    "singleValueTip": m109,
     "skipCertVerify": MessageLookupByLibrary.simpleMessage("証明書の検証をスキップ"),
     "skipDomain": MessageLookupByLibrary.simpleMessage("スキップするドメイン"),
     "skipDstAddress": MessageLookupByLibrary.simpleMessage("スキップする宛先アドレス"),
@@ -1557,7 +1584,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "specialRules": MessageLookupByLibrary.simpleMessage("特殊ルール"),
     "speedStatistics": MessageLookupByLibrary.simpleMessage("速度統計"),
     "speedTest": MessageLookupByLibrary.simpleMessage("速度測定"),
-    "speedTestReading": m107,
+    "speedTestReading": m110,
     "speedTestTrafficNotice": MessageLookupByLibrary.simpleMessage(
       "速度測定ではこのノード経由で約 20–100 MB をダウンロードします。モバイル回線ではデータ通信量にご注意ください。",
     ),
@@ -1654,21 +1681,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportDefaultLabel": MessageLookupByLibrary.simpleMessage(
       "Vessel インポート",
     ),
-    "universalImportDetected": m108,
-    "universalImportDownloadFailed": m109,
+    "universalImportDetected": m111,
+    "universalImportDownloadFailed": m112,
     "universalImportDownloadParse": MessageLookupByLibrary.simpleMessage(
       "ダウンロードして解析",
     ),
     "universalImportExportCancelled": MessageLookupByLibrary.simpleMessage(
       "エクスポートをキャンセルしました。",
     ),
-    "universalImportExportFailed": m110,
-    "universalImportExportSaved": m111,
+    "universalImportExportFailed": m113,
+    "universalImportExportSaved": m114,
     "universalImportExportSingBox": MessageLookupByLibrary.simpleMessage(
       "sing-box 設定をエクスポート",
     ),
-    "universalImportFailed": m112,
-    "universalImportFileReadFailed": m113,
+    "universalImportFailed": m115,
+    "universalImportFileReadFailed": m116,
     "universalImportFromFile": MessageLookupByLibrary.simpleMessage(
       "ファイルからインポート",
     ),
@@ -1698,14 +1725,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportNoNodesToImport": MessageLookupByLibrary.simpleMessage(
       "インポートできるノードがありません。",
     ),
-    "universalImportParseFailed": m114,
+    "universalImportParseFailed": m117,
     "universalImportParseText": MessageLookupByLibrary.simpleMessage("テキストを解析"),
     "universalImportPasteHint": MessageLookupByLibrary.simpleMessage(
       "設定テキストを貼り付け…",
     ),
     "universalImportPickFile": MessageLookupByLibrary.simpleMessage("ファイルを選択"),
     "universalImportPreviewTitle": MessageLookupByLibrary.simpleMessage("解析結果"),
-    "universalImportSkippedSuffix": m115,
+    "universalImportSkippedSuffix": m118,
     "universalImportSubtitle": MessageLookupByLibrary.simpleMessage(
       "Clash / sing-box / 共有リンク / サブスクリプションを一括インポート",
     ),
@@ -1713,8 +1740,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "ルーティングテンプレート",
     ),
     "universalImportTitle": MessageLookupByLibrary.simpleMessage("一括インポート"),
-    "universalImportUnsupportedSuffix": m116,
-    "universalImportUntranslatedSuffix": m117,
+    "universalImportUnsupportedSuffix": m119,
+    "universalImportUntranslatedSuffix": m120,
     "universalImportUrlEmpty": MessageLookupByLibrary.simpleMessage(
       "先にサブスクリプションURLを入力してください。",
     ),
@@ -1728,7 +1755,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("更新"),
     "upload": MessageLookupByLibrary.simpleMessage("アップロード"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m118,
+    "urlTip": m121,
     "useHosts": MessageLookupByLibrary.simpleMessage("Hostsを使用"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("システムのHostsを使用"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("使用済みトラフィック"),
@@ -1744,8 +1771,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnIpv6": MessageLookupByLibrary.simpleMessage("VPN IPv6"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("ホワイトリストモード"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("システムに書き込む"),
-    "yearsAgo": m119,
-    "yearsAgoShort": m120,
+    "yearsAgo": m122,
+    "yearsAgoShort": m123,
     "zhCN": MessageLookupByLibrary.simpleMessage("簡体字中国語"),
   };
 }
