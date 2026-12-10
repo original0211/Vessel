@@ -36,7 +36,11 @@ class Logs extends _$Logs with AutoDisposeNotifierMixin {
     if (!ref.mounted) {
       return;
     }
-    this.value = state.append(value);
+    // Ingestion is the single choke point for app and core lines alike;
+    // masking here keeps page, copy, and export clean by construction.
+    this.value = state.append(
+      value.copyWith(payload: redactLogText(value.payload)),
+    );
   }
 
   Future<bool> exportLogs() async {

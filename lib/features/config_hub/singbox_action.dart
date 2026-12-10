@@ -20,6 +20,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 enum SingBoxState { idle, starting, running, error }
 
+/// Level for a sing-box process line entering the app log buffer.
+LogLevel singBoxLineLevel(String line) {
+  final upper = line.toUpperCase();
+  if (upper.contains('FATAL') || upper.contains('ERROR')) {
+    return LogLevel.error;
+  }
+  if (upper.contains('WARN')) {
+    return LogLevel.warning;
+  }
+  return LogLevel.info;
+}
+
 class SingBoxStatus {
   const SingBoxStatus({
     required this.state,
@@ -140,6 +152,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       return;
     }
     _switching = true;
+    commonPrint.log('core switch requested: target=${target.name}');
     final before = state.value;
     try {
       await _runSwitch(target);
@@ -795,6 +808,10 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         onCrash: (code, tail) {
           unawaited(_handleCrash(code, tail));
         },
+        onLine: (line) => commonPrint.log(
+          'sing-box: $line',
+          logLevel: singBoxLineLevel(line),
+        ),
       );
       final result = await runner.start(
         executable: binary,
@@ -944,6 +961,10 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
   }
 
   Future<void> _handleCrash(int code, List<String> tail) async {
+    commonPrint.log(
+      'sing-box exited unexpectedly: code=$code',
+      logLevel: LogLevel.error,
+    );
     _runner = null;
     _api = null;
     await systemProxyQueue?.apply(

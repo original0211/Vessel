@@ -913,5 +913,6 @@
   "firstRunImportHint": "最初のステップ：購読リンクまたは設定ファイルをインポートしてください。",
   "outboundProbeFailed": "出口プローブに失敗しました",
   "outboundProbeFailedNextStep": "コアは動作中です。プローブ先に到達できない可能性があります。再試行するか、ノードを切り替えてください。",
-  "retryProbe": "プローブを再試行"
+  "retryProbe": "プローブを再試行",
+  "logsRetentionNote": "デフォルトで記録します。最新 {count} 件をメモリに保持し、アプリ再起動で消去されます。一覧とエクスポートでは認証情報がマスクされます。"
 }

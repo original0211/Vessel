@@ -67,6 +67,15 @@ class _CoreContainerState extends ConsumerState<CoreManager>
     });
     // Every Core process starts without a log stream.
     ref.listenManual(coreStatusProvider, (prev, next) {
+      if (prev != next) {
+        commonPrint.log(
+          'mihomo status: ${prev?.name} -> ${next.name}',
+          logLevel:
+              next == CoreStatus.disconnected && prev == CoreStatus.connected
+              ? LogLevel.warning
+              : LogLevel.info,
+        );
+      }
       if (next == CoreStatus.connected && prev != CoreStatus.connected) {
         _syncLogStream();
       }
@@ -175,6 +184,7 @@ class _CoreContainerState extends ConsumerState<CoreManager>
 
   @override
   Future<void> onCrash(String message) async {
+    commonPrint.log('mihomo crash: $message', logLevel: LogLevel.error);
     if (ref.read(coreStatusProvider) != CoreStatus.connected) {
       return;
     }

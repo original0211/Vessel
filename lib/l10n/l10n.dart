@@ -7833,6 +7833,16 @@ class AppLocalizations {
   String get retryProbe {
     return Intl.message('Retry probe', name: 'retryProbe', desc: '', args: []);
   }
+
+  /// `Captured by default. The latest {count} entries are kept in memory and cleared when the app restarts. Credentials are masked in the list and in exports.`
+  String logsRetentionNote(Object count) {
+    return Intl.message(
+      'Captured by default. The latest $count entries are kept in memory and cleared when the app restarts. Credentials are masked in the list and in exports.',
+      name: 'logsRetentionNote',
+      desc: '',
+      args: [count],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

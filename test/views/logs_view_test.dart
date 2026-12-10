@@ -106,6 +106,12 @@ void main() {
     expect(hintFinder(), findsNothing);
   });
 
+  testWidgets('the retention policy is stated on the page', (tester) async {
+    await pumpLogsView(tester);
+    expect(find.textContaining('Captured by default'), findsOneWidget);
+    expect(find.textContaining('5000'), findsOneWidget);
+  });
+
   testWidgets('auto scroll-to-end on new logs keeps the hint hidden', (
     tester,
   ) async {

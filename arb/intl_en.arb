@@ -913,5 +913,6 @@
   "firstRunImportHint": "First step: import a subscription link or a config file.",
   "outboundProbeFailed": "Outbound probe failed",
   "outboundProbeFailedNextStep": "The core is still running; the probe target may be unreachable. Retry the probe, or switch nodes and try again.",
-  "retryProbe": "Retry probe"
+  "retryProbe": "Retry probe",
+  "logsRetentionNote": "Captured by default. The latest {count} entries are kept in memory and cleared when the app restarts. Credentials are masked in the list and in exports."
 }

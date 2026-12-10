@@ -123,6 +123,37 @@ void main() {
     expect(launcher.last?.killCount, 1);
   });
 
+  test('runner forwards process lines to onLine as they arrive', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(server.close);
+    server.listen((request) async {
+      request.response.headers.contentType = ContentType.json;
+      request.response.write(json.encode({'proxies': {}}));
+      await request.response.close();
+    });
+    final launcher = _FakeLauncher();
+    addTearDown(() => launcher.last?.close());
+    final lines = <String>[];
+    final runner = SingBoxRunner(launcher: launcher, onLine: lines.add);
+    final result = await runner.start(
+      executable: 'sing-box',
+      config: const {},
+      configDir: tempDir,
+      apiPort: server.port,
+      secret: 'test-secret',
+    );
+    expect(result.ok, isTrue);
+    launcher.last!._stdoutController.add(
+      utf8.encode('INFO[0000] sing-box started\n'),
+    );
+    launcher.last!._stderrController.add(
+      utf8.encode('ERROR[0001] dial failed\n'),
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(lines, ['INFO[0000] sing-box started', 'ERROR[0001] dial failed']);
+    await runner.stop();
+  });
+
   test('runner writes a native config byte for byte', () async {
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(server.close);

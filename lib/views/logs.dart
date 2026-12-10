@@ -126,58 +126,93 @@ class _LogsViewState extends ConsumerState<LogsView>
           valueListenable: _listController,
           builder: (context, state, _) {
             final logs = state.list;
-            return NullStatusSwitcher(
-              isEmpty: logs.isEmpty,
-              isSearching: state.isSearching,
-              nullStatus: NullStatus(
-                illustration: NullStatusIllustration.logs,
-                label: appLocalizations.nullTip(appLocalizations.logs),
-              ),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: FloatingScrollbar(
-                  controller: _scrollController,
-                  hintBuilder: (fraction) {
-                    final index = (fraction * (logs.length - 1)).round();
-                    return logs[index].dateTime;
-                  },
-                  child: ScrollToEndBox(
-                    onCancelToEnd: () {
-                      _listController.setAutoScrollToEnd(false);
-                    },
-                    onResumeToEnd: () {
-                      _listController.resumeAutoScrollToEnd(
-                        ref.read(logsProvider).list,
-                      );
-                    },
-                    controller: _scrollController,
-                    enable: state.autoScrollToEnd,
-                    child: SuperListView.separated(
-                      physics: _physics,
-                      reverse: true,
-                      shrinkWrap: true,
+            return Stack(
+              children: [
+                NullStatusSwitcher(
+                  isEmpty: logs.isEmpty,
+                  isSearching: state.isSearching,
+                  nullStatus: NullStatus(
+                    illustration: NullStatusIllustration.logs,
+                    label: appLocalizations.nullTip(appLocalizations.logs),
+                  ),
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: FloatingScrollbar(
                       controller: _scrollController,
-                      padding: EdgeInsets.only(
-                        top: context.contentTopPadding,
-                        bottom: 16 + BottomInsetScope.of(context),
-                      ),
-                      itemCount: logs.length,
-                      extentEstimation: recordListExtentEstimation,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: recordListGap),
-                      itemBuilder: (_, index) {
-                        final log = logs[index];
-                        return LogItem(
-                          log: log,
-                          onClick: (value) {
-                            context.commonScaffoldState?.addKeyword(value);
-                          },
-                        );
+                      hintBuilder: (fraction) {
+                        final index = (fraction * (logs.length - 1)).round();
+                        return logs[index].dateTime;
                       },
+                      child: ScrollToEndBox(
+                        onCancelToEnd: () {
+                          _listController.setAutoScrollToEnd(false);
+                        },
+                        onResumeToEnd: () {
+                          _listController.resumeAutoScrollToEnd(
+                            ref.read(logsProvider).list,
+                          );
+                        },
+                        controller: _scrollController,
+                        enable: state.autoScrollToEnd,
+                        child: SuperListView.separated(
+                          physics: _physics,
+                          reverse: true,
+                          shrinkWrap: true,
+                          controller: _scrollController,
+                          padding: EdgeInsets.only(
+                            top: context.contentTopPadding + 52,
+                            bottom: 16 + BottomInsetScope.of(context),
+                          ),
+                          itemCount: logs.length,
+                          extentEstimation: recordListExtentEstimation,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(height: recordListGap),
+                          itemBuilder: (_, index) {
+                            final log = logs[index];
+                            return LogItem(
+                              log: log,
+                              onClick: (value) {
+                                context.commonScaffoldState?.addKeyword(value);
+                              },
+                            );
+                          },
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: context.haraPalette.bg,
+                      border: Border(
+                        top: BorderSide(
+                          color: context.haraPalette.line,
+                          width: HaraSpace.hairline,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        16,
+                        8,
+                        16,
+                        8 + BottomInsetScope.of(context),
+                      ),
+                      child: Text(
+                        appLocalizations.logsRetentionNote(maxLogsLength),
+                        style: HaraText.profileMeta(
+                          context,
+                          context.haraPalette.sub,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             );
           },
         ),

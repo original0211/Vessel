@@ -260,6 +260,29 @@ void main() {
       ]);
     });
 
+    test('Logs.add keeps only the newest entries at the cap', () {
+      container.read(logsProvider.notifier).value = FixedList(3);
+      final notifier = container.read(logsProvider.notifier);
+      for (var i = 0; i < 6; i++) {
+        notifier.add(Log.app('line $i'));
+      }
+      expect(container.read(logsProvider).list.map((log) => log.payload), [
+        'line 3',
+        'line 4',
+        'line 5',
+      ]);
+    });
+
+    test('Logs.add masks credentials at ingestion', () {
+      final notifier = container.read(logsProvider.notifier);
+      notifier.add(
+        Log.app('fetch https://sub.example.com/x?token=abc123 failed'),
+      );
+      final payload = container.read(logsProvider).list.last.payload;
+      expect(payload, isNot(contains('abc123')));
+      expect(payload, contains('<redacted>'));
+    });
+
     test('Requests.addRequest reaches listeners', () {
       container.read(requestsProvider.notifier).value = FixedList(3);
       var notifications = 0;

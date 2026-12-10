@@ -344,6 +344,38 @@ void main() {
         expect(later.events, ['getConfigMap', 'getVersion']);
       });
 
+      test('turns log capture on once for an installed config', () async {
+        final configMap = _createConfigMap();
+        (configMap['appSettingProps']! as Map<String, Object?>)['openLogs'] =
+            false;
+        final store = _FakeMigrationStore(
+          configMap: configMap,
+          version: Migration.currentVersion,
+          upgradeVersion: 4,
+        );
+
+        final config = await Migration(store: store).run();
+
+        expect(config.appSettingProps.openLogs, isTrue);
+        expect(store.savedConfig?.appSettingProps.openLogs, isTrue);
+        expect(store.upgradeVersion, Migration.upgradeVersion);
+      });
+
+      test('keeps log capture off once the upgrade has run', () async {
+        final configMap = _createConfigMap();
+        (configMap['appSettingProps']! as Map<String, Object?>)['openLogs'] =
+            false;
+        final store = _FakeMigrationStore(
+          configMap: configMap,
+          version: Migration.currentVersion,
+        );
+
+        final config = await Migration(store: store).run();
+
+        expect(config.appSettingProps.openLogs, isFalse);
+        expect(store.savedConfig, isNull);
+      });
+
       test('a new install only records it', () async {
         final store = _FakeMigrationStore(
           configMap: null,

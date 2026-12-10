@@ -913,5 +913,6 @@
   "firstRunImportHint": "第一步：导入订阅链接或配置文件。",
   "outboundProbeFailed": "出口探测失败",
   "outboundProbeFailedNextStep": "核心仍在运行，可能是探测目标不可达。重试探测，或切换节点后再试。",
-  "retryProbe": "重试探测"
+  "retryProbe": "重试探测",
+  "logsRetentionNote": "默认捕获。内存中保留最近 {count} 条，应用重启后清空。列表与导出中的凭据均已脱敏。"
 }

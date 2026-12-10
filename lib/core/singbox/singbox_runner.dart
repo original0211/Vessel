@@ -251,12 +251,17 @@ class SingBoxRunner {
     this.readyTimeout = const Duration(seconds: 15),
     this.pollInterval = const Duration(milliseconds: 500),
     this.onCrash,
+    this.onLine,
   });
 
   final ProcessLauncher launcher;
   final Duration readyTimeout;
   final Duration pollInterval;
   final void Function(int exitCode, List<String> tailLines)? onCrash;
+
+  /// Every stdout/stderr line, for the app log buffer. The tail above
+  /// stays the crash-report source; this is the live trace.
+  final void Function(String line)? onLine;
 
   RunningProcess? _process;
   final List<String> _tailLines = [];
@@ -271,6 +276,7 @@ class SingBoxRunner {
     if (trimmed.isEmpty) return;
     _tailLines.add(trimmed);
     if (_tailLines.length > 200) _tailLines.removeAt(0);
+    onLine?.call(trimmed);
   }
 
   /// Starts the binary on [config]; a native config passes

@@ -913,5 +913,6 @@
   "firstRunImportHint": "Première étape : importez un lien d’abonnement ou un fichier de configuration.",
   "outboundProbeFailed": "Échec de la sonde de sortie",
   "outboundProbeFailedNextStep": "Le noyau fonctionne toujours ; la cible de la sonde est peut-être injoignable. Réessayez la sonde ou changez de nœud.",
-  "retryProbe": "Réessayer la sonde"
+  "retryProbe": "Réessayer la sonde",
+  "logsRetentionNote": "Capture activée par défaut. Les {count} dernières entrées sont conservées en mémoire et effacées au redémarrage de l'app. Les identifiants sont masqués dans la liste et les exports."
 }

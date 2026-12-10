@@ -788,6 +788,16 @@ void main() {
     expect(encoded, contains('\n'));
   });
 
+  test('exported logs carry no credentials', () async {
+    final encoded = await encodeLogsTask([
+      Log.app('fetch https://sub.example.com/x?token=abc123 failed'),
+      Log.app('trojan://secretpass@node.example.com:443'),
+    ]);
+    expect(encoded, isNot(contains('abc123')));
+    expect(encoded, isNot(contains('secretpass')));
+    expect(encoded, contains('<redacted>'));
+  });
+
   group('profileCountsTask', () {
     Future<File> writeTemp(String content) async {
       final file = File(

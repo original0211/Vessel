@@ -913,5 +913,6 @@
   "firstRunImportHint": "Primer paso: importa un enlace de suscripción o un archivo de configuración.",
   "outboundProbeFailed": "La sonda de salida falló",
   "outboundProbeFailedNextStep": "El núcleo sigue en marcha; el destino de la sonda puede ser inalcanzable. Reintenta la sonda o cambia de nodo.",
-  "retryProbe": "Reintentar sonda"
+  "retryProbe": "Reintentar sonda",
+  "logsRetentionNote": "Captura activada por defecto. Se conservan las últimas {count} entradas en memoria y se borran al reiniciar la app. Las credenciales se ocultan en la lista y en las exportaciones."
 }

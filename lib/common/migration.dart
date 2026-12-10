@@ -82,13 +82,14 @@ class Migration {
 
   /// One-off setting changes for upgrades, apart from [currentVersion], which
   /// backups carry and an older app refuses when it is newer than its own.
-  static const upgradeVersion = 4;
+  static const upgradeVersion = 5;
 
   static const Map<int, Config Function(Config config)> _upgrades = {
     1: _retireThemeColors,
     2: _keepGlassLook,
     3: _resetPorts,
     4: _renameLegacyTunDevice,
+    5: _captureLogsByDefault,
   };
 
   Future<Config> run() async {
@@ -217,6 +218,14 @@ Config _renameLegacyTunDevice(Config config) {
 }
 
 const _legacyTunDevice = 'KFusion';
+
+// Log capture is on by default so a failure leaves a trace without the
+// user having to reproduce it with logging enabled; the stored false
+// mostly records the old default, not a choice. Turning it off after
+// this upgrade stays off.
+Config _captureLogsByDefault(Config config) => config.copyWith(
+  appSettingProps: config.appSettingProps.copyWith(openLogs: true),
+);
 
 bool _isV0(Map<String, Object?>? configMap) =>
     configMap?['proxiesStyle'] != null;

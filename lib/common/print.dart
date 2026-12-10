@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:kfusion/common/log_redact.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/providers/app.dart';
@@ -26,7 +27,7 @@ class CommonPrint {
   }
 
   void log(String? text, {LogLevel logLevel = LogLevel.info}) {
-    final payload = '[APP] $text';
+    final payload = redactLogText('[APP] $text');
     debugPrint(payload);
     if (!globalState.isAttach) {
       return;

@@ -499,7 +499,7 @@ void main() {
       await tester.tap(logItem);
       await tester.pumpAndSettle();
 
-      expect(container.read(appSettingProvider).openLogs, isTrue);
+      expect(container.read(appSettingProvider).openLogs, isFalse);
       expect(find.byType(GeneralView), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

@@ -231,21 +231,15 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('the log stream follows the openLogs setting', (tester) async {
+  testWidgets('the log stream captures by default and follows the '
+      'openLogs setting', (tester) async {
     final coreInterface = _coreInterface();
     final container = await _pumpCoreManager(tester, coreInterface);
     container.read(coreStatusProvider.notifier).value = CoreStatus.connected;
     await tester.pump();
 
-    verify(() => coreInterface.stopLog()).called(1);
-    verifyNever(() => coreInterface.startLog());
-
-    container
-        .read(appSettingProvider.notifier)
-        .update((state) => state.copyWith(openLogs: true));
-    await tester.pump();
-
     verify(() => coreInterface.startLog()).called(1);
+    verifyNever(() => coreInterface.stopLog());
 
     container
         .read(appSettingProvider.notifier)
@@ -253,6 +247,13 @@ void main() {
     await tester.pump();
 
     verify(() => coreInterface.stopLog()).called(1);
+
+    container
+        .read(appSettingProvider.notifier)
+        .update((state) => state.copyWith(openLogs: true));
+    await tester.pump();
+
+    verify(() => coreInterface.startLog()).called(1);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });

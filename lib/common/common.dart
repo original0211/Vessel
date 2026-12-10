@@ -26,6 +26,7 @@ export 'layout.dart';
 export 'link.dart';
 export 'linux_elevation.dart';
 export 'log_payload.dart';
+export 'log_redact.dart';
 export 'lock.dart';
 export 'mixin.dart';
 export 'network.dart';
