@@ -116,8 +116,7 @@ ConfigCounts? _profileCounts(String path) {
             decoded.containsKey('rules'))) {
       return configCountsOf(decoded);
     }
-  } catch (_) {
-  }
+  } catch (_) {}
   try {
     final decoded = json.decode(content);
     if (decoded is Map<String, Object?> && decoded['outbounds'] is List) {
