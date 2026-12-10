@@ -172,7 +172,7 @@ Future<bool?> showSingBoxImportSummary(BuildContext context, int count) {
   );
 }
 
-/// The named, grouped list in the Hara A reading; no vermilion, because
+/// The named, grouped list in the Hara A reading; no accent, because
 /// a degradation is not a "current" state.
 class SingBoxDegradationsView extends ConsumerWidget {
   const SingBoxDegradationsView({super.key, required this.profile});

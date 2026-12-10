@@ -1,10 +1,5 @@
-// Guards for the Hara A surfaces (spec batches as they land). The scan set
-// grows with each batch; the rules do not soften: radii come only from the
-// A aliases, no shadows or gradients, color literals live only in the
-// token layer, the vermilion is consumed only through HaraDot in the
-// whitelisted files and through the mark's point in disc_motif, the error
-// red is read only from the palette, and the disc mark geometry has
-// exactly one home.
+// Guards for the Hara A surfaces (v3.0): token-layer colors only, retired
+// vermilion unread outside the palette, accent marks "current" only.
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -122,25 +117,47 @@ void main() {
       expect(offenders, isEmpty, reason: offenders.join('\n'));
     });
 
-    test('the vermilion is read only in the token layer and the mark', () {
-      final offenders = <String>[];
+    test('the retired vermilion is read nowhere outside the palette, and '
+        'the accent marks current only', () {
+      final vermilionOffenders = <String>[];
+      final accentOffenders = <String>[];
+      const accentHomes = {'lib/ui/hara.dart', 'lib/ui/disc_motif.dart'};
       for (final file in libFiles()) {
-        if (file.path.endsWith(tokenLayer)) continue;
-        if (file.path.endsWith('lib/ui/disc_motif.dart')) continue;
-        if (file.readAsStringSync().contains('.vermilion')) {
-          offenders.add(file.path);
+        final source = file.readAsStringSync();
+        if (!file.path.endsWith(tokenLayer) &&
+            RegExp(r'\.vermilion(?![A-Za-z])').hasMatch(source)) {
+          vermilionOffenders.add(file.path);
+        }
+        if (!accentHomes.contains(file.path) &&
+            RegExp(r'\.accent(?![A-Za-z])').hasMatch(source)) {
+          accentOffenders.add(file.path);
         }
       }
-      expect(offenders, isEmpty, reason: offenders.join('\n'));
+      expect(
+        vermilionOffenders,
+        isEmpty,
+        reason: vermilionOffenders.join('\n'),
+      );
+      expect(accentOffenders, isEmpty, reason: accentOffenders.join('\n'));
     });
 
-    test('the error red keeps its settled values in both themes', () {
-      expect(HaraPalette.light.error, const Color(0xFFBA1A1A));
-      expect(HaraPalette.dark.error, const Color(0xFFFFB4AB));
+    test('the v3.0 semantic colours keep their settled values', () {
+      expect(HaraPalette.light.accent, const Color(0xFFB5322B));
+      expect(HaraPalette.dark.accent, const Color(0xFFE06A5E));
+      expect(HaraPalette.light.danger, const Color(0xFFB42318));
+      expect(HaraPalette.dark.danger, const Color(0xFFF26D5B));
       expect(
-        HaraPalette.of(Brightness.dark, pureBlack: true).error,
-        const Color(0xFFFFB4AB),
+        HaraPalette.of(Brightness.dark, pureBlack: true).danger,
+        const Color(0xFFF26D5B),
       );
+      expect(HaraPalette.light.borderStrong, const Color(0xFF8A8A84));
+      expect(HaraPalette.dark.borderStrong, const Color(0xFF6E6E66));
+      expect(HaraPalette.light.success, const Color(0xFF1B6B3A));
+      expect(HaraPalette.dark.success, const Color(0xFF4CAF6D));
+      expect(HaraPalette.light.warning, const Color(0xFF8A5A00));
+      expect(HaraPalette.dark.warning, const Color(0xFFD99A2B));
+      expect(HaraPalette.light.info, const Color(0xFF175CD3));
+      expect(HaraPalette.dark.info, const Color(0xFF6AA6FF));
     });
 
     test('the A surfaces read no seeded color scheme', () {
@@ -351,24 +368,28 @@ void main() {
       },
     );
 
-    test('the vermilion keeps its settled values in both themes', () {
+    test('the retired vermilion stays the asset colour in both themes', () {
       expect(HaraPalette.light.vermilion, const Color(0xFF7F0019));
-      expect(HaraPalette.dark.vermilion, const Color(0xFFD95F52));
+      expect(HaraPalette.dark.vermilion, const Color(0xFF7F0019));
       expect(
         HaraPalette.of(Brightness.dark, pureBlack: true).vermilion,
-        const Color(0xFFD95F52),
+        const Color(0xFF7F0019),
       );
     });
 
-    // The v2.8 dark ladder, frozen 2026-12-01: field plus surface level.
-    test('the dark palette carries the frozen v2.8 values', () {
+    test('the palette carries the generated v3.0 values', () {
+      expect(HaraPalette.light.bg, const Color(0xFFFAFAF7));
+      expect(HaraPalette.light.surface, const Color(0xFFFFFFFF));
+      expect(HaraPalette.light.ink, const Color(0xFF1A1A1A));
+      expect(HaraPalette.light.sub, const Color(0xFF595954));
+      expect(HaraPalette.light.dim, const Color(0xFFA8A8A8));
+      expect(HaraPalette.light.line, const Color(0xFFE6E6E2));
       expect(HaraPalette.dark.bg, const Color(0xFF131311));
       expect(HaraPalette.dark.surface, const Color(0xFF1C1C19));
       expect(HaraPalette.dark.ink, const Color(0xFFECECE6));
       expect(HaraPalette.dark.sub, const Color(0xFFA9A9A1));
-      expect(HaraPalette.dark.dim, const Color(0xFFA9A9A1));
+      expect(HaraPalette.dark.dim, const Color(0xFF75756E));
       expect(HaraPalette.dark.line, const Color(0xFF2C2C28));
-      expect(HaraPalette.light.surface, HaraPalette.light.bg);
       final black = HaraPalette.of(Brightness.dark, pureBlack: true);
       expect(black.bg, const Color(0xFF000000));
       expect(black.line, const Color(0xFF1C1C1C));
@@ -405,7 +426,7 @@ void main() {
       expect(table, contains('context.haraPalette'));
       expect(table.contains('raisedSurfaceLevel'), isFalse);
       final chips = read('lib/widgets/chip_title.dart');
-      expect(chips, contains('palette.error'));
+      expect(chips, contains('palette.danger'));
       expect(chips, contains('palette.surface'));
       expect(chips.contains('raisedSurfaceLevel'), isFalse);
     });

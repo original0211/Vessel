@@ -118,7 +118,7 @@ void main() {
           matching: find.byType(Text),
         ),
       );
-      expect(text.style?.color, context.haraPalette.error);
+      expect(text.style?.color, context.haraPalette.danger);
     });
 
     testWidgets('widthOf matches the rendered chip width', (tester) async {

@@ -198,7 +198,7 @@ void main() {
       find.text('mihomo 启动失败，已恢复使用 sing-box。请稍后重试。'),
     );
     final context = tester.element(find.text('核心切换'));
-    expect(text.style?.color, context.haraPalette.error);
+    expect(text.style?.color, context.haraPalette.danger);
     expectAllInsideCard(tester);
   });
 

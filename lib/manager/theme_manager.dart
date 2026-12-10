@@ -104,7 +104,7 @@ ThemeData watchAppTheme(WidgetRef ref, Brightness brightness) {
         return Colors.transparent;
       }),
       checkColor: WidgetStateProperty.all(palette.bg),
-      side: BorderSide(color: palette.sub, width: HaraSpace.hairline),
+      side: BorderSide(color: palette.borderStrong, width: HaraSpace.hairline),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(

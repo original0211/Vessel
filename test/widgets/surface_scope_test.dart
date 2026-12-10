@@ -217,16 +217,19 @@ void main() {
       extensions: [HaraTheme(palette)],
     ).withAppSurfaces;
 
-    test('is white under the light palette, scaffold and sheets alike', () {
-      final theme = themed(HaraPalette.light, Brightness.light);
-      expect(theme.fieldColor, const Color(0xFFFFFFFF));
-      expect(theme.scaffoldBackgroundColor, const Color(0xFFFFFFFF));
-      expect(theme.bottomSheetTheme.backgroundColor, const Color(0xFFFFFFFF));
-      expect(
-        theme.bottomSheetTheme.modalBackgroundColor,
-        const Color(0xFFFFFFFF),
-      );
-    });
+    test(
+      'is the paper field under the light palette, scaffold and sheets alike',
+      () {
+        final theme = themed(HaraPalette.light, Brightness.light);
+        expect(theme.fieldColor, const Color(0xFFFAFAF7));
+        expect(theme.scaffoldBackgroundColor, const Color(0xFFFAFAF7));
+        expect(theme.bottomSheetTheme.backgroundColor, const Color(0xFFFAFAF7));
+        expect(
+          theme.bottomSheetTheme.modalBackgroundColor,
+          const Color(0xFFFAFAF7),
+        );
+      },
+    );
 
     test('is the dark ground under the dark palette', () {
       final theme = themed(HaraPalette.dark, Brightness.dark);
@@ -255,7 +258,7 @@ void main() {
       final light = ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.grey),
       ).withAppSurfaces;
-      expect(light.fieldColor, const Color(0xFFFFFFFF));
+      expect(light.fieldColor, const Color(0xFFFAFAF7));
     });
   });
 }

@@ -18,7 +18,7 @@ class ExpireChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.haraPalette;
     final expired = expire.isBeforeNow;
-    final foreground = expired ? palette.error : palette.sub;
+    final foreground = expired ? palette.danger : palette.sub;
     return Tooltip(
       message: context.appLocalizations.expireTime,
       child: DecoratedBox(

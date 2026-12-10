@@ -78,7 +78,7 @@ void main() {
     expect(ray.dy, isPositive);
   });
 
-  testWidgets('a lit ring paints the vermilion point, light field', (
+  testWidgets('a lit ring paints the accent point, light field', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(400, 400);
@@ -98,7 +98,7 @@ void main() {
     );
     final data = await _capture(tester);
     final (x, y) = _dotSite();
-    expect(_near(_pixel(data, x, y), HaraPalette.light.vermilion), isTrue);
+    expect(_near(_pixel(data, x, y), HaraPalette.light.accent), isTrue);
     // The ring itself keeps the caller's colour at its top point; the
     // hairline stroke anti-aliases against the field, hence the slack.
     expect(
@@ -125,15 +125,13 @@ void main() {
     final data = await _capture(tester);
     final (x, y) = _dotSite();
     final site = _pixel(data, x, y);
-    expect(_near(site, HaraPalette.light.vermilion), isFalse);
+    expect(_near(site, HaraPalette.light.accent), isFalse);
     // The point sits on the ring's mid-line, so the bare ring line is
     // what crosses the site when nothing is lit.
     expect(_near(site, HaraPalette.light.ink, tolerance: 26), isTrue);
   });
 
-  testWidgets('a lit ring paints the dark-field vermilion point', (
-    tester,
-  ) async {
+  testWidgets('a lit ring paints the dark-field accent point', (tester) async {
     tester.view.physicalSize = const Size(400, 400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -151,7 +149,7 @@ void main() {
     );
     final data = await _capture(tester);
     final (x, y) = _dotSite();
-    expect(_near(_pixel(data, x, y), HaraPalette.dark.vermilion), isTrue);
+    expect(_near(_pixel(data, x, y), HaraPalette.dark.accent), isTrue);
   });
 
   testWidgets('the flat decoration renders the ring with no point', (
@@ -171,6 +169,6 @@ void main() {
     expect(ring.lit, isFalse);
     final data = await _capture(tester);
     final (x, y) = _dotSite();
-    expect(_near(_pixel(data, x, y), HaraPalette.light.vermilion), isFalse);
+    expect(_near(_pixel(data, x, y), HaraPalette.light.accent), isFalse);
   });
 }

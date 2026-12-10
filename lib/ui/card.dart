@@ -156,7 +156,7 @@ class CommonCard extends StatelessWidget {
           : context.colorScheme.cabinRimSide;
     }
     final side = focusRingSide(context.haraPalette.ink);
-    return isError ? side.copyWith(color: context.haraPalette.error) : side;
+    return isError ? side.copyWith(color: context.haraPalette.danger) : side;
   }
 
   bool get _filled => isSelected && fillsSelection;

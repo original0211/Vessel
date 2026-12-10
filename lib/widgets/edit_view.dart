@@ -271,7 +271,17 @@ class _ListEditViewState extends EditViewState<ListEditView, String> {
   @override
   Widget? buildSubtitle(String entry) {
     if (widget.itemValidator?.call(entry) case final error?) {
-      return Text(error, style: TextStyle(color: context.haraPalette.error));
+      final danger = context.haraPalette.danger;
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GlyphIcon(AppGlyphs.error, size: 14, color: danger),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(error, style: TextStyle(color: danger)),
+          ),
+        ],
+      );
     }
     return null;
   }

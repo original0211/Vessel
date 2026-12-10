@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:kfusion/features/form/form.dart';
 import 'package:kfusion/providers/providers.dart';
 import 'package:kfusion/state.dart';
+import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/views/profiles/universal_import.dart';
 import 'package:kfusion/widgets/widgets.dart';
 
@@ -51,7 +52,7 @@ void main() {
       final context = tester.element(find.byType(ExpireChip));
       final colors = chipColors(tester);
       expect(colors.background, context.haraPalette.surface);
-      expect(colors.foreground, context.haraPalette.error);
+      expect(colors.foreground, context.haraPalette.danger);
     });
   });
 
@@ -114,10 +115,10 @@ void main() {
         );
       }
       final confirm = tester.widget<Text>(find.text('确认导入'));
-      expect(confirm.style?.color, const Color(0xFFB4B4B0));
+      expect(confirm.style?.color, const Color(0xFFA8A8A8));
     });
 
-    testWidgets('unparsable text surfaces an error as red text', (
+    testWidgets('unparsable text surfaces an error as danger text with icon', (
       tester,
     ) async {
       await pumpView(tester);
@@ -131,7 +132,13 @@ void main() {
       expect(find.byType(ErrorBanner), findsNothing);
       final context = tester.element(find.byType(UniversalImportView));
       final errorText = tester.widget<Text>(find.textContaining('未解析出任何节点'));
-      expect(errorText.style?.color, context.haraPalette.error);
+      expect(errorText.style?.color, context.haraPalette.danger);
+      expect(
+        tester
+            .widgetList<GlyphIcon>(find.byType(GlyphIcon))
+            .any((icon) => icon.color == context.haraPalette.danger),
+        isTrue,
+      );
     });
 
     testWidgets('a parsed paste reports its nodes and enables confirm', (
@@ -176,7 +183,7 @@ void main() {
         expect(decoration.color, isNull);
         final border = decoration.border! as Border;
         expect(border.top.width, 0.7);
-        expect(border.top.color, const Color(0xFFE9E9E6));
+        expect(border.top.color, const Color(0xFFE6E6E2));
       }
       await tester.enterText(
         find.byType(TextField).at(1),

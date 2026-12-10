@@ -236,7 +236,7 @@ void main() {
     );
     expect(
       button.style?.foregroundColor?.resolve(<WidgetState>{}),
-      palette.error,
+      palette.danger,
       reason: 'the pending state is error-red text, never a tinted fill',
     );
   });

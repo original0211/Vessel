@@ -205,7 +205,7 @@ class _OnDemandViewState extends ConsumerState<OnDemandView>
         child: FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: palette.bg,
-            foregroundColor: authorized ? palette.ink : palette.error,
+            foregroundColor: authorized ? palette.ink : palette.danger,
             padding: const EdgeInsets.symmetric(
               horizontal: _authorizeButtonPadding,
             ),

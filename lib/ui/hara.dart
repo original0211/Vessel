@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Hara A ("white") palette: one field per brightness, hierarchy carried by
-/// type, hairlines and space. The dark ladder carries one surface step,
-/// the step floats stand on; in light that step is the field itself.
+/// GENERATED from tokens.source.json (design system v3.0.0 values) by
+/// generate.py in ~/workspace/design-tokens -- GENERATED, do not edit by hand.
 class HaraPalette {
   const HaraPalette({
     required this.bg,
@@ -11,8 +10,13 @@ class HaraPalette {
     required this.sub,
     required this.dim,
     required this.line,
+    required this.borderStrong,
+    required this.accent,
+    required this.danger,
+    required this.success,
+    required this.warning,
+    required this.info,
     required this.vermilion,
-    required this.error,
   });
 
   // The one literal allowed outside a palette instance: fully clear, for
@@ -27,39 +31,47 @@ class HaraPalette {
   final Color dim;
   final Color line;
 
-  /// Marks "current / connected" only; at most one dot per screen, consumed
-  /// solely through [HaraDot] and the brand mark's point in disc_motif.
+  final Color borderStrong;
+
+  final Color accent;
+  final Color danger;
+  final Color success;
+  final Color warning;
+  final Color info;
+
+  /// Retired product-mark colour (#7F0019), asset-only. Do not use in UI.
   final Color vermilion;
 
-  /// The settled error red (spec D3): the one semantic colour the A
-  /// language keeps, for error and destructive words and glyphs only,
-  /// never a fill. Its values are the fixed error palette the seeded
-  /// scheme already renders, pinned here so the A surfaces read no scheme.
-  final Color error;
-
   static const light = HaraPalette(
-    bg: Color(0xFFFFFFFF),
+    bg: Color(0xFFFAFAF7),
     surface: Color(0xFFFFFFFF),
     ink: Color(0xFF1A1A1A),
-    sub: Color(0xFF6F6F6F),
-    dim: Color(0xFFB4B4B0),
-    line: Color(0xFFE9E9E6),
+    sub: Color(0xFF595954),
+    dim: Color(0xFFA8A8A8),
+    line: Color(0xFFE6E6E2),
+    borderStrong: Color(0xFF8A8A84),
+    accent: Color(0xFFB5322B),
+    danger: Color(0xFFB42318),
+    success: Color(0xFF1B6B3A),
+    warning: Color(0xFF8A5A00),
+    info: Color(0xFF175CD3),
     vermilion: Color(0xFF7F0019),
-    error: Color(0xFFBA1A1A),
   );
 
-  // The v2.8 dark ladder, frozen 2026-12-01. Dim folds into the secondary
-  // tier: the ladder freezes one secondary value, and the old dim sat at
-  // 2.54:1 on the field, below any readable tier.
   static const dark = HaraPalette(
     bg: Color(0xFF131311),
     surface: Color(0xFF1C1C19),
     ink: Color(0xFFECECE6),
     sub: Color(0xFFA9A9A1),
-    dim: Color(0xFFA9A9A1),
+    dim: Color(0xFF75756E),
     line: Color(0xFF2C2C28),
-    vermilion: Color(0xFFD95F52),
-    error: Color(0xFFFFB4AB),
+    borderStrong: Color(0xFF6E6E66),
+    accent: Color(0xFFE06A5E),
+    danger: Color(0xFFF26D5B),
+    success: Color(0xFF4CAF6D),
+    warning: Color(0xFFD99A2B),
+    info: Color(0xFF6AA6FF),
+    vermilion: Color(0xFF7F0019),
   );
 
   factory HaraPalette.of(Brightness brightness, {bool pureBlack = false}) {
@@ -79,8 +91,13 @@ class HaraPalette {
       sub: sub,
       dim: dim,
       line: line ?? this.line,
+      borderStrong: borderStrong,
+      accent: accent,
+      danger: danger,
+      success: success,
+      warning: warning,
+      info: info,
       vermilion: vermilion,
-      error: error,
     );
   }
 
@@ -93,13 +110,31 @@ class HaraPalette {
         other.sub == sub &&
         other.dim == dim &&
         other.line == line &&
-        other.vermilion == vermilion &&
-        other.error == error;
+        other.borderStrong == borderStrong &&
+        other.accent == accent &&
+        other.danger == danger &&
+        other.success == success &&
+        other.warning == warning &&
+        other.info == info &&
+        other.vermilion == vermilion;
   }
 
   @override
-  int get hashCode =>
-      Object.hash(bg, surface, ink, sub, dim, line, vermilion, error);
+  int get hashCode => Object.hash(
+    bg,
+    surface,
+    ink,
+    sub,
+    dim,
+    line,
+    borderStrong,
+    accent,
+    danger,
+    success,
+    warning,
+    info,
+    vermilion,
+  );
 }
 
 /// Carries the [HaraPalette] on the theme so migrated surfaces read one
@@ -127,6 +162,8 @@ extension HaraPaletteContext on BuildContext {
         HaraPalette.of(Theme.of(this).brightness);
   }
 }
+
+// GENERATED palette block ends here; everything below is hand-written.
 
 /// The A type scale. Sizes, weights and tracking are the settled values of
 /// the design spec; nothing here falls back to a second reading.
@@ -370,8 +407,7 @@ class HaraHairline extends StatelessWidget {
   }
 }
 
-/// The vermilion dot. Its size is one of the two settled diameters; the
-/// whitelist test pins which surfaces may instantiate it.
+/// The accent dot marking "current"; the whitelist test pins its homes.
 class HaraDot extends StatelessWidget {
   const HaraDot({super.key, required this.size});
 
@@ -383,14 +419,13 @@ class HaraDot extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: context.haraPalette.vermilion,
+        color: context.haraPalette.accent,
         shape: BoxShape.circle,
       ),
     );
   }
 }
 
-/// The A switch (spec D5): an ink dot and the state word, never vermilion.
 class HaraToggleMark extends StatelessWidget {
   const HaraToggleMark({super.key, required this.value, required this.word});
 

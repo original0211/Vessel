@@ -372,7 +372,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
                 overflow: TextOverflow.ellipsis,
                 style: hintStyle.copyWith(
                   color: invalid
-                      ? context.haraPalette.error
+                      ? context.haraPalette.danger
                       : context.haraPalette.sub,
                 ),
               ),

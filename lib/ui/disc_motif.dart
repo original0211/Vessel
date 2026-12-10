@@ -58,7 +58,7 @@ class DiscRingMotif extends StatelessWidget {
       painter: _DiscRingPainter(
         color,
         strokeWidth,
-        lit ? context.haraPalette.vermilion : null,
+        lit ? context.haraPalette.accent : null,
       ),
     );
   }

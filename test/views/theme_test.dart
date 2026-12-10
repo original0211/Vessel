@@ -189,12 +189,12 @@ void main() {
     ) async {
       await pumpThemeView(tester);
 
-      expectField(thumbs().at(1), const Color(0xFFFFFFFF));
+      expectField(thumbs().at(1), const Color(0xFFFAFAF7));
       expectField(thumbs().at(2), const Color(0xFF131311));
 
       final auto = paintsOf(thumbs().at(0));
       expect(auto, findsNWidgets(3));
-      expect(auto.at(0), paints..rect(color: const Color(0xFFFFFFFF)));
+      expect(auto.at(0), paints..rect(color: const Color(0xFFFAFAF7)));
       expect(auto.at(1), paints..rect(color: const Color(0xFF131311)));
     });
 
@@ -280,7 +280,7 @@ void main() {
       expect(checks, findsWidgets);
       for (final check in tester.widgetList<SelectionCheck>(checks)) {
         expect(check.color, palette.ink);
-        expect(check.color, isNot(palette.vermilion));
+        expect(check.color, isNot(palette.accent));
       }
     });
   });

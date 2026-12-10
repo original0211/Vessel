@@ -235,9 +235,7 @@ void main() {
     expect(box.color, const Color(0xFF123456));
   });
 
-  testWidgets('the dot is a vermilion circle of the given size', (
-    tester,
-  ) async {
+  testWidgets('the dot is an accent circle of the given size', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         theme: ThemeData(brightness: Brightness.dark),
@@ -247,7 +245,7 @@ void main() {
     expect(tester.getSize(find.byType(HaraDot)), const Size(7, 7));
     final container = tester.widget<Container>(find.byType(Container));
     final decoration = container.decoration as BoxDecoration;
-    expect(decoration.color, HaraPalette.dark.vermilion);
+    expect(decoration.color, HaraPalette.dark.accent);
     expect(decoration.shape, BoxShape.circle);
   });
 

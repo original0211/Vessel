@@ -8,6 +8,7 @@ import 'package:kfusion/features/config_hub/config_hub.dart';
 import 'package:kfusion/l10n/l10n.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/providers/providers.dart';
+import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -357,7 +358,19 @@ class CoreSwitchCard extends StatelessWidget {
         ),
         if (error != null) ...[
           const SizedBox(height: 6),
-          Text(error, style: HaraText.profileMeta(context, palette.error)),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GlyphIcon(AppGlyphs.error, size: 14, color: palette.danger),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  error,
+                  style: HaraText.profileMeta(context, palette.danger),
+                ),
+              ),
+            ],
+          ),
         ],
         const SizedBox(height: 8),
         if (downloading)
@@ -454,12 +467,23 @@ class CoreSwitchCard extends StatelessWidget {
           style: HaraText.nodeName(context, palette.ink, current: true),
         ),
         const SizedBox(height: 2),
-        Text(
-          statusText,
-          style: HaraText.statusNode(
-            context,
-            statusIsFailure ? palette.error : palette.sub,
-          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (statusIsFailure) ...[
+              GlyphIcon(AppGlyphs.error, size: 15, color: palette.danger),
+              const SizedBox(width: 6),
+            ],
+            Expanded(
+              child: Text(
+                statusText,
+                style: HaraText.statusNode(
+                  context,
+                  statusIsFailure ? palette.danger : palette.sub,
+                ),
+              ),
+            ),
+          ],
         ),
         if (statusIsFailure && failureDetail.isNotEmpty) ...[
           const SizedBox(height: 2),
@@ -696,7 +720,7 @@ List<Widget> startupSettingItems() {
 
 /// The reset row at the foot of the general page, in the open-row voice:
 /// the tap only opens the confirmation, and the reset runs solely from
-/// the confirmation's destructive word, in the palette error red.
+/// the confirmation's destructive word, in the palette danger red.
 class ResetSettingsItem extends ConsumerWidget {
   const ResetSettingsItem({super.key});
 
@@ -716,7 +740,7 @@ class ResetSettingsItem extends ConsumerWidget {
               child: Text(appLocalizations.cancel),
             ),
             TextButton(
-              style: TextButton.styleFrom(foregroundColor: palette.error),
+              style: TextButton.styleFrom(foregroundColor: palette.danger),
               onPressed: () => Navigator.of(context).pop(true),
               child: Text(appLocalizations.restoreDefaults),
             ),

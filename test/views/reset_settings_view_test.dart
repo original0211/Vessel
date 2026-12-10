@@ -111,7 +111,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the confirm word takes the error red and confirming '
+  testWidgets('the confirm word takes the danger red and confirming '
       'restores the defaults', (tester) async {
     final container = await pumpGeneral(tester);
     dirtyAppSettings(container);
@@ -124,7 +124,7 @@ void main() {
     );
     expect(
       confirm.style?.foregroundColor?.resolve(const {}),
-      const Color(0xFFBA1A1A),
+      const Color(0xFFB42318),
     );
     await tester.tap(find.text(l10n.restoreDefaults));
     await tester.pumpAndSettle();

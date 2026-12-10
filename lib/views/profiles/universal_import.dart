@@ -254,9 +254,18 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
               ),
               if (_error != null) ...[
                 const SizedBox(height: 16),
-                Text(
-                  _error!,
-                  style: HaraText.statusNode(context, palette.error),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GlyphIcon(AppGlyphs.error, size: 16, color: palette.danger),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _error!,
+                        style: HaraText.statusNode(context, palette.danger),
+                      ),
+                    ),
+                  ],
                 ),
               ],
               const SizedBox(height: HaraSpace.groupGap),

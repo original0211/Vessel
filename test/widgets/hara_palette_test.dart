@@ -19,7 +19,8 @@ void main() {
     expect(black.sub, HaraPalette.dark.sub);
     expect(black.dim, HaraPalette.dark.dim);
     expect(black.vermilion, HaraPalette.dark.vermilion);
-    expect(black.error, HaraPalette.dark.error);
+    expect(black.danger, HaraPalette.dark.danger);
+    expect(black.accent, HaraPalette.dark.accent);
     expect(black, isNot(HaraPalette.dark));
   });
 
@@ -35,7 +36,8 @@ void main() {
     expect(changed.sub, HaraPalette.light.sub);
     expect(changed.dim, HaraPalette.light.dim);
     expect(changed.vermilion, HaraPalette.light.vermilion);
-    expect(changed.error, HaraPalette.light.error);
+    expect(changed.danger, HaraPalette.light.danger);
+    expect(changed.accent, HaraPalette.light.accent);
     expect(HaraPalette.light.copyWith(), HaraPalette.light);
   });
 
@@ -48,8 +50,13 @@ void main() {
       sub: base.sub,
       dim: base.dim,
       line: base.line,
+      borderStrong: base.borderStrong,
+      accent: base.accent,
+      danger: base.danger,
+      success: base.success,
+      warning: base.warning,
+      info: base.info,
       vermilion: base.vermilion,
-      error: base.error,
     );
     expect(rebuilt, base);
     expect(rebuilt.hashCode, base.hashCode);
@@ -62,8 +69,13 @@ void main() {
       Color? sub,
       Color? dim,
       Color? line,
+      Color? borderStrong,
+      Color? accent,
+      Color? danger,
+      Color? success,
+      Color? warning,
+      Color? info,
       Color? vermilion,
-      Color? error,
     }) => HaraPalette(
       bg: bg ?? base.bg,
       surface: surface ?? base.surface,
@@ -71,8 +83,13 @@ void main() {
       sub: sub ?? base.sub,
       dim: dim ?? base.dim,
       line: line ?? base.line,
+      borderStrong: borderStrong ?? base.borderStrong,
+      accent: accent ?? base.accent,
+      danger: danger ?? base.danger,
+      success: success ?? base.success,
+      warning: warning ?? base.warning,
+      info: info ?? base.info,
       vermilion: vermilion ?? base.vermilion,
-      error: error ?? base.error,
     );
     for (final changed in [
       variant(bg: off),
@@ -81,8 +98,13 @@ void main() {
       variant(sub: off),
       variant(dim: off),
       variant(line: off),
+      variant(borderStrong: off),
+      variant(accent: off),
+      variant(danger: off),
+      variant(success: off),
+      variant(warning: off),
+      variant(info: off),
       variant(vermilion: off),
-      variant(error: off),
     ]) {
       expect(changed, isNot(base));
     }

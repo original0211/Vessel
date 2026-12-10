@@ -114,7 +114,7 @@ void main() {
         .widget<FloatingHeader>(find.byType(FloatingHeader))
         .backgroundColor;
 
-    expect(band(), const Color(0xFFFFFFFF));
+    expect(band(), const Color(0xFFFAFAF7));
 
     mode.value = ThemeMode.dark;
     await tester.pumpAndSettle();
