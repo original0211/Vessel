@@ -11,6 +11,25 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kfusion/widgets/hara_rows.dart';
 
+/// The overwrite warning a restore must pass before it writes.
+Future<bool> confirmRestoreOverwrite(
+  BuildContext context,
+  RestoreOption option,
+) async {
+  final appLocalizations = context.appLocalizations;
+  final confirmed = await dialogs.showMessage(
+    title: appLocalizations.restore,
+    message: TextSpan(
+      text: option == RestoreOption.onlyProfiles
+          ? appLocalizations.restoreOverwriteProfilesTip
+          : appLocalizations.restoreOverwriteAllTip,
+    ),
+    destructive: true,
+    confirmText: appLocalizations.restore,
+  );
+  return confirmed == true;
+}
+
 class BackupAndRestore extends ConsumerStatefulWidget {
   const BackupAndRestore({super.key});
 
@@ -50,13 +69,18 @@ class _BackupAndRestoreState extends ConsumerState<BackupAndRestore>
 
   Future<void> _restore(RestoreOption option, BackupFetch fetch) async {
     final appLocalizations = context.appLocalizations;
-    final report = await globalState.loadingRun<RestoreConversionReport?>(
-      () => ref.read(backupActionProvider.notifier).restore(option, fetch),
-      tag: LoadingTag.backup_restore,
-      title: appLocalizations.restore,
-    );
-    if (report == null) return;
-    final message = StringBuffer(appLocalizations.restoreSuccess);
+    if (!await confirmRestoreOverwrite(context, option) || !mounted) return;
+    final result = await globalState
+        .loadingRun<({RestoreConversionReport report, String snapshotPath})?>(
+          () => ref.read(backupActionProvider.notifier).restore(option, fetch),
+          tag: LoadingTag.backup_restore,
+          title: appLocalizations.restore,
+        );
+    if (result == null) return;
+    final report = result.report;
+    final message = StringBuffer(appLocalizations.restoreSuccess)
+      ..writeln()
+      ..write(appLocalizations.restoreSnapshotSaved(result.snapshotPath));
     if (report.converted > 0) {
       message
         ..writeln()

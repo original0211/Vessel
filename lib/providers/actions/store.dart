@@ -7,7 +7,8 @@ class StoreAction extends _$StoreAction {
   @override
   void build() {}
 
-  Future<void> shakingStore() async {
+  /// Prunes orphaned cache files and returns how many were removed.
+  Future<int> shakingStore() async {
     // The lists leave out rows they cannot read, whose files must survive, and
     // the tables may not hold an optimistic write yet.
     final profileIds = {
@@ -22,6 +23,7 @@ class StoreAction extends _$StoreAction {
       providerFileNames: providerFileNames,
     ));
     await Future.wait(pathsToDelete.map(safeDeletePath));
+    return pathsToDelete.length;
   }
 
   void savePreferencesDebounce() {

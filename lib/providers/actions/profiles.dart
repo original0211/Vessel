@@ -19,18 +19,74 @@ class ProfilesAction extends _$ProfilesAction {
     }
   }
 
+  /// Deletes a profile and offers an undo for as long as the notice stays
+  /// up (the action-message floor). The snapshot is memory-only: once the
+  /// notice expires, the deletion is final.
   Future<void> deleteProfile(int id) async {
+    final profiles = ref.read(profilesProvider);
+    final index = profiles.indexWhere((e) => e.id == id);
+    final profile = index == -1 ? null : profiles[index];
+    final wasCurrent = ref.read(currentProfileIdProvider) == id;
+    final wasRunning = ref.read(isStartProvider);
+    Uint8List? fileBytes;
+    if (profile != null) {
+      final file = File(await appPath.getProfilePath(id.toString()));
+      if (await file.exists()) {
+        fileBytes = await file.readAsBytes();
+      }
+    }
     await ref.read(profilesProvider.notifier).del(id);
     await clearEffect(id);
-    final currentProfileId = ref.read(currentProfileIdProvider);
-    if (currentProfileId == id) {
-      final profiles = ref.read(profilesProvider);
-      if (profiles.isNotEmpty) {
-        final updateId = profiles.first.id;
-        ref.read(currentProfileIdProvider.notifier).value = updateId;
+    if (wasCurrent) {
+      final remaining = ref.read(profilesProvider);
+      if (remaining.isNotEmpty) {
+        ref.read(currentProfileIdProvider.notifier).value = remaining.first.id;
       } else {
         ref.read(currentProfileIdProvider.notifier).value = null;
         unawaited(ref.read(setupActionProvider.notifier).setRunning(false));
+      }
+    }
+    if (profile == null) {
+      return;
+    }
+    final appLocalizations = currentAppLocalizations;
+    dialogs.showNotifier(
+      appLocalizations.profileDeleted(profile.realLabel),
+      actionState: MessageActionState(
+        actionText: appLocalizations.undo,
+        action: () {
+          unawaited(
+            _undoDeleteProfile(
+              profile,
+              index,
+              fileBytes,
+              wasCurrent: wasCurrent,
+              wasRunning: wasRunning,
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _undoDeleteProfile(
+    Profile profile,
+    int index,
+    Uint8List? fileBytes, {
+    required bool wasCurrent,
+    required bool wasRunning,
+  }) async {
+    if (fileBytes != null) {
+      final file = File(await appPath.getProfilePath(profile.id.toString()));
+      await file.create(recursive: true);
+      await file.safeWriteAsBytes(fileBytes);
+    }
+    await ref.read(profilesProvider.notifier).restore(profile, index);
+    unawaited(refreshSingBoxDegradations(ref, profile.id));
+    if (wasCurrent) {
+      ref.read(currentProfileIdProvider.notifier).value = profile.id;
+      if (wasRunning && !ref.read(isStartProvider)) {
+        unawaited(ref.read(setupActionProvider.notifier).setRunning(true));
       }
     }
   }

@@ -160,6 +160,11 @@ void main() {
 
     await tester.tap(find.byGlyph(AppGlyphs.delete));
     await tester.pumpAndSettle();
+    expect(find.text('Delete 1 excluded SSIDs?'), findsOneWidget);
+    expect(container.read(excludeSSIDsProvider), ['Home', 'Office']);
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
 
     expect(container.read(excludeSSIDsProvider), ['Office']);
     expect(find.text('Home'), findsNothing);
@@ -168,6 +173,22 @@ void main() {
       findsOneWidget,
       reason: 'selection was cleared',
     );
+  });
+
+  testWidgets('cancelling the delete confirmation keeps every SSID', (
+    tester,
+  ) async {
+    await pumpView(tester, ssids: ['Home', 'Office']);
+    await tester.tap(find.byType(CommonCheckBox).first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byGlyph(AppGlyphs.delete));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(container.read(excludeSSIDsProvider), ['Home', 'Office']);
+    expect(find.text('Home'), findsOneWidget);
   });
 
   testWidgets('the location prerequisite reflects a denied permission', (

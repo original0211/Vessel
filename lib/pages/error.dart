@@ -100,6 +100,7 @@ class _InitErrorScreenState extends State<InitErrorScreen> {
         builder: (context) {
           return CommonDialog(
             title: appLocalizations.clearData,
+            destructive: true,
             actions: [
               TextButton(
                 onPressed: () {

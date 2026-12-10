@@ -17,7 +17,11 @@ class BackupAction extends _$BackupAction {
     });
   }
 
-  Future<RestoreConversionReport?> restore(
+  /// Restores a backup over the current data. A snapshot archive of the
+  /// current data is written first and its path returned with the report,
+  /// so the overwrite the user confirmed can be rolled back; if the
+  /// snapshot cannot be taken, the restore does not run.
+  Future<({RestoreConversionReport report, String snapshotPath})?> restore(
     RestoreOption option,
     BackupFetch fetch,
   ) {
@@ -40,7 +44,17 @@ class BackupAction extends _$BackupAction {
             currentAppLocalizations.backupFromNewerVersion,
         });
       }
-      return applyRestore(data, option, stagingDirPath: stagingDirPath);
+      final snapshotPath = join(
+        await appPath.homeDirPath,
+        'pre-restore-backup.zip',
+      );
+      await File(await _createArchive(workDir)).safeCopy(snapshotPath);
+      final report = await applyRestore(
+        data,
+        option,
+        stagingDirPath: stagingDirPath,
+      );
+      return (report: report, snapshotPath: snapshotPath);
     });
   }
 

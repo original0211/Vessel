@@ -1,4 +1,5 @@
 import 'package:kfusion/ui/color.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_color_utilities/material_color_utilities.dart'
     show Hct;
@@ -54,14 +55,16 @@ void main() {
       expect(dark.alertScrim, dark.scrim.withValues(alpha: 0.48));
     });
 
-    test('destructive is the system red of the brightness', () {
+    test('destructive is the danger token of the brightness', () {
       final light = ColorScheme.fromSeed(seedColor: Colors.blue);
       final dark = ColorScheme.fromSeed(
         seedColor: Colors.blue,
         brightness: Brightness.dark,
       );
-      expect(light.destructive, const Color(0xFFFF383C));
-      expect(dark.destructive, const Color(0xFFFF4245));
+      expect(light.destructive, const Color(0xFFB42318));
+      expect(dark.destructive, const Color(0xFFF26D5B));
+      expect(light.destructive, HaraPalette.light.danger);
+      expect(dark.destructive, HaraPalette.dark.danger);
     });
   });
 

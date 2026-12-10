@@ -322,9 +322,10 @@ extension ColorSchemeExtension on ColorScheme {
   Color get alertScrim =>
       scrim.withValues(alpha: brightness == Brightness.dark ? 0.48 : 0.2);
 
-  /// iOS 27's systemRed, which an alert's destructive action takes.
+  /// The design system's danger token, which an alert's destructive
+  /// action takes; kept in step with HaraPalette.danger.
   Color get destructive =>
-      Color(brightness == Brightness.dark ? 0xFFFF4245 : 0xFFFF383C);
+      Color(brightness == Brightness.dark ? 0xFFF26D5B : 0xFFB42318);
 
   Color _toneOf(TonalPalette palette, int light, int dark) =>
       Color(palette.get(brightness == Brightness.dark ? dark : light));

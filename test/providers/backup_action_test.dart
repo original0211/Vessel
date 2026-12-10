@@ -101,8 +101,8 @@ void main() {
         target,
       ).restore(RestoreOption.all, (_) async => archivePath);
 
-      expect(restored?.converted, 0);
-      expect(restored?.failedLabels, isEmpty);
+      expect(restored?.report.converted, 0);
+      expect(restored?.report.failedLabels, isEmpty);
       final stored = await testDatabase.profilesDao.query().get();
       expect(stored.map((item) => item.label), ['Backed up']);
       expect(profileFile.readAsStringSync(), 'proxies: []');
@@ -121,6 +121,35 @@ void main() {
       );
 
       expect(workDirs(), isEmpty);
+    });
+
+    test('snapshots the current data before overwriting it', () async {
+      await testDatabase.profilesDao.putAll([
+        _profile(1, 'Backed up').toCompanion(0),
+      ]);
+      final source = buildContainer()..listen(configProvider, (_, _) {});
+      final archivePath = await backupToKept(actionOf(source));
+
+      await testDatabase.delete(testDatabase.profiles).go();
+      await testDatabase.profilesDao.putAll([
+        _profile(9, 'Pre-existing').toCompanion(0),
+      ]);
+      final target = buildContainer()..listen(configProvider, (_, _) {});
+      final restored = await actionOf(
+        target,
+      ).restore(RestoreOption.all, (_) async => archivePath);
+
+      final snapshotPath = restored?.snapshotPath;
+      expect(snapshotPath, isNotNull);
+      expect(basename(snapshotPath!), 'pre-restore-backup.zip');
+      expect(File(snapshotPath).existsSync(), isTrue);
+
+      // The snapshot rolls the overwrite back.
+      await actionOf(
+        target,
+      ).restore(RestoreOption.all, (_) async => snapshotPath);
+      final stored = await testDatabase.profilesDao.query().get();
+      expect(stored.map((item) => item.label), contains('Pre-existing'));
     });
 
     test('a cancelled fetch changes nothing', () async {

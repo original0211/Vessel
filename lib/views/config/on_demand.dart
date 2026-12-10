@@ -184,8 +184,22 @@ class _OnDemandViewState extends ConsumerState<OnDemandView>
     });
   }
 
-  void _handleDelete() {
+  Future<void> _handleDelete() async {
     final selectedItems = ref.read(itemsProvider(key));
+    if (selectedItems.isEmpty) {
+      return;
+    }
+    final appLocalizations = context.appLocalizations;
+    final res = await dialogs.showMessage(
+      message: TextSpan(
+        text: appLocalizations.deleteSsidsTip(selectedItems.length),
+      ),
+      destructive: true,
+      confirmText: appLocalizations.delete,
+    );
+    if (res != true || !mounted) {
+      return;
+    }
     ref.read(excludeSSIDsProvider.notifier).update((excludeSSIDs) {
       return excludeSSIDs
           .where((item) => !selectedItems.contains(item))

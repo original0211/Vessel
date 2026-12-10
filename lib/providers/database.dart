@@ -210,6 +210,20 @@ class Profiles extends _$Profiles {
     );
   }
 
+  /// Puts a deleted profile back verbatim at [index]: no label renaming,
+  /// unlike [put], because an undo must restore what was there.
+  Future<void> restore(Profile profile, int index) {
+    if (state.any((e) => e.id == profile.id)) {
+      return Future.value();
+    }
+    final next = List<Profile>.from(state)
+      ..insert(index.clamp(0, state.length), profile);
+    return _optimisticAsync(
+      next,
+      () => _serial(() => _putLatest([profile.id])),
+    );
+  }
+
   void updateProfile(int profileId, Profile Function(Profile profile) builder) {
     final index = state.indexWhere((element) => element.id == profileId);
     if (index == -1) return;

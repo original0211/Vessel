@@ -92,222 +92,230 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m27(label) =>
       "Are you sure you want to delete the selected ${label}?";
 
-  static String m28(label) => "Are you sure you want to delete this ${label}?";
+  static String m28(count) => "Delete ${count} excluded SSIDs?";
 
-  static String m29(label) => "${label} details";
+  static String m29(label) => "Are you sure you want to delete this ${label}?";
 
-  static String m30(name) =>
+  static String m30(label) => "${label} details";
+
+  static String m31(name) =>
       "Dialing through ${name} leads back to the proxy that uses it, so the connection was stopped";
 
-  static String m31(base, route) => "${base} (via ${route})";
+  static String m32(base, route) => "${base} (via ${route})";
 
-  static String m32(label) => "${label} cannot be empty";
+  static String m33(label) => "${label} cannot be empty";
 
-  static String m33(label) => "${label} already exists";
+  static String m34(label) => "${label} already exists";
 
-  static String m34(count) => "${count} items failed";
+  static String m35(count) => "${count} items failed";
 
-  static String m35(label, message) => "${label}: ${message}";
+  static String m36(label, message) => "${label}: ${message}";
 
-  static String m36(name) => "${name} is already up to date";
+  static String m37(name) => "${name} is already up to date";
 
-  static String m37(name) => "${name} updated";
+  static String m38(name) => "${name} updated";
 
-  static String m38(count) =>
+  static String m39(count) =>
       "${Intl.plural(count, one: '1 hour ago', other: '${count} hours ago')}";
 
-  static String m39(count) => "${Intl.plural(count, other: '${count}h ago')}";
+  static String m40(count) => "${Intl.plural(count, other: '${count}h ago')}";
 
-  static String m40(target) => "${target} is an invalid policy";
+  static String m41(target) => "${target} is an invalid policy";
 
-  static String m41(ruleSet) => "${ruleSet} is an invalid rule set";
+  static String m42(ruleSet) => "${ruleSet} is an invalid rule set";
 
-  static String m42(subRule) => "${subRule} is an invalid SUB_RULE";
+  static String m43(subRule) => "${subRule} is an invalid SUB_RULE";
 
-  static String m43(count) =>
+  static String m44(count) =>
       "${Intl.plural(count, one: '1 item', other: '${count} items')}";
 
-  static String m44(line, message) => "Line ${line}: ${message}";
+  static String m45(line, message) => "Line ${line}: ${message}";
 
-  static String m45(appName) =>
+  static String m46(appName) =>
       "1. Open System Settings > Privacy & Security\n2. Choose Location Services\n3. Find and check ${appName} in the list\n\nWhen you are done, return to the app to continue. Thank you for your cooperation.";
 
-  static String m46(label, max) => "${label} must be at most ${max} characters";
+  static String m47(label, max) => "${label} must be at most ${max} characters";
 
-  static String m47(count) =>
+  static String m48(count) =>
       "${Intl.plural(count, one: '1 minute ago', other: '${count} minutes ago')}";
 
-  static String m48(count) => "${Intl.plural(count, other: '${count}m ago')}";
+  static String m49(count) => "${Intl.plural(count, other: '${count}m ago')}";
 
-  static String m49(count) =>
+  static String m50(count) =>
       "${Intl.plural(count, one: '1 month ago', other: '${count} months ago')}";
 
-  static String m50(count) => "${Intl.plural(count, other: '${count}mo ago')}";
+  static String m51(count) => "${Intl.plural(count, other: '${count}mo ago')}";
 
-  static String m51(code) =>
+  static String m52(code) =>
       "The server denied access (HTTP ${code}). The link may have expired, or the credentials are wrong";
 
-  static String m52(code) => "The server rejected the request (HTTP ${code})";
+  static String m53(code) => "The server rejected the request (HTTP ${code})";
 
-  static String m53(code) =>
+  static String m54(code) =>
       "Nothing was found at this address (HTTP ${code}). Check that the URL is correct";
 
-  static String m54(detail) => "Network request failed: ${detail}";
+  static String m55(detail) => "Network request failed: ${detail}";
 
-  static String m55(code) =>
+  static String m56(code) =>
       "The server ran into a problem (HTTP ${code}). Try again later";
 
-  static String m56(label) => "No ${label} yet";
+  static String m57(label) => "No ${label} yet";
 
-  static String m57(label, min, max) =>
+  static String m58(label, min, max) =>
       "${label} must be between ${min} and ${max}";
 
-  static String m58(label) => "${label} must be a number";
+  static String m59(label) => "${label} must be a number";
 
-  static String m59(name, count) => "${name} and others (${count} proxies)";
+  static String m60(label) => "Deleted \"${label}\"";
 
-  static String m60(count) =>
-      "${count} custom profiles were converted to regular profiles (their effects are baked into the profile file)";
+  static String m61(name, count) => "${name} and others (${count} proxies)";
 
-  static String m61(names) =>
-      "Could not convert: ${names}. They were kept unchanged and not applied.";
-
-  static String m62(appName) => "${appName} (Safe mode)";
+  static String m62(count) => "Pruned ${count} cache files.";
 
   static String m63(count) =>
+      "${count} custom profiles were converted to regular profiles (their effects are baked into the profile file)";
+
+  static String m64(path) => "A pre-restore snapshot was saved to ${path}.";
+
+  static String m65(names) =>
+      "Could not convert: ${names}. They were kept unchanged and not applied.";
+
+  static String m66(appName) => "${appName} (Safe mode)";
+
+  static String m67(count) =>
       "${Intl.plural(count, one: '1 second', other: '${count} seconds')}";
 
-  static String m64(link) => "No proxy could be read from ${link}";
+  static String m68(link) => "No proxy could be read from ${link}";
 
-  static String m65(member) =>
+  static String m69(member) =>
       "Member ${member} is unavailable under sing-box and was pruned";
 
-  static String m66(type) =>
+  static String m70(type) =>
       "Group type ${type} is not carried over; only select and url-test are";
 
-  static String m67(type) => "Protocol ${type} is not supported by sing-box";
-
-  static String m68(count) =>
-      "${count} subscription rules were not carried over; the built-in template applies";
-
-  static String m69(type) =>
-      "Group type ${type} is not carried over (the contract keeps only select / url-test)";
-
-  static String m70(member) =>
-      "Member ${member} is unusable in sing-box and was dropped";
-
-  static String m71(type) =>
-      "Protocol ${type} is outside the sing-box render contract";
+  static String m71(type) => "Protocol ${type} is not supported by sing-box";
 
   static String m72(count) =>
+      "${count} subscription rules were not carried over; the built-in template applies";
+
+  static String m73(type) =>
+      "Group type ${type} is not carried over (the contract keeps only select / url-test)";
+
+  static String m74(member) =>
+      "Member ${member} is unusable in sing-box and was dropped";
+
+  static String m75(type) =>
+      "Protocol ${type} is outside the sing-box render contract";
+
+  static String m76(count) =>
       "A total of ${count} subscription rules were not carried over; the built-in template applies";
 
-  static String m73(count) => "${count} sing-box degradations";
+  static String m77(count) => "${count} sing-box degradations";
 
-  static String m74(count) =>
+  static String m78(count) =>
       "${count} items in this profile are degraded under sing-box; the list names each one.";
 
-  static String m75(seconds) =>
+  static String m79(seconds) =>
       "sing-box was not ready within ${seconds} seconds.";
 
-  static String m76(port) =>
+  static String m80(port) =>
       "The previous core has not released port ${port}; the switch was aborted.";
 
-  static String m77(routes) =>
+  static String m81(routes) =>
       "Downloading sing-box failed: tried ${routes} in turn, none succeeded. Check the network and retry.";
 
-  static String m78(statusCode) =>
+  static String m82(statusCode) =>
       "Downloading sing-box failed: the server returned ${statusCode}.";
 
-  static String m79(arch) => "Unsupported Windows architecture: ${arch}.";
+  static String m83(arch) => "Unsupported Windows architecture: ${arch}.";
 
-  static String m80(percent) => "Downloading sing-box… ${percent}%";
+  static String m84(percent) => "Downloading sing-box… ${percent}%";
 
-  static String m81(count) => "Unsupported group types ×${count}";
+  static String m85(count) => "Unsupported group types ×${count}";
 
-  static String m82(count) => "Groups with no usable member ×${count}";
+  static String m86(count) => "Groups with no usable member ×${count}";
 
-  static String m83(count) => "Unusable nodes ×${count}";
+  static String m87(count) => "Unusable nodes ×${count}";
 
-  static String m84(count) => "Other untranslated items ×${count}";
+  static String m88(count) => "Other untranslated items ×${count}";
 
-  static String m85(entries) =>
+  static String m89(entries) =>
       "Node protocols not supported by sing-box: ${entries}";
 
-  static String m86(count) => "REJECT members skipped ×${count}";
+  static String m90(count) => "REJECT members skipped ×${count}";
 
-  static String m87(count) => "Rules not translated ×${count}";
+  static String m91(count) => "Rules not translated ×${count}";
 
-  static String m88(version, path) =>
+  static String m92(version, path) =>
       "App-managed binary (version ${version}): ${path}";
 
-  static String m89(code) => "Unknown sing-box message (${code})";
-
-  static String m90(port, pid) =>
-      "Port ${port} is still held by a leftover sing-box from the previous run (PID ${pid}); sing-box was not started";
-
-  static String m91(port, name, pid) =>
-      "Port ${port} is still held by ${name} (PID ${pid}); sing-box was not started";
-
-  static String m92(port, pid) =>
-      "Port ${port} is still held by this app\'s mihomo core process (PID ${pid}); sing-box was not started";
-
-  static String m93(port) =>
-      "Port ${port} is still held by another program (owner unknown); sing-box was not started";
+  static String m93(code) => "Unknown sing-box message (${code})";
 
   static String m94(port, pid) =>
-      "Port ${port} is still held by an unknown program (PID ${pid}); sing-box was not started";
+      "Port ${port} is still held by a leftover sing-box from the previous run (PID ${pid}); sing-box was not started";
 
-  static String m95(code) => "sing-box exited unexpectedly (exit code ${code})";
+  static String m95(port, name, pid) =>
+      "Port ${port} is still held by ${name} (PID ${pid}); sing-box was not started";
 
-  static String m96(port) =>
-      "sing-box is running, system proxy 127.0.0.1:${port} (native config passed through)";
+  static String m96(port, pid) =>
+      "Port ${port} is still held by this app\'s mihomo core process (PID ${pid}); sing-box was not started";
 
   static String m97(port) =>
-      "sing-box is running (Android TUN, native config passed through, panel 127.0.0.1:${port})";
+      "Port ${port} is still held by another program (owner unknown); sing-box was not started";
 
-  static String m98(port) =>
-      "sing-box is running, system proxy 127.0.0.1:${port}";
+  static String m98(port, pid) =>
+      "Port ${port} is still held by an unknown program (PID ${pid}); sing-box was not started";
 
-  static String m99(port) =>
-      "sing-box is running (Android TUN, panel 127.0.0.1:${port})";
+  static String m99(code) => "sing-box exited unexpectedly (exit code ${code})";
 
   static String m100(port) =>
+      "sing-box is running, system proxy 127.0.0.1:${port} (native config passed through)";
+
+  static String m101(port) =>
+      "sing-box is running (Android TUN, native config passed through, panel 127.0.0.1:${port})";
+
+  static String m102(port) =>
       "sing-box is running, system proxy 127.0.0.1:${port}";
 
-  static String m101(count) =>
+  static String m103(port) =>
+      "sing-box is running (Android TUN, panel 127.0.0.1:${port})";
+
+  static String m104(port) =>
+      "sing-box is running, system proxy 127.0.0.1:${port}";
+
+  static String m105(count) =>
       " (${count} rules or nodes were not translated; see the export notes)";
 
-  static String m102(label) => "${label} must be a single item";
+  static String m106(label) => "${label} must be a single item";
 
-  static String m103(mbps) => "↓ ${mbps} Mbps · single connection";
+  static String m107(mbps) => "↓ ${mbps} Mbps · single connection";
 
-  static String m104(format, count) => "Detected: ${format}, ${count} node(s)";
+  static String m108(format, count) => "Detected: ${format}, ${count} node(s)";
 
-  static String m105(error) => "Subscription download failed: ${error}";
+  static String m109(error) => "Subscription download failed: ${error}";
 
-  static String m106(error) => "Export failed: ${error}";
+  static String m110(error) => "Export failed: ${error}";
 
-  static String m107(uri) => "sing-box configuration saved to ${uri}";
+  static String m111(uri) => "sing-box configuration saved to ${uri}";
 
-  static String m108(error) => "Import failed: ${error}";
+  static String m112(error) => "Import failed: ${error}";
 
-  static String m109(error) => "Could not read the file: ${error}";
+  static String m113(error) => "Could not read the file: ${error}";
 
-  static String m110(error) => "Could not parse: ${error}";
+  static String m114(error) => "Could not parse: ${error}";
 
-  static String m111(items) => ", skipped: ${items}";
+  static String m115(items) => ", skipped: ${items}";
 
-  static String m112(items) => ", unsupported: ${items}";
+  static String m116(items) => ", unsupported: ${items}";
 
-  static String m113(items) => ", not translated: ${items}";
+  static String m117(items) => ", not translated: ${items}";
 
-  static String m114(label) => "${label} must be a URL";
+  static String m118(label) => "${label} must be a URL";
 
-  static String m115(count) =>
+  static String m119(count) =>
       "${Intl.plural(count, one: '1 year ago', other: '${count} years ago')}";
 
-  static String m116(count) => "${Intl.plural(count, other: '${count}y ago')}";
+  static String m120(count) => "${Intl.plural(count, other: '${count}y ago')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -510,7 +518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "compact": MessageLookupByLibrary.simpleMessage("Compact"),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "confirmClearAllData": MessageLookupByLibrary.simpleMessage(
-      "Are you sure you want to clear all data?",
+      "Clear all data? This deletes every profile, setting, and local data, then closes the app. It cannot be undone.",
     ),
     "confirmExitWindow": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to exit the current window?",
@@ -638,7 +646,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "delayTest": MessageLookupByLibrary.simpleMessage("Delay test"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
     "deleteMultipTip": m27,
-    "deleteTip": m28,
+    "deleteSsidsTip": m28,
+    "deleteTip": m29,
     "desc": MessageLookupByLibrary.simpleMessage(
       "A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.",
     ),
@@ -649,13 +658,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "destinationIPASN": MessageLookupByLibrary.simpleMessage(
       "Destination IP ASN",
     ),
-    "details": m29,
+    "details": m30,
     "detectionTip": MessageLookupByLibrary.simpleMessage(
       "Relies on a third-party API; for reference only",
     ),
     "developerMode": MessageLookupByLibrary.simpleMessage("Data maintenance"),
     "dialerProxy": MessageLookupByLibrary.simpleMessage("Dialer proxy"),
-    "dialerProxyLoopStopped": m30,
+    "dialerProxyLoopStopped": m31,
     "direct": MessageLookupByLibrary.simpleMessage("Direct"),
     "disableIcmpForwarding": MessageLookupByLibrary.simpleMessage(
       "Disable ICMP forwarding",
@@ -774,7 +783,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "domain": MessageLookupByLibrary.simpleMessage("Domain"),
     "done": MessageLookupByLibrary.simpleMessage("Done"),
     "download": MessageLookupByLibrary.simpleMessage("Download"),
-    "downloadViaRoute": m31,
+    "downloadViaRoute": m32,
     "downloadingSingBox": MessageLookupByLibrary.simpleMessage(
       "Downloading sing-box…",
     ),
@@ -787,7 +796,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "elapsed": MessageLookupByLibrary.simpleMessage("Took"),
     "emptyFallback": MessageLookupByLibrary.simpleMessage("Empty fallback"),
-    "emptyTip": m32,
+    "emptyTip": m33,
     "en": MessageLookupByLibrary.simpleMessage("English"),
     "enabled": MessageLookupByLibrary.simpleMessage("Enabled"),
     "entries": MessageLookupByLibrary.simpleMessage(" entries"),
@@ -822,7 +831,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "excludeUidDesc": MessageLookupByLibrary.simpleMessage(
       "Traffic from processes of excluded user IDs skips TUN.",
     ),
-    "existsTip": m33,
+    "existsTip": m34,
     "exit": MessageLookupByLibrary.simpleMessage("Exit"),
     "exitFullScreen": MessageLookupByLibrary.simpleMessage("Exit full screen"),
     "expectedStatus": MessageLookupByLibrary.simpleMessage("Expected status"),
@@ -841,8 +850,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "externalLink": MessageLookupByLibrary.simpleMessage("External link"),
     "extraLarge": MessageLookupByLibrary.simpleMessage("Extra large"),
-    "failedCount": m34,
-    "failedItem": m35,
+    "failedCount": m35,
+    "failedItem": m36,
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Fake-IP filter"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage(
       "Fake-IP filter mode",
@@ -878,8 +887,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "fr": MessageLookupByLibrary.simpleMessage("French"),
     "general": MessageLookupByLibrary.simpleMessage("General"),
     "geoResources": MessageLookupByLibrary.simpleMessage("Geo"),
-    "geoSkipped": m36,
-    "geoUpdated": m37,
+    "geoSkipped": m37,
+    "geoUpdated": m38,
     "geodataLoader": MessageLookupByLibrary.simpleMessage(
       "Geo low-memory mode",
     ),
@@ -906,8 +915,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "hopInterval": MessageLookupByLibrary.simpleMessage("Hop interval"),
     "host": MessageLookupByLibrary.simpleMessage("Host"),
     "hours": MessageLookupByLibrary.simpleMessage("hours"),
-    "hoursAgo": m38,
-    "hoursAgoShort": m39,
+    "hoursAgo": m39,
+    "hoursAgoShort": m40,
     "hue": MessageLookupByLibrary.simpleMessage("Hue"),
     "icon": MessageLookupByLibrary.simpleMessage("Icon"),
     "iconRecords": MessageLookupByLibrary.simpleMessage("Icon records"),
@@ -985,15 +994,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "invalidNetworkContent": MessageLookupByLibrary.simpleMessage(
       "Only tcp or udp is supported",
     ),
-    "invalidPolicy": m40,
+    "invalidPolicy": m41,
     "invalidProfileQrcode": MessageLookupByLibrary.simpleMessage(
       "This QR code doesn\'t contain a profile link",
     ),
     "invalidRangeContent": MessageLookupByLibrary.simpleMessage(
       "Enter numbers or ranges such as 80 or 8000-9000, separated by /",
     ),
-    "invalidRuleSet": m41,
-    "invalidSubRule": m42,
+    "invalidRuleSet": m42,
+    "invalidSubRule": m43,
     "ipAddress": MessageLookupByLibrary.simpleMessage("IP address"),
     "ipAsn": MessageLookupByLibrary.simpleMessage("ASN"),
     "ipExit": MessageLookupByLibrary.simpleMessage("Exit"),
@@ -1031,7 +1040,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "With IPv6 on, the VPN allows IPv6 inbound.",
     ),
     "ipv6Timeout": MessageLookupByLibrary.simpleMessage("IPv6 timeout (ms)"),
-    "itemsCount": m43,
+    "itemsCount": m44,
     "ja": MessageLookupByLibrary.simpleMessage("Japanese"),
     "justNow": MessageLookupByLibrary.simpleMessage("Just now"),
     "keepAliveIdle": MessageLookupByLibrary.simpleMessage(
@@ -1053,7 +1062,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "The app exited unexpectedly while it was starting up last time. Automatic setup was skipped for this launch; you can start it manually to retry.",
     ),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
-    "lineIssueTip": m44,
+    "lineIssueTip": m45,
     "lineWrap": MessageLookupByLibrary.simpleMessage("Word wrap"),
     "link": MessageLookupByLibrary.simpleMessage("Link"),
     "linkDesc": MessageLookupByLibrary.simpleMessage(
@@ -1083,7 +1092,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "locationPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "The system requires location permission to read the Wi-Fi name. On Android choose \"Allow all the time\", otherwise the Wi-Fi name cannot be read while the app is in the background.",
     ),
-    "locationPermissionGuide": m45,
+    "locationPermissionGuide": m46,
     "locationPermissionRequired": MessageLookupByLibrary.simpleMessage(
       "Location permission required",
     ),
@@ -1104,7 +1113,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "matchSourceIp": MessageLookupByLibrary.simpleMessage("Match source IP"),
     "matchTarget": MessageLookupByLibrary.simpleMessage("MATCH-TARGET"),
     "maxFailedTimes": MessageLookupByLibrary.simpleMessage("Max failures"),
-    "maxLengthTip": m46,
+    "maxLengthTip": m47,
     "maximize": MessageLookupByLibrary.simpleMessage("Maximize"),
     "memoryInfo": MessageLookupByLibrary.simpleMessage("Memory info"),
     "mihomoOnly": MessageLookupByLibrary.simpleMessage("mihomo only"),
@@ -1114,17 +1123,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "minimize": MessageLookupByLibrary.simpleMessage("Minimize"),
     "minimizeOnExit": MessageLookupByLibrary.simpleMessage("Minimize on exit"),
     "minutes": MessageLookupByLibrary.simpleMessage("minutes"),
-    "minutesAgo": m47,
-    "minutesAgoShort": m48,
+    "minutesAgo": m48,
+    "minutesAgoShort": m49,
     "mode": MessageLookupByLibrary.simpleMessage("Mode"),
-    "monthsAgo": m49,
-    "monthsAgoShort": m50,
+    "monthsAgo": m50,
+    "monthsAgoShort": m51,
     "more": MessageLookupByLibrary.simpleMessage("More"),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "nameResolution": MessageLookupByLibrary.simpleMessage("Resolution"),
     "network": MessageLookupByLibrary.simpleMessage("Network"),
-    "networkAccessDeniedError": m51,
-    "networkBadResponseError": m52,
+    "networkAccessDeniedError": m52,
+    "networkBadResponseError": m53,
     "networkCancelledError": MessageLookupByLibrary.simpleMessage(
       "The request was cancelled",
     ),
@@ -1134,12 +1143,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "networkHostLookupError": MessageLookupByLibrary.simpleMessage(
       "Couldn\'t resolve the server address. Check that the URL is correct and DNS is working",
     ),
-    "networkNotFoundError": m53,
+    "networkNotFoundError": m54,
     "networkRateLimitedError": MessageLookupByLibrary.simpleMessage(
       "Too many requests (HTTP 429). Wait a moment and try again",
     ),
-    "networkRequestFailed": m54,
-    "networkServerError": m55,
+    "networkRequestFailed": m55,
+    "networkServerError": m56,
     "networkSpeed": MessageLookupByLibrary.simpleMessage("Network speed"),
     "networkTakeover": MessageLookupByLibrary.simpleMessage("Traffic takeover"),
     "networkTimeoutError": MessageLookupByLibrary.simpleMessage(
@@ -1173,9 +1182,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "Add a profile to get started",
     ),
-    "nullTip": m56,
-    "numberRangeTip": m57,
-    "numberTip": m58,
+    "nullTip": m57,
+    "numberRangeTip": m58,
+    "numberTip": m59,
     "obfs": MessageLookupByLibrary.simpleMessage("Obfuscation"),
     "obfsHost": MessageLookupByLibrary.simpleMessage("Obfuscation host"),
     "obfsMode": MessageLookupByLibrary.simpleMessage("Obfuscation mode"),
@@ -1226,6 +1235,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileCoreWindowsNote": MessageLookupByLibrary.simpleMessage(
       "On Windows, sing-box runs as a subprocess, so place its binary first.",
     ),
+    "profileDeleted": m60,
     "profileHasUpdate": MessageLookupByLibrary.simpleMessage(
       "The profile has been modified. Turn off auto update?",
     ),
@@ -1244,7 +1254,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "protocol": MessageLookupByLibrary.simpleMessage("Protocol"),
     "protocolParam": MessageLookupByLibrary.simpleMessage("Protocol parameter"),
     "proxies": MessageLookupByLibrary.simpleMessage("Proxies"),
-    "proxiesProfileLabel": m59,
+    "proxiesProfileLabel": m61,
     "proxyGroup": MessageLookupByLibrary.simpleMessage("Proxy group"),
     "proxyProviders": MessageLookupByLibrary.simpleMessage("Proxy providers"),
     "proxySettings": MessageLookupByLibrary.simpleMessage(
@@ -1252,6 +1262,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "proxyType": MessageLookupByLibrary.simpleMessage("Proxy type"),
     "pruneCache": MessageLookupByLibrary.simpleMessage("Prune cache"),
+    "pruneCacheDone": m62,
+    "pruneCacheTip": MessageLookupByLibrary.simpleMessage(
+      "Prune orphaned cache files that no profile or provider references? Referenced files are kept.",
+    ),
     "publicKey": MessageLookupByLibrary.simpleMessage("Public key"),
     "pureBlack": MessageLookupByLibrary.simpleMessage("Pure black"),
     "pureBlackMode": MessageLookupByLibrary.simpleMessage("Pure black mode"),
@@ -1317,15 +1331,22 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "restore": MessageLookupByLibrary.simpleMessage("Restore"),
     "restoreAllData": MessageLookupByLibrary.simpleMessage("Restore all data"),
-    "restoreConvertedProfiles": m60,
+    "restoreConvertedProfiles": m63,
     "restoreDefaults": MessageLookupByLibrary.simpleMessage("Restore defaults"),
     "restoreOnlyConfig": MessageLookupByLibrary.simpleMessage(
       "Restore profiles only",
     ),
+    "restoreOverwriteAllTip": MessageLookupByLibrary.simpleMessage(
+      "Restoring overwrites all current data — profiles and settings — with the backup. Overwritten data cannot be recovered. A snapshot of the current data is saved first so you can roll back. Continue?",
+    ),
+    "restoreOverwriteProfilesTip": MessageLookupByLibrary.simpleMessage(
+      "Restoring overwrites the current profiles with the ones in the backup. Overwritten profiles cannot be recovered. A snapshot of the current data is saved first so you can roll back. Continue?",
+    ),
+    "restoreSnapshotSaved": m64,
     "restoreSuccess": MessageLookupByLibrary.simpleMessage(
       "Restore successful",
     ),
-    "restoreUnconvertedProfiles": m61,
+    "restoreUnconvertedProfiles": m65,
     "result": MessageLookupByLibrary.simpleMessage("Result"),
     "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "routeAddress": MessageLookupByLibrary.simpleMessage("Route addresses"),
@@ -1481,13 +1502,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "runningCore": MessageLookupByLibrary.simpleMessage("Running core"),
     "runtimeConfig": MessageLookupByLibrary.simpleMessage("Runtime config"),
     "safeMode": MessageLookupByLibrary.simpleMessage("Safe mode"),
-    "safeModeAppTitle": m62,
+    "safeModeAppTitle": m66,
     "saturation": MessageLookupByLibrary.simpleMessage("Saturation"),
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "saveChanges": MessageLookupByLibrary.simpleMessage("Save the changes?"),
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "seconds": MessageLookupByLibrary.simpleMessage("seconds"),
-    "secondsCount": m63,
+    "secondsCount": m67,
     "selectAll": MessageLookupByLibrary.simpleMessage("Select all"),
     "selected": MessageLookupByLibrary.simpleMessage("Selected"),
     "server": MessageLookupByLibrary.simpleMessage("Server"),
@@ -1495,7 +1516,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "serviceFailed": MessageLookupByLibrary.simpleMessage("Check failed"),
     "serviceStatus": MessageLookupByLibrary.simpleMessage("Service status"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
-    "shareLinkUnreadable": m64,
+    "shareLinkUnreadable": m68,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "No proxy could be read from the links",
     ),
@@ -1550,7 +1571,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Every member is unavailable, so the group was dropped",
         ),
-    "singBoxDegradationReasonGroupMember": m65,
+    "singBoxDegradationReasonGroupMember": m69,
     "singBoxDegradationReasonGroupMemberReject":
         MessageLookupByLibrary.simpleMessage(
           "REJECT has no sing-box outbound and was pruned",
@@ -1558,13 +1579,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationReasonGroupNested": MessageLookupByLibrary.simpleMessage(
       "Its members include other groups; nested groups are not carried over",
     ),
-    "singBoxDegradationReasonGroupType": m66,
-    "singBoxDegradationReasonNodeProtocol": m67,
+    "singBoxDegradationReasonGroupType": m70,
+    "singBoxDegradationReasonNodeProtocol": m71,
     "singBoxDegradationReasonNodeUnusable":
         MessageLookupByLibrary.simpleMessage(
           "Missing a field sing-box requires (the WireGuard local address)",
         ),
-    "singBoxDegradationReasonRouting": m68,
+    "singBoxDegradationReasonRouting": m72,
     "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
       "Subscription routing rules",
     ),
@@ -1582,21 +1603,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDegradationSourceGroupNested": MessageLookupByLibrary.simpleMessage(
       "Group members nest deeper than one level; the whole group is not carried over",
     ),
-    "singBoxDegradationSourceGroupType": m69,
-    "singBoxDegradationSourceMember": m70,
-    "singBoxDegradationSourceProtocol": m71,
+    "singBoxDegradationSourceGroupType": m73,
+    "singBoxDegradationSourceMember": m74,
+    "singBoxDegradationSourceProtocol": m75,
     "singBoxDegradationSourceReject": MessageLookupByLibrary.simpleMessage(
       "REJECT members have no outbound in sing-box 1.13+ and were dropped",
     ),
-    "singBoxDegradationSourceRouting": m72,
+    "singBoxDegradationSourceRouting": m76,
     "singBoxDegradationSourceWireguard": MessageLookupByLibrary.simpleMessage(
       "WireGuard node is missing its local address (ip/ipv6)",
     ),
     "singBoxDegradationsAllCarried": MessageLookupByLibrary.simpleMessage(
       "Everything is carried over to sing-box",
     ),
-    "singBoxDegradationsCount": m73,
-    "singBoxDegradationsImportSummary": m74,
+    "singBoxDegradationsCount": m77,
+    "singBoxDegradationsImportSummary": m78,
     "singBoxDegradationsImportTitle": MessageLookupByLibrary.simpleMessage(
       "Imported, with sing-box degradations",
     ),
@@ -1638,19 +1659,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDetailStartExitedEarly": MessageLookupByLibrary.simpleMessage(
       "sing-box exited shortly after starting.",
     ),
-    "singBoxDetailStartNotReady": m75,
-    "singBoxDetailSwitchPortNotReleased": m76,
+    "singBoxDetailStartNotReady": m79,
+    "singBoxDetailSwitchPortNotReleased": m80,
     "singBoxDownload": MessageLookupByLibrary.simpleMessage(
       "Download sing-box",
     ),
     "singBoxDownloadChecksumMismatch": MessageLookupByLibrary.simpleMessage(
       "The downloaded sing-box archive failed its checksum and was deleted. Please retry.",
     ),
-    "singBoxDownloadFailedAllRoutes": m77,
+    "singBoxDownloadFailedAllRoutes": m81,
     "singBoxDownloadFailedGeneric": MessageLookupByLibrary.simpleMessage(
       "Downloading sing-box failed. Check the network and retry.",
     ),
-    "singBoxDownloadFailedHttp": m78,
+    "singBoxDownloadFailedHttp": m82,
     "singBoxDownloadHint": MessageLookupByLibrary.simpleMessage(
       "Vessel does not bundle sing-box. Download the pinned official build (about 33 MB) into the app data folder — it survives app updates. Placing sing-box.exe manually also works, see tools/singbox/README.md.",
     ),
@@ -1672,17 +1693,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDownloadTimeout": MessageLookupByLibrary.simpleMessage(
       "Downloading sing-box timed out. Check the network and retry.",
     ),
-    "singBoxDownloadUnsupportedArch": m79,
-    "singBoxDownloading": m80,
-    "singBoxDropGroupTypes": m81,
-    "singBoxDropGroupsDead": m82,
-    "singBoxDropNodesUnusable": m83,
-    "singBoxDropOthers": m84,
-    "singBoxDropProtocols": m85,
-    "singBoxDropRejectMembers": m86,
-    "singBoxDropRules": m87,
-    "singBoxManagedBinary": m88,
-    "singBoxMsgUnknown": m89,
+    "singBoxDownloadUnsupportedArch": m83,
+    "singBoxDownloading": m84,
+    "singBoxDropGroupTypes": m85,
+    "singBoxDropGroupsDead": m86,
+    "singBoxDropNodesUnusable": m87,
+    "singBoxDropOthers": m88,
+    "singBoxDropProtocols": m89,
+    "singBoxDropRejectMembers": m90,
+    "singBoxDropRules": m91,
+    "singBoxManagedBinary": m92,
+    "singBoxMsgUnknown": m93,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
       "The config is not valid JSON and cannot be used as a native sing-box config",
     ),
@@ -1692,27 +1713,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "The config top level is not a JSON object and cannot be used as a native sing-box config",
     ),
-    "singBoxPortBusyLeftover": m90,
-    "singBoxPortBusyNamedProgram": m91,
-    "singBoxPortBusyOwnMihomo": m92,
-    "singBoxPortBusyUnknown": m93,
-    "singBoxPortBusyUnknownProgram": m94,
+    "singBoxPortBusyLeftover": m94,
+    "singBoxPortBusyNamedProgram": m95,
+    "singBoxPortBusyOwnMihomo": m96,
+    "singBoxPortBusyUnknown": m97,
+    "singBoxPortBusyUnknownProgram": m98,
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage(
       "no log output",
     ),
-    "singBoxStatusCrashed": m95,
-    "singBoxStatusRunningNativeProxy": m96,
-    "singBoxStatusRunningNativeTun": m97,
-    "singBoxStatusRunningRenderedProxy": m98,
-    "singBoxStatusRunningRenderedTun": m99,
-    "singBoxStatusRunningSystemProxy": m100,
+    "singBoxStatusCrashed": m99,
+    "singBoxStatusRunningNativeProxy": m100,
+    "singBoxStatusRunningNativeTun": m101,
+    "singBoxStatusRunningRenderedProxy": m102,
+    "singBoxStatusRunningRenderedTun": m103,
+    "singBoxStatusRunningSystemProxy": m104,
     "singBoxStatusRunningTun": MessageLookupByLibrary.simpleMessage(
       "sing-box is running (Android TUN)",
     ),
-    "singBoxStatusUntranslatedSuffix": m101,
+    "singBoxStatusUntranslatedSuffix": m105,
     "singleAdd": MessageLookupByLibrary.simpleMessage("Single add"),
     "singleImport": MessageLookupByLibrary.simpleMessage("Single import"),
-    "singleValueTip": m102,
+    "singleValueTip": m106,
     "skipCertVerify": MessageLookupByLibrary.simpleMessage(
       "Skip certificate verification",
     ),
@@ -1731,7 +1752,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "specialRules": MessageLookupByLibrary.simpleMessage("Special rules"),
     "speedStatistics": MessageLookupByLibrary.simpleMessage("Speed statistics"),
     "speedTest": MessageLookupByLibrary.simpleMessage("Speed test"),
-    "speedTestReading": m103,
+    "speedTestReading": m107,
     "speedTestTrafficNotice": MessageLookupByLibrary.simpleMessage(
       "A speed test downloads about 20–100 MB through this node. On a mobile network, mind your data plan.",
     ),
@@ -1840,21 +1861,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportDefaultLabel": MessageLookupByLibrary.simpleMessage(
       "Vessel import",
     ),
-    "universalImportDetected": m104,
-    "universalImportDownloadFailed": m105,
+    "universalImportDetected": m108,
+    "universalImportDownloadFailed": m109,
     "universalImportDownloadParse": MessageLookupByLibrary.simpleMessage(
       "Download and parse",
     ),
     "universalImportExportCancelled": MessageLookupByLibrary.simpleMessage(
       "Export cancelled.",
     ),
-    "universalImportExportFailed": m106,
-    "universalImportExportSaved": m107,
+    "universalImportExportFailed": m110,
+    "universalImportExportSaved": m111,
     "universalImportExportSingBox": MessageLookupByLibrary.simpleMessage(
       "Export sing-box configuration",
     ),
-    "universalImportFailed": m108,
-    "universalImportFileReadFailed": m109,
+    "universalImportFailed": m112,
+    "universalImportFileReadFailed": m113,
     "universalImportFromFile": MessageLookupByLibrary.simpleMessage(
       "Import from file",
     ),
@@ -1886,7 +1907,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportNoNodesToImport": MessageLookupByLibrary.simpleMessage(
       "There are no nodes to import.",
     ),
-    "universalImportParseFailed": m110,
+    "universalImportParseFailed": m114,
     "universalImportParseText": MessageLookupByLibrary.simpleMessage(
       "Parse text",
     ),
@@ -1899,7 +1920,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportPreviewTitle": MessageLookupByLibrary.simpleMessage(
       "Parse result",
     ),
-    "universalImportSkippedSuffix": m111,
+    "universalImportSkippedSuffix": m115,
     "universalImportSubtitle": MessageLookupByLibrary.simpleMessage(
       "Clash / sing-box / share links / subscriptions, all in one import",
     ),
@@ -1909,8 +1930,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportTitle": MessageLookupByLibrary.simpleMessage(
       "Universal import",
     ),
-    "universalImportUnsupportedSuffix": m112,
-    "universalImportUntranslatedSuffix": m113,
+    "universalImportUnsupportedSuffix": m116,
+    "universalImportUntranslatedSuffix": m117,
     "universalImportUrlEmpty": MessageLookupByLibrary.simpleMessage(
       "Enter a subscription URL first.",
     ),
@@ -1924,7 +1945,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("Update"),
     "upload": MessageLookupByLibrary.simpleMessage("Upload"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m114,
+    "urlTip": m118,
     "useHosts": MessageLookupByLibrary.simpleMessage("Use hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("Use system hosts"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("Used traffic"),
@@ -1940,8 +1961,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnIpv6": MessageLookupByLibrary.simpleMessage("VPN IPv6"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Whitelist mode"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("Write to system"),
-    "yearsAgo": m115,
-    "yearsAgoShort": m116,
+    "yearsAgo": m119,
+    "yearsAgoShort": m120,
     "zhCN": MessageLookupByLibrary.simpleMessage("Simplified Chinese"),
   };
 }

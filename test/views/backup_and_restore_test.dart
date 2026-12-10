@@ -81,4 +81,58 @@ void main() {
       );
     });
   });
+
+  group('confirmRestoreOverwrite', () {
+    Future<bool?> askAndAnswer(
+      WidgetTester tester,
+      RestoreOption option,
+      String answer,
+    ) async {
+      tester.view.physicalSize = const Size(1200, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      bool? result;
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: TestApp(
+            child: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () async {
+                    result = await confirmRestoreOverwrite(context, option);
+                  },
+                  child: const Text('ask'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.tap(find.text('ask'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('overwrites'), findsOne);
+
+      await tester.tap(find.text(answer).last);
+      await tester.pumpAndSettle();
+      return result;
+    }
+
+    testWidgets('cancelling the overwrite warning aborts the restore', (
+      tester,
+    ) async {
+      expect(await askAndAnswer(tester, RestoreOption.all, 'Cancel'), isFalse);
+    });
+
+    testWidgets('confirming the overwrite warning proceeds', (tester) async {
+      expect(
+        await askAndAnswer(tester, RestoreOption.onlyProfiles, 'Restore'),
+        isTrue,
+      );
+    });
+  });
 }

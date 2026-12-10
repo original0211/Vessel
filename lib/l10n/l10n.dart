@@ -3195,10 +3195,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Are you sure you want to clear all data?`
+  /// `Clear all data? This deletes every profile, setting, and local data, then closes the app. It cannot be undone.`
   String get confirmClearAllData {
     return Intl.message(
-      'Are you sure you want to clear all data?',
+      'Clear all data? This deletes every profile, setting, and local data, then closes the app. It cannot be undone.',
       name: 'confirmClearAllData',
       desc: '',
       args: [],
@@ -3662,6 +3662,76 @@ class AppLocalizations {
       name: 'restoreAllData',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Deleted "{label}"`
+  String profileDeleted(Object label) {
+    return Intl.message(
+      'Deleted "$label"',
+      name: 'profileDeleted',
+      desc: '',
+      args: [label],
+    );
+  }
+
+  /// `Restoring overwrites the current profiles with the ones in the backup. Overwritten profiles cannot be recovered. A snapshot of the current data is saved first so you can roll back. Continue?`
+  String get restoreOverwriteProfilesTip {
+    return Intl.message(
+      'Restoring overwrites the current profiles with the ones in the backup. Overwritten profiles cannot be recovered. A snapshot of the current data is saved first so you can roll back. Continue?',
+      name: 'restoreOverwriteProfilesTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Restoring overwrites all current data — profiles and settings — with the backup. Overwritten data cannot be recovered. A snapshot of the current data is saved first so you can roll back. Continue?`
+  String get restoreOverwriteAllTip {
+    return Intl.message(
+      'Restoring overwrites all current data — profiles and settings — with the backup. Overwritten data cannot be recovered. A snapshot of the current data is saved first so you can roll back. Continue?',
+      name: 'restoreOverwriteAllTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A pre-restore snapshot was saved to {path}.`
+  String restoreSnapshotSaved(Object path) {
+    return Intl.message(
+      'A pre-restore snapshot was saved to $path.',
+      name: 'restoreSnapshotSaved',
+      desc: '',
+      args: [path],
+    );
+  }
+
+  /// `Prune orphaned cache files that no profile or provider references? Referenced files are kept.`
+  String get pruneCacheTip {
+    return Intl.message(
+      'Prune orphaned cache files that no profile or provider references? Referenced files are kept.',
+      name: 'pruneCacheTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pruned {count} cache files.`
+  String pruneCacheDone(Object count) {
+    return Intl.message(
+      'Pruned $count cache files.',
+      name: 'pruneCacheDone',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Delete {count} excluded SSIDs?`
+  String deleteSsidsTip(Object count) {
+    return Intl.message(
+      'Delete $count excluded SSIDs?',
+      name: 'deleteSsidsTip',
+      desc: '',
+      args: [count],
     );
   }
 

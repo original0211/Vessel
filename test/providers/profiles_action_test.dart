@@ -11,6 +11,7 @@ import 'package:kfusion/l10n/l10n.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/providers/action.dart';
 import 'package:kfusion/providers/app.dart';
+import 'package:kfusion/providers/config.dart';
 import 'package:kfusion/providers/core.dart';
 import 'package:kfusion/providers/database.dart';
 import 'package:kfusion/state.dart';
@@ -237,6 +238,114 @@ void main() {
       );
       expect(container.read(profilesProvider), isEmpty);
       verifyNever(() => core.validateConfig(any()));
+    });
+  });
+
+  group('deleteProfile undo', () {
+    Profile profile(int id, String label) => Profile(
+      id: id,
+      label: label,
+      autoUpdateDuration: Duration.zero,
+      order: id,
+    );
+
+    Future<void> seed(WidgetTester tester) async {
+      when(() => core.clearEffect(any())).thenAnswer((_) async => '');
+      final profiles = [
+        profile(1, 'Alpha'),
+        profile(2, 'Beta'),
+        profile(3, 'Gamma'),
+      ];
+      (container.read(profilesProvider.notifier) as TestProfiles).replace(
+        profiles,
+      );
+      for (final item in profiles) {
+        final path = await tester.runAsync(
+          () => appPath.getProfilePath(item.id.toString()),
+        );
+        File(path!)
+          ..createSync(recursive: true)
+          ..writeAsStringSync('proxies: [] # ${item.label}');
+      }
+      container.listen(currentProfileIdProvider, (_, _) {});
+      container.read(currentProfileIdProvider.notifier).value = 2;
+      await pumpHost(tester);
+    }
+
+    testWidgets('undo restores the profile verbatim at its place', (
+      tester,
+    ) async {
+      await seed(tester);
+
+      await tester.runAsync(
+        () => container.read(profilesActionProvider.notifier).deleteProfile(2),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(container.read(profilesProvider).map((item) => item.label), [
+        'Alpha',
+        'Gamma',
+      ]);
+      expect(container.read(currentProfileIdProvider), 1);
+      final deletedFile = File(
+        (await tester.runAsync(() => appPath.getProfilePath('2')))!,
+      );
+      expect(deletedFile.existsSync(), isFalse);
+      expect(
+        find.text(currentAppLocalizations.profileDeleted('Beta')),
+        findsOne,
+      );
+
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.ensureVisible(find.text(currentAppLocalizations.undo));
+      await tester.tap(find.text(currentAppLocalizations.undo));
+      for (var i = 0; i < 50; i++) {
+        if (container.read(profilesProvider).length == 3) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+
+      final restored = container.read(profilesProvider);
+      expect(restored.map((item) => item.label), ['Alpha', 'Beta', 'Gamma']);
+      expect(restored[1].order, 2);
+      expect(container.read(currentProfileIdProvider), 2);
+      expect(deletedFile.readAsStringSync(), 'proxies: [] # Beta');
+    });
+
+    testWidgets('undo of a non-current profile keeps the current one', (
+      tester,
+    ) async {
+      await seed(tester);
+
+      await tester.runAsync(
+        () => container.read(profilesActionProvider.notifier).deleteProfile(3),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(container.read(currentProfileIdProvider), 2);
+
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.ensureVisible(find.text(currentAppLocalizations.undo));
+      await tester.tap(find.text(currentAppLocalizations.undo));
+      for (var i = 0; i < 50; i++) {
+        if (container.read(profilesProvider).length == 3) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+
+      expect(container.read(profilesProvider).map((item) => item.label), [
+        'Alpha',
+        'Beta',
+        'Gamma',
+      ]);
+      expect(container.read(currentProfileIdProvider), 2);
     });
   });
 

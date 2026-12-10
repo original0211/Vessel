@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:kfusion/common/common.dart';
+import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/providers/action.dart';
 import 'package:kfusion/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,7 +37,21 @@ class DeveloperView extends ConsumerWidget {
       ),
       HaraRow(
         onTap: () async {
-          await ref.read(storeActionProvider.notifier).shakingStore();
+          final res = await dialogs.showMessage(
+            message: TextSpan(text: appLocalizations.pruneCacheTip),
+            destructive: true,
+            confirmText: appLocalizations.pruneCache,
+          );
+          if (res != true) {
+            return;
+          }
+          final count = await ref
+              .read(storeActionProvider.notifier)
+              .shakingStore();
+          dialogs.showNotifier(
+            appLocalizations.pruneCacheDone(count),
+            level: MessageLevel.success,
+          );
         },
         child: Text(
           appLocalizations.pruneCache,

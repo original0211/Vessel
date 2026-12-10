@@ -27,6 +27,13 @@ class TestProfiles extends Profiles {
   }
 
   @override
+  Future<void> restore(Profile profile, int index) async {
+    if (state.any((item) => item.id == profile.id)) return;
+    state = List<Profile>.from(state)
+      ..insert(index.clamp(0, state.length), profile);
+  }
+
+  @override
   void reorder(List<Profile> profiles) {
     state = List.of(profiles);
   }
