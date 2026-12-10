@@ -113,9 +113,6 @@ flutter:
     - family: Twemoji
       fonts:
         - asset: assets/fonts/Twemoji.Mozilla.ttf
-    - family: NotoSerifSC
-      fonts:
-        - asset: assets/fonts/NotoSerifSC-Regular.ttf
 flutter_intl:
   enabled: true
   class_name: AppLocalizations

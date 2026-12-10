@@ -505,25 +505,28 @@ void main() {
       expect(source.contains('Glyph.strokeWidth'), isFalse);
     });
 
-    // Display serif (D28-06): declared once in the pubspec, token layer only.
-    test('the display serif is bundled and named only in the token layer', () {
-      expect(HaraText.displayFamily, 'NotoSerifSC');
+    test('the display serif is retired: no bundled subset, no serif '
+        'family named in lib, titles are sans 600', () {
       final pubspec = read('pubspec.yaml');
-      expect(pubspec, contains('family: NotoSerifSC'));
-      expect(pubspec, contains('assets/fonts/NotoSerifSC-Regular.ttf'));
-      final asset = File('assets/fonts/NotoSerifSC-Regular.ttf');
-      expect(asset.existsSync(), isTrue);
-      expect(asset.lengthSync(), greaterThan(500000));
+      expect(pubspec.contains('NotoSerifSC'), isFalse);
+      expect(
+        File('assets/fonts/NotoSerifSC-Regular.ttf').existsSync(),
+        isFalse,
+      );
       final offenders = <String>[];
       for (final file in libFiles()) {
-        if (file.path.endsWith(tokenLayer)) continue;
-        if (file.readAsStringSync().contains('NotoSerifSC')) {
-          offenders.add(file.path);
+        final source = file.readAsStringSync();
+        for (final name in const [
+          'NotoSerifSC',
+          'Songti',
+          'STSong',
+          'SimSun',
+          'display: true',
+        ]) {
+          if (source.contains(name)) offenders.add('${file.path}: $name');
         }
       }
       expect(offenders, isEmpty, reason: offenders.join('\n'));
-      final source = read(tokenLayer);
-      expect('display: true'.allMatches(source).length, 2);
     });
 
     // Dialogs and the navigation bar stand on the palette surface step.

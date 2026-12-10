@@ -178,15 +178,6 @@ extension HaraPaletteContext on BuildContext {
 /// The A type scale. Sizes, weights and tracking are the settled values of
 /// the design spec; nothing here falls back to a second reading.
 abstract final class HaraText {
-  // Display steps read the bundled serif subset, with platform serif fallback.
-  static const displayFamily = 'NotoSerifSC';
-  static const displayFallback = <String>[
-    'Noto Serif CJK SC',
-    'Songti SC',
-    'STSong',
-    'SimSun',
-  ];
-
   static TextStyle _of(
     BuildContext context, {
     required double size,
@@ -194,15 +185,12 @@ abstract final class HaraText {
     FontWeight weight = FontWeight.w400,
     double? letterSpacing,
     bool mono = false,
-    bool display = false,
   }) {
     return TextStyle(
       fontSize: size,
       fontWeight: weight,
       letterSpacing: letterSpacing,
       color: color,
-      fontFamily: display ? displayFamily : null,
-      fontFamilyFallback: display ? displayFallback : null,
       fontFeatures: mono ? const [FontFeature.tabularFigures()] : null,
     );
   }
@@ -212,7 +200,7 @@ abstract final class HaraText {
   }
 
   static TextStyle pageTitle(BuildContext context, Color color) {
-    return _of(context, size: 20, color: color, display: true);
+    return _of(context, size: 20, color: color, weight: FontWeight.w600);
   }
 
   static TextStyle status(BuildContext context, Color color) {
@@ -266,7 +254,7 @@ abstract final class HaraText {
       size: 11,
       letterSpacing: 3,
       color: color,
-      display: true,
+      weight: FontWeight.w600,
     );
   }
 

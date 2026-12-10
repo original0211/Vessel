@@ -38,7 +38,6 @@ void main() {
       FontWeight weight = FontWeight.w400,
       double? letterSpacing,
       bool mono = false,
-      bool serif = false,
     }) {
       expect(style.fontSize, size);
       expect(style.fontWeight, weight);
@@ -48,15 +47,16 @@ void main() {
         style.fontFeatures,
         mono ? const [FontFeature.tabularFigures()] : isNull,
       );
-      expect(style.fontFamily, serif ? HaraText.displayFamily : isNull);
-      expect(
-        style.fontFamilyFallback,
-        serif ? HaraText.displayFallback : isNull,
-      );
+      expect(style.fontFamily, isNull);
+      expect(style.fontFamilyFallback, isNull);
     }
 
     check(HaraText.brand(context, color), size: 10, letterSpacing: 3.4);
-    check(HaraText.pageTitle(context, color), size: 20, serif: true);
+    check(
+      HaraText.pageTitle(context, color),
+      size: 20,
+      weight: FontWeight.w600,
+    );
     check(
       HaraText.status(context, color),
       size: 15,
@@ -82,7 +82,7 @@ void main() {
       HaraText.sectionTitle(context, color),
       size: 11,
       letterSpacing: 3,
-      serif: true,
+      weight: FontWeight.w600,
     );
     check(
       HaraText.nodeName(context, color, current: true),
