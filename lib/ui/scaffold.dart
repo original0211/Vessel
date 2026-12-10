@@ -1179,8 +1179,12 @@ double appBarActionInset(bool compact) => compact ? 16 : 20;
 
 double _iconActionInset(bool isMobileView) => isMobileView ? 4 : 8;
 
-double appBarLeadingWidth(bool compact) =>
-    TonalButtonSize.bar.button + appBarActionInset(compact) * 2;
+double appBarLeadingWidth(BuildContext context, bool compact) {
+  final button = AppTapTarget.minOf(context) > TonalButtonSize.bar.button
+      ? AppTapTarget.minOf(context)
+      : TonalButtonSize.bar.button;
+  return button + appBarActionInset(compact) * 2;
+}
 
 /// A phone view or a sheet: an iOS compact width.
 bool _isCompactBar(BuildContext context, bool isMobileView) {
@@ -1244,7 +1248,7 @@ class AppBarInsetScope extends StatelessWidget {
     return Theme(
       data: theme.copyWith(
         appBarTheme: theme.appBarTheme.copyWith(
-          leadingWidth: appBarLeadingWidth(compact),
+          leadingWidth: appBarLeadingWidth(context, compact),
           toolbarHeight: pageToolbarHeight,
         ),
       ),
@@ -1276,17 +1280,28 @@ class _TitleMenuButton extends StatelessWidget {
       hoverColor: Colors.transparent,
       highlightColor: Colors.transparent,
       splashFactory: NoSplash.splashFactory,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: compact ? 2 : 4,
-        children: [
-          Flexible(child: Text(title)),
-          GlyphIcon(
-            AppGlyphs.chevronDown,
-            size: compact ? 16 : 20,
-            color: context.colorScheme.onSurfaceVariant,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: AppTapTarget.minOf(context),
+          minHeight: AppTapTarget.minOf(context),
+        ),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: compact ? 2 : 4,
+            children: [
+              Flexible(child: Text(title)),
+              GlyphIcon(
+                AppGlyphs.chevronDown,
+                size: compact ? 16 : 20,
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

@@ -1208,12 +1208,20 @@ class _FindOptionToggle extends StatelessWidget {
                 foregroundColor: selected
                     ? colorScheme.onPrimary
                     : colorScheme.onSurfaceVariant,
-                fixedSize: Size.square(TonalButtonSize.compact.button),
-                minimumSize: Size.square(TonalButtonSize.compact.button),
+                fixedSize: Size.square(
+                  AppTapTarget.minOf(context) > TonalButtonSize.compact.button
+                      ? AppTapTarget.minOf(context)
+                      : TonalButtonSize.compact.button,
+                ),
+                minimumSize: Size.square(
+                  AppTapTarget.minOf(context) > TonalButtonSize.compact.button
+                      ? AppTapTarget.minOf(context)
+                      : TonalButtonSize.compact.button,
+                ),
                 padding: EdgeInsets.zero,
                 iconSize: TonalButtonSize.compact.icon,
                 visualDensity: VisualDensity.standard,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                tapTargetSize: MaterialTapTargetSize.padded,
               ),
             )
             .merge(focusRingStyle(context.haraPalette, standsOff: selected)),

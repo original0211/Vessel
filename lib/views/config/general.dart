@@ -406,37 +406,40 @@ class CoreSwitchCard extends StatelessWidget {
       child: InkWell(
         customBorder: AppShape.none,
         onTap: switching || selected ? null : () => onSelectCore(kind),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
-            children: [
-              DashboardDiscMotif(
-                size: 20,
-                color: selected ? palette.ink : palette.sub,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  coreKindDisplayName(kind),
-                  style: HaraText.nodeName(
-                    context,
-                    palette.ink,
-                    current: selected,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: AppTapTarget.minOf(context)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Row(
+              children: [
+                DashboardDiscMotif(
+                  size: 20,
+                  color: selected ? palette.ink : palette.sub,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    coreKindDisplayName(kind),
+                    style: HaraText.nodeName(
+                      context,
+                      palette.ink,
+                      current: selected,
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                running ? localizations.running : localizations.notRunning,
-                style: HaraText.statusNode(
-                  context,
-                  running ? palette.sub : palette.dim,
+                Text(
+                  running ? localizations.running : localizations.notRunning,
+                  style: HaraText.statusNode(
+                    context,
+                    running ? palette.sub : palette.dim,
+                  ),
                 ),
-              ),
-              if (selected) ...[
-                const SizedBox(width: 8),
-                SelectionCheck(color: palette.ink),
+                if (selected) ...[
+                  const SizedBox(width: 8),
+                  SelectionCheck(color: palette.ink),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

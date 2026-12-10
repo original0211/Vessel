@@ -744,9 +744,20 @@ class _HaraDelay extends ConsumerWidget {
       onTap: () => ref
           .read(proxiesActionProvider.notifier)
           .proxyDelayTest(proxy, group.testUrl),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-        child: _content(context, palette, delay, stability),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: AppTapTarget.minOf(context),
+          minHeight: AppTapTarget.minOf(context),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+          child: Align(
+            alignment: Alignment.centerRight,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: _content(context, palette, delay, stability),
+          ),
+        ),
       ),
     );
   }

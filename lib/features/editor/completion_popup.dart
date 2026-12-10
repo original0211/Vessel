@@ -31,8 +31,11 @@ class _EditorCompletionPopupState extends State<EditorCompletionPopup> {
     fontSize: (widget.textStyle.fontSize ?? 14) * 0.85,
   );
 
-  double get _itemExtent =>
-      (widget.textStyle.fontSize ?? 14) * 2 + _suggestionItemGap;
+  double _itemExtentOf(BuildContext context) {
+    final extent = (widget.textStyle.fontSize ?? 14) * 2 + _suggestionItemGap;
+    final hit = AppTapTarget.minOf(context);
+    return extent > hit ? extent : hit;
+  }
 
   // The list pads its ends by the inset less half a gap, so the first and
   // last highlight sit as far from the edge as from the sides.
@@ -58,8 +61,8 @@ class _EditorCompletionPopupState extends State<EditorCompletionPopup> {
       return;
     }
     final position = _scrollController.position;
-    final top = index * _itemExtent;
-    final bottom = top + _itemExtent + _listPadding * 2;
+    final top = index * _itemExtentOf(context);
+    final bottom = top + _itemExtentOf(context) + _listPadding * 2;
     final target = math.max(
       math.min(position.pixels, top),
       bottom - position.viewportDimension,
@@ -200,7 +203,7 @@ class _EditorCompletionPopupState extends State<EditorCompletionPopup> {
                   horizontal: _suggestionInset,
                   vertical: _listPadding,
                 ),
-                itemExtent: _itemExtent,
+                itemExtent: _itemExtentOf(context),
                 itemCount: widget.details.suggestions.length,
                 itemBuilder: (context, index) =>
                     _buildItem(context, index, widths.labels[index], rowWidth),

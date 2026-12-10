@@ -477,27 +477,35 @@ class _CoreKindField extends ConsumerWidget {
       onTap: selected
           ? null
           : () => ref.read(coreKindsProvider.notifier).setKind(profileId, kind),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: IntrinsicWidth(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                coreKindDisplayName(kind),
-                style: HaraText.mode(
-                  context,
-                  selected ? palette.ink : palette.dim,
-                  selected: selected,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: AppTapTarget.minOf(context),
+          minHeight: AppTapTarget.minOf(context),
+        ),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          widthFactor: 1,
+          heightFactor: 1,
+          child: IntrinsicWidth(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  coreKindDisplayName(kind),
+                  style: HaraText.mode(
+                    context,
+                    selected ? palette.ink : palette.dim,
+                    selected: selected,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 5),
-              Container(
-                height: 1.2,
-                color: selected ? palette.ink : HaraPalette.transparent,
-              ),
-            ],
+                const SizedBox(height: 5),
+                Container(
+                  height: 1.2,
+                  color: selected ? palette.ink : HaraPalette.transparent,
+                ),
+              ],
+            ),
           ),
         ),
       ),

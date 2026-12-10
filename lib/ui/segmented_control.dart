@@ -24,8 +24,9 @@ class SegmentedControl<T> extends StatelessWidget {
     final colorScheme = context.colorScheme;
     final count = segments.length;
     final index = segments.indexWhere((segment) => segment.$1 == value);
+    final hit = AppTapTarget.minOf(context);
     return Container(
-      height: _height,
+      height: hit + _inset * 2 > _height ? hit + _inset * 2 : _height,
       padding: const EdgeInsets.all(_inset),
       decoration: ShapeDecoration(
         color: context.raisedSurfaceLevel.colorOf(colorScheme),

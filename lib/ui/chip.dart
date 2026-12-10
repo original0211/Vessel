@@ -44,24 +44,47 @@ class CommonChip extends StatelessWidget {
             ),
           ),
           if (onDeleted != null)
-            InkWell(
-              onTap: onDeleted,
-              customBorder: AppShape.circle,
-              focusColor: focusWashColor(context.haraPalette),
-              child: GlyphIcon(
-                AppGlyphs.close,
-                size: 14,
-                color: foregroundColor,
-              ),
-            ),
+            GlyphIcon(AppGlyphs.close, size: 14, color: foregroundColor),
         ],
       ),
     );
-    return Material(
+    final pill = Material(
       color: context.raisedSurfaceLevel.colorOf(colorScheme),
       shape: AppShape.full,
       clipBehavior: Clip.antiAlias,
       child: content,
+    );
+    if (onDeleted == null) return pill;
+    // The pill visual centres in the delete hit target's layout height.
+    final hit = AppTapTarget.minOf(context);
+    final extra = (hit - 14) / 2 - 6;
+    return Padding(
+      padding: EdgeInsets.only(right: extra > 0 ? extra : 0),
+      child: SizedBox(
+        height: hit,
+        child: Stack(
+          alignment: Alignment.center,
+          clipBehavior: Clip.none,
+          children: [
+            pill,
+            Positioned(
+              right: 6 - (hit - 14) / 2,
+              top: 0,
+              bottom: 0,
+              width: hit,
+              child: Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  onTap: onDeleted,
+                  customBorder: AppShape.circle,
+                  focusColor: focusWashColor(context.haraPalette),
+                  child: SizedBox.square(dimension: hit),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -102,13 +125,34 @@ class TonalChip extends StatelessWidget {
         ),
       ),
     );
+    if (onPressed == null) {
+      return Material(
+        color: color,
+        shape: AppShape.full,
+        clipBehavior: Clip.antiAlias,
+        child: content,
+      );
+    }
+    final hit = AppTapTarget.minOf(context);
     return Material(
-      color: color,
-      shape: AppShape.full,
-      clipBehavior: Clip.antiAlias,
-      child: onPressed == null
-          ? content
-          : InkWell(onTap: onPressed, child: content),
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onPressed,
+        customBorder: AppShape.full,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minWidth: hit, minHeight: hit),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Material(
+              color: color,
+              shape: AppShape.full,
+              clipBehavior: Clip.antiAlias,
+              child: content,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

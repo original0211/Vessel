@@ -28,6 +28,11 @@ const _pendingBudget = Duration(seconds: 45);
 const _stickyExtent = 48.0;
 const _chipRailExtent = 40.0;
 
+double _chipRailHeightOf(BuildContext context) {
+  final hit = AppTapTarget.minOf(context);
+  return hit > _chipRailExtent ? hit : _chipRailExtent;
+}
+
 String _coreName(CoreKind kind) {
   return switch (kind) {
     CoreKind.mihomo => 'mihomo',
@@ -861,7 +866,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     String? exitGroupName,
   ) {
     return SizedBox(
-      height: _chipRailExtent,
+      height: _chipRailHeightOf(context),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: groups.length,
@@ -1013,25 +1018,38 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
               if (mode == item) return;
               ref.read(setupActionProvider.notifier).changeMode(item);
             },
-            child: IntrinsicWidth(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    item.label,
-                    style: HaraText.mode(
-                      context,
-                      item == mode ? palette.ink : palette.dim,
-                      selected: item == mode,
-                    ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minWidth: AppTapTarget.minOf(context),
+                minHeight: AppTapTarget.minOf(context),
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                widthFactor: 1,
+                heightFactor: 1,
+                child: IntrinsicWidth(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        item.label,
+                        style: HaraText.mode(
+                          context,
+                          item == mode ? palette.ink : palette.dim,
+                          selected: item == mode,
+                        ),
+                      ),
+                      const SizedBox(height: HaraSpace.modeUnderlineGap),
+                      Container(
+                        height: HaraSpace.modeUnderline,
+                        color: item == mode
+                            ? palette.ink
+                            : HaraPalette.transparent,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: HaraSpace.modeUnderlineGap),
-                  Container(
-                    height: HaraSpace.modeUnderline,
-                    color: item == mode ? palette.ink : HaraPalette.transparent,
-                  ),
-                ],
+                ),
               ),
             ),
           ),

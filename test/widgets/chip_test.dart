@@ -49,14 +49,17 @@ void main() {
       final icon = tester.widget<GlyphIcon>(find.byType(GlyphIcon));
       expect(icon.glyph, AppGlyphs.close);
       expect(icon.size, 14);
-      final padding = tester.widget<Padding>(
-        find
-            .descendant(
+      final padding = tester
+          .widgetList<Padding>(
+            find.descendant(
               of: find.byType(CommonChip),
               matching: find.byType(Padding),
-            )
-            .first,
-      );
+            ),
+          )
+          .firstWhere(
+            (padding) =>
+                padding.padding == const EdgeInsets.fromLTRB(8, 3, 6, 3),
+          );
       expect(padding.padding, const EdgeInsets.fromLTRB(8, 3, 6, 3));
       await tester.tap(find.byType(InkWell));
       expect(deleted, 1);

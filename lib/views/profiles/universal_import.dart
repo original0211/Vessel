@@ -346,20 +346,23 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                       targetBuilder: (open) => InkWell(
                         customBorder: AppShape.none,
                         onTap: open,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              routingTemplateLabel(l10n, currentTemplate),
-                              style: HaraText.nodeName(
-                                context,
-                                palette.ink,
-                                current: false,
+                        child: MinTapTarget(
+                          alignment: Alignment.centerRight,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                routingTemplateLabel(l10n, currentTemplate),
+                                style: HaraText.nodeName(
+                                  context,
+                                  palette.ink,
+                                  current: false,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 4),
-                            GlyphIcon(AppGlyphs.picker, color: palette.sub),
-                          ],
+                              const SizedBox(width: 4),
+                              GlyphIcon(AppGlyphs.picker, color: palette.sub),
+                            ],
+                          ),
                         ),
                       ),
                       popupBuilder: (_) => CommonPopupMenu(
@@ -581,11 +584,14 @@ class _HaraPrimaryAction extends StatelessWidget {
       child: InkWell(
         customBorder: AppShape.none,
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: _HaraUnderlinedAction(
-            label: label,
-            color: onTap == null ? palette.dim : palette.ink,
+        child: MinTapTarget(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: _HaraUnderlinedAction(
+              label: label,
+              color: onTap == null ? palette.dim : palette.ink,
+            ),
           ),
         ),
       ),
@@ -607,13 +613,16 @@ class _HaraTextAction extends StatelessWidget {
       child: InkWell(
         customBorder: AppShape.none,
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Text(
-            label,
-            style: HaraText.action(
-              context,
-              onTap == null ? palette.dim : palette.sub,
+        child: MinTapTarget(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Text(
+              label,
+              style: HaraText.action(
+                context,
+                onTap == null ? palette.dim : palette.sub,
+              ),
             ),
           ),
         ),

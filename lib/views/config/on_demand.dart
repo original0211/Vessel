@@ -209,7 +209,12 @@ class _OnDemandViewState extends ConsumerState<OnDemandView>
             padding: const EdgeInsets.symmetric(
               horizontal: _authorizeButtonPadding,
             ),
-            minimumSize: const Size(_minAuthorizeButtonWidth, 40),
+            minimumSize: Size(
+              _minAuthorizeButtonWidth,
+              AppTapTarget.minOf(context) > 40
+                  ? AppTapTarget.minOf(context)
+                  : 40,
+            ),
             shape: AppShape.controlOf(context),
             side: BorderSide(color: palette.line, width: HaraSpace.hairline),
           ),

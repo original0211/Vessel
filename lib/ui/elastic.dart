@@ -229,7 +229,10 @@ class _ElasticPressState extends State<ElasticPress>
   void _pullToward(Offset position) {
     final box = context.findRenderObject()! as RenderBox;
     final panel = widget.panelOf?.call(box) ?? Offset.zero & box.size;
-    final limit = widget.maxPull ?? panel.shortestSide * _pullLimit;
+    // The pull caps at the bar button's visual size: a hit target grown
+    // to the touch floor must not swell further than the visual did.
+    final limit =
+        widget.maxPull ?? math.min(panel.shortestSide, 44) * _pullLimit;
     final pull = widget.pullPastEdges
         ? position -
               Offset(

@@ -13,6 +13,14 @@ const _recordCellLineHeight = 20.0;
 const _recordHeaderLineHeight = 16.0;
 const _recordRowPadding = 8.0;
 
+double _rowHeightOf(BuildContext context) {
+  final height =
+      MediaQuery.textScalerOf(context).scale(_recordCellLineHeight) +
+      _recordRowPadding * 2;
+  final hit = AppTapTarget.minOf(context);
+  return height > hit ? height : hit;
+}
+
 class RecordColumn<T> {
   final TableColumn layout;
   final Widget Function(BuildContext context, T item) cell;
@@ -204,9 +212,7 @@ class _RecordTableFrameState<T> extends ConsumerState<RecordTableFrame<T>>
         width - _recordTableMargin * 2,
         columnWidths,
       ),
-      rowHeight:
-          MediaQuery.textScalerOf(context).scale(_recordCellLineHeight) +
-          _recordRowPadding * 2,
+      rowHeight: _rowHeightOf(context),
     );
   }
 

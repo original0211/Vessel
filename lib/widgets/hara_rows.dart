@@ -7,6 +7,7 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kfusion/common/common.dart';
+import 'package:kfusion/ui/button.dart';
 import 'package:kfusion/ui/context.dart';
 import 'package:kfusion/ui/dialog.dart';
 import 'package:kfusion/ui/hara.dart';
@@ -33,11 +34,20 @@ class HaraRow extends StatelessWidget {
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            vertical: HaraSpace.nodeRowVertical,
+        ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: onTap == null ? 0 : AppTapTarget.minOf(context),
           ),
-          child: child,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              vertical: HaraSpace.nodeRowVertical,
+            ),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              heightFactor: 1,
+              child: child,
+            ),
+          ),
         ),
         HaraHairline(color: palette.line),
       ],
@@ -283,16 +293,19 @@ class HaraOptionsRow<T> extends StatelessWidget {
                 return InkWell(
                   customBorder: AppShape.none,
                   onTap: open,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        textBuilder(value),
-                        style: HaraText.statusNode(context, palette.sub),
-                      ),
-                      const SizedBox(width: 4),
-                      GlyphIcon(AppGlyphs.picker, color: palette.sub),
-                    ],
+                  child: MinTapTarget(
+                    alignment: Alignment.centerRight,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          textBuilder(value),
+                          style: HaraText.statusNode(context, palette.sub),
+                        ),
+                        const SizedBox(width: 4),
+                        GlyphIcon(AppGlyphs.picker, color: palette.sub),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -329,20 +342,30 @@ class HaraAddRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: HaraSpace.addRowVertical,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: HaraText.addRow(context, palette.sub),
-                  ),
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: AppTapTarget.minOf(context)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: HaraSpace.addRowVertical,
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                heightFactor: 1,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: HaraText.addRow(context, palette.sub),
+                      ),
+                    ),
+                    Text(
+                      '→',
+                      style: HaraText.addRowArrow(context, palette.sub),
+                    ),
+                  ],
                 ),
-                Text('→', style: HaraText.addRowArrow(context, palette.sub)),
-              ],
+              ),
             ),
           ),
           HaraHairline(color: palette.line),

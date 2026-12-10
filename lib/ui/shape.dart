@@ -26,12 +26,25 @@ abstract final class AppCorner {
   static double cardOf(BuildContext context) =>
       cardFor(Theme.of(context).platform);
 
+  static bool isTouch(TargetPlatform platform) => _isTouch(platform);
+
   static double fit(double shortestSide, TargetPlatform platform) {
     final limit = shortestSide / 3;
     if (limit >= cardFor(platform)) return cardFor(platform);
     if (limit >= controlFor(platform)) return controlFor(platform);
     return none;
   }
+}
+
+/// Hit-target floor, design system v3.0: 48 dp on touch platforms,
+/// 32 dp on desktop (macOS and Linux take the desktop tier). The visual
+/// may stay smaller where the hit area can grow past it.
+abstract final class AppTapTarget {
+  static double minFor(TargetPlatform platform) =>
+      AppCorner.isTouch(platform) ? 48 : 32;
+
+  static double minOf(BuildContext context) =>
+      minFor(Theme.of(context).platform);
 }
 
 abstract final class AppRadius {

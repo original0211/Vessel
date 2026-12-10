@@ -274,8 +274,12 @@ void main() {
       for (final press in presses) {
         final box = press.renderObject! as RenderBox;
         final rest = box.localToGlobal(Offset.zero) & box.size;
-        // A press swells an eighth of the button and pulls 7/32 further.
-        final swell = rest.inflate(rest.shortestSide * 11 / 32);
+        // A press swells an eighth of the button and pulls 7/32 of the
+        // 44 dp visual further, however far the hit target grew.
+        final swell = rest.inflate(
+          rest.shortestSide / 16 +
+              (rest.shortestSide < 44 ? rest.shortestSide : 44) * 7 / 32,
+        );
         for (final clip in _clipsAbove(box)) {
           expect(clip.expandToInclude(swell), clip);
         }

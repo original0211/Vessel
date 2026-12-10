@@ -514,7 +514,7 @@ class _AlertAction extends StatelessWidget {
               textStyle: isDefault || destructive
                   ? actionStyle
                   : actionStyle.copyWith(fontWeight: FontWeight.w400),
-              minimumSize: const Size(0, _actionHeight),
+              minimumSize: Size(AppTapTarget.minOf(context), _actionHeight),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               shape: AppShape.controlOf(context),
               visualDensity: VisualDensity.standard,

@@ -101,7 +101,8 @@ void main() {
 
     expect(withActions.topLeft, bare.topLeft);
     expect(tester.getSize(find.byType(ListHeader)).height, bareHeader.height);
-    expect(button.height, TonalButtonSize.section.button);
+    // The section tier grows to the touch floor on the test platform.
+    expect(button.height, AppTapTarget.minFor(TargetPlatform.android));
     expect(button.center.dy, closeTo(withActions.center.dy, 1));
     expect(
       tester.getBottomLeft(find.byType(ListHeader)).dy - button.bottom,

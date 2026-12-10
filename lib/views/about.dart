@@ -194,13 +194,16 @@ class _AboutHero extends StatelessWidget {
           child: InkWell(
             customBorder: AppShape.none,
             onTap: isCheckingUpdate ? null : onCheckUpdate,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Text(
-                appLocalizations.checkUpdate,
-                style: HaraText.action(
-                  context,
-                  isCheckingUpdate ? palette.dim : palette.ink,
+            child: MinTapTarget(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Text(
+                  appLocalizations.checkUpdate,
+                  style: HaraText.action(
+                    context,
+                    isCheckingUpdate ? palette.dim : palette.ink,
+                  ),
                 ),
               ),
             ),

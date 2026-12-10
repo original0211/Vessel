@@ -146,7 +146,11 @@ class RecordLabel extends StatelessWidget {
           .copyWith(color: tone.accentColor(context)),
     );
     if (onPressed == null) return text;
-    return GestureDetector(onTap: onPressed, child: text);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onPressed,
+      child: MinTapTarget(alignment: Alignment.centerLeft, child: text),
+    );
   }
 }
 

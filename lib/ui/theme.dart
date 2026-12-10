@@ -1,6 +1,7 @@
 import 'package:kfusion/ui/color.dart';
 import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/metrics.dart';
+import 'package:kfusion/ui/shape.dart';
 import 'package:kfusion/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,8 +16,9 @@ class CommonMinFilledButtonTheme extends StatelessWidget {
       data: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          visualDensity: VisualDensity.compact,
+          minimumSize: Size.square(AppTapTarget.minOf(context)),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
         ).merge(FilledButtonTheme.of(context).style),
       ),
       child: child,
@@ -35,8 +37,9 @@ class CommonMinIconButtonTheme extends StatelessWidget {
       data: IconButtonThemeData(
         style: IconButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 4),
-          visualDensity: VisualDensity.compact,
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          minimumSize: Size.square(AppTapTarget.minOf(context)),
+          visualDensity: VisualDensity.standard,
+          tapTargetSize: MaterialTapTargetSize.padded,
           iconSize: 20.ap(context),
         ).merge(IconButtonTheme.of(context).style),
       ),

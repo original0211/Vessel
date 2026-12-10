@@ -380,16 +380,19 @@ class _LocaleRow extends ConsumerWidget {
               return InkWell(
                 customBorder: AppShape.none,
                 onTap: open,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      _label(context, currentLocale),
-                      style: HaraText.statusNode(context, palette.sub),
-                    ),
-                    const SizedBox(width: HaraSpace.localeGlyphGap),
-                    GlyphIcon(AppGlyphs.picker, color: palette.sub),
-                  ],
+                child: MinTapTarget(
+                  alignment: Alignment.centerRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _label(context, currentLocale),
+                        style: HaraText.statusNode(context, palette.sub),
+                      ),
+                      const SizedBox(width: HaraSpace.localeGlyphGap),
+                      GlyphIcon(AppGlyphs.picker, color: palette.sub),
+                    ],
+                  ),
                 ),
               );
             },

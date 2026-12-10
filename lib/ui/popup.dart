@@ -1725,9 +1725,15 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
     )?.position.ensureVisible(row.findRenderObject()!, alignment: alignment);
   }
 
-  double _rowExtentOf(BuildContext context) =>
-      _itemPadding.vertical +
-      MediaQuery.textScalerOf(context).scale(AppTextStyle.subheadline.leading);
+  double _rowExtentOf(BuildContext context) {
+    final extent =
+        _itemPadding.vertical +
+        MediaQuery.textScalerOf(
+          context,
+        ).scale(AppTextStyle.subheadline.leading);
+    final hit = AppTapTarget.minOf(context);
+    return extent > hit ? extent : hit;
+  }
 
   int get _maxVisibleItems => widget.maxVisibleItems ?? _defaultMaxVisibleItems;
 
@@ -2073,43 +2079,54 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
           color: pressed ? Theme.of(context).highlightColor : null,
           shape: AppShape.all(_itemRadiusOf(AppCorner.cardOf(context))),
         ),
-        child: Padding(
-          padding: arrow != null ? _itemArrowPadding : _itemPadding,
-          child: Row(
-            children: [
-              if (item.glyph case final glyph?) ...[
-                GlyphIcon(glyph, size: _itemIconSize, color: foregroundColor),
-                const SizedBox(width: 12),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    EmojiText(
-                      item.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.subheadline
-                          .of(context)
-                          .copyWith(color: foregroundColor),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: AppTapTarget.minOf(context)),
+          child: Padding(
+            padding: arrow != null ? _itemArrowPadding : _itemPadding,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              heightFactor: 1,
+              child: Row(
+                children: [
+                  if (item.glyph case final glyph?) ...[
+                    GlyphIcon(
+                      glyph,
+                      size: _itemIconSize,
+                      color: foregroundColor,
                     ),
-                    if (item.note case final note?) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        note,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyle.footnote
-                            .of(context)
-                            .copyWith(color: foregroundColor.opacity60),
-                      ),
-                    ],
+                    const SizedBox(width: 12),
                   ],
-                ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        EmojiText(
+                          item.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyle.subheadline
+                              .of(context)
+                              .copyWith(color: foregroundColor),
+                        ),
+                        if (item.note case final note?) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            note,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyle.footnote
+                                .of(context)
+                                .copyWith(color: foregroundColor.opacity60),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (arrow != null) ...[const SizedBox(width: 8), arrow],
+                ],
               ),
-              if (arrow != null) ...[const SizedBox(width: 8), arrow],
-            ],
+            ),
           ),
         ),
       ),

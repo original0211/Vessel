@@ -110,9 +110,14 @@ class _HaraProfilesViewState extends ConsumerState<HaraProfilesView> {
       return InkWell(
         customBorder: AppShape.none,
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-          child: Text(label, style: HaraText.pageAction(context, palette.dim)),
+        child: MinTapTarget(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            child: Text(
+              label,
+              style: HaraText.pageAction(context, palette.dim),
+            ),
+          ),
         ),
       );
     }
@@ -377,16 +382,19 @@ class _HaraProfileRow extends ConsumerWidget {
             SingBoxDegradationsView(profile: profile),
           );
         },
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              context.appLocalizations.singBoxDegradationsCount(items.length),
-              style: HaraText.profileMeta(context, palette.sub),
-            ),
-            const SizedBox(width: 6),
-            Text('→', style: HaraText.addRowArrow(context, palette.sub)),
-          ],
+        child: MinTapTarget(
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                context.appLocalizations.singBoxDegradationsCount(items.length),
+                style: HaraText.profileMeta(context, palette.sub),
+              ),
+              const SizedBox(width: 6),
+              Text('→', style: HaraText.addRowArrow(context, palette.sub)),
+            ],
+          ),
         ),
       ),
     ];

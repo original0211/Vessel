@@ -64,11 +64,13 @@ class _ResetAction extends StatelessWidget {
         child: InkWell(
           customBorder: AppShape.none,
           onTap: onPressed,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            child: Text(
-              context.appLocalizations.reset,
-              style: HaraText.action(context, palette.ink),
+          child: MinTapTarget(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Text(
+                context.appLocalizations.reset,
+                style: HaraText.action(context, palette.ink),
+              ),
             ),
           ),
         ),

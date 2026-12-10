@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:kfusion/ui/context.dart';
 import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/icons/icons.dart';
@@ -197,6 +199,10 @@ class TonalButtonTheme extends StatelessWidget {
             )
             .merge(pane)
             .merge(focusRingStyle(context.haraPalette, standsOff: standsOff));
+    final hit = math.max(size.button, AppTapTarget.minOf(context));
+    final tapTargetSize = hit > size.button
+        ? MaterialTapTargetSize.padded
+        : MaterialTapTargetSize.shrinkWrap;
     final iconPane = paneOf((states) => states.contains(WidgetState.selected));
     final filledPane = paneOf(
       (states) => !states.contains(WidgetState.disabled),
@@ -214,13 +220,13 @@ class TonalButtonTheme extends StatelessWidget {
             foregroundColor: foreground,
             disabledBackgroundColor: fill,
             disabledForegroundColor: disabledForeground,
-            fixedSize: Size.square(size.button),
-            minimumSize: Size.square(size.button),
+            fixedSize: Size.square(hit),
+            minimumSize: Size.square(hit),
             shape: AppShape.controlOf(context),
             padding: EdgeInsets.zero,
             iconSize: size.icon,
             visualDensity: VisualDensity.standard,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            tapTargetSize: tapTargetSize,
           ),
         ),
       ),
@@ -236,11 +242,11 @@ class TonalButtonTheme extends StatelessWidget {
                   : null,
               disabledBackgroundColor: grouped ? fill : null,
               disabledForegroundColor: grouped ? disabledForeground : null,
-              minimumSize: Size.square(size.button),
+              minimumSize: Size.square(hit),
               padding: const EdgeInsets.symmetric(horizontal: 14),
               shape: AppShape.controlOf(context),
               visualDensity: VisualDensity.standard,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              tapTargetSize: tapTargetSize,
             ),
           ),
         ),
@@ -251,6 +257,32 @@ class TonalButtonTheme extends StatelessWidget {
       ),
     );
     return _GlassButtons(glass: paned, child: themed);
+  }
+}
+
+/// Grows a small control's hit target to the [AppTapTarget] floor.
+class MinTapTarget extends StatelessWidget {
+  const MinTapTarget({
+    super.key,
+    this.alignment = Alignment.center,
+    required this.child,
+  });
+
+  final Alignment alignment;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final hit = AppTapTarget.minOf(context);
+    return ConstrainedBox(
+      constraints: BoxConstraints(minWidth: hit, minHeight: hit),
+      child: Align(
+        alignment: alignment,
+        widthFactor: 1,
+        heightFactor: 1,
+        child: child,
+      ),
+    );
   }
 }
 

@@ -37,21 +37,18 @@ class HaraNavBar extends StatelessWidget {
           const HaraHairline(),
           SizedBox(
             height: HaraSpace.navHeight - HaraSpace.hairline,
-            child: Padding(
-              padding: const EdgeInsets.only(top: HaraSpace.navTopPadding),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final (index, item) in items.indexed)
-                    Expanded(
-                      child: _HaraNavBarButton(
-                        label: item.label,
-                        current: index == selectedIndex,
-                        onTap: () => onSelected(index),
-                      ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (index, item) in items.indexed)
+                  Expanded(
+                    child: _HaraNavBarButton(
+                      label: item.label,
+                      current: index == selectedIndex,
+                      onTap: () => onSelected(index),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         ],
@@ -172,6 +169,7 @@ class _HaraNavBarButtonState extends State<_HaraNavBarButton> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              const SizedBox(height: HaraSpace.navTopPadding),
               Text(
                 widget.label,
                 maxLines: 1,
@@ -234,7 +232,9 @@ class _HaraNavRailButtonState extends State<_HaraNavRailButton> {
                 : const Border.fromBorderSide(BorderSide.none),
           ),
           child: SizedBox(
-            height: 44,
+            height: AppTapTarget.minOf(context) > 44
+                ? AppTapTarget.minOf(context)
+                : 44,
             child: Row(
               children: [
                 const SizedBox(width: HaraSpace.pageInset),

@@ -401,11 +401,16 @@ class _AccessViewState extends ConsumerState<AccessView>
             child: InkWell(
               customBorder: AppShape.none,
               onTap: () => _handleEnable(true),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: Text(
-                  appLocalizations.turnOn,
-                  style: HaraText.action(context, palette.ink),
+              child: MinTapTarget(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    appLocalizations.turnOn,
+                    style: HaraText.action(context, palette.ink),
+                  ),
                 ),
               ),
             ),
@@ -809,16 +814,19 @@ class _HaraBoundOptions<T> extends ConsumerWidget {
               return InkWell(
                 customBorder: AppShape.none,
                 onTap: open,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      item.textBuilder(value),
-                      style: HaraText.statusNode(context, palette.sub),
-                    ),
-                    const SizedBox(width: 4),
-                    GlyphIcon(AppGlyphs.picker, color: palette.sub),
-                  ],
+                child: MinTapTarget(
+                  alignment: Alignment.centerRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.textBuilder(value),
+                        style: HaraText.statusNode(context, palette.sub),
+                      ),
+                      const SizedBox(width: 4),
+                      GlyphIcon(AppGlyphs.picker, color: palette.sub),
+                    ],
+                  ),
                 ),
               );
             },
