@@ -128,13 +128,13 @@ void main() {
     expect(_buttonFill(tester, 'Cancel'), Colors.transparent);
   });
 
-  testWidgets('the pane is the palette field with a hairline edge', (
+  testWidgets('the pane is the palette surface with a hairline edge', (
     tester,
   ) async {
     await _pumpDialog(tester, ['No', 'Yes']);
 
     final dialog = tester.widget<AlertDialog>(find.byType(AlertDialog));
-    expect(dialog.backgroundColor, HaraPalette.light.bg);
+    expect(dialog.backgroundColor, HaraPalette.light.surface);
     expect(dialog.elevation, 0);
     expect(
       find.descendant(
