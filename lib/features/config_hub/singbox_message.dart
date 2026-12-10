@@ -78,8 +78,13 @@ String singBoxMsgText(AppLocalizations l10n, SingBoxMessage message) {
     SingBoxMsg.dropRules => l10n.singBoxDropRules(_intArg(args, 'count')),
     SingBoxMsg.dropOthers => l10n.singBoxDropOthers(_intArg(args, 'count')),
     SingBoxMsg.startAlreadyRunning => l10n.singBoxDetailStartAlreadyRunning,
-    SingBoxMsg.startExitedEarly => l10n.singBoxDetailStartExitedEarly,
-    SingBoxMsg.startNotReady => l10n.singBoxDetailStartNotReady(
+    SingBoxMsg.startExitedEarly => l10n.singBoxDetailStartExitedEarly(
+      _intArg(args, 'code'),
+    ),
+    SingBoxMsg.startSlow => l10n.singBoxDetailStartSlow(
+      _intArg(args, 'seconds'),
+    ),
+    SingBoxMsg.startChannelTimeout => l10n.singBoxDetailStartChannelTimeout(
       _intArg(args, 'seconds'),
     ),
     SingBoxMsg.switchPortNotReleased => l10n.singBoxDetailSwitchPortNotReleased(

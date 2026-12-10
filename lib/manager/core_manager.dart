@@ -27,6 +27,8 @@ class _CoreContainerState extends ConsumerState<CoreManager>
     with CoreEventListener {
   CoreController get _core => ref.read(coreHandlerProvider);
 
+  DateTime? _mihomoConnectingAt;
+
   @override
   Widget build(BuildContext context) {
     return widget.child;
@@ -75,6 +77,23 @@ class _CoreContainerState extends ConsumerState<CoreManager>
               ? LogLevel.warning
               : LogLevel.info,
         );
+        if (next == CoreStatus.connecting) {
+          _mihomoConnectingAt = DateTime.now();
+        } else if (prev == CoreStatus.connecting &&
+            _mihomoConnectingAt != null) {
+          final elapsed = DateTime.now().difference(_mihomoConnectingAt!);
+          _mihomoConnectingAt = null;
+          commonPrint.log(
+            next == CoreStatus.connected
+                ? 'mihomo cold start ready: '
+                      'elapsedMs=${elapsed.inMilliseconds}'
+                : 'mihomo start failed: '
+                      'elapsedMs=${elapsed.inMilliseconds}',
+            logLevel: next == CoreStatus.connected
+                ? LogLevel.info
+                : LogLevel.warning,
+          );
+        }
       }
       if (next == CoreStatus.connected && prev != CoreStatus.connected) {
         _syncLogStream();

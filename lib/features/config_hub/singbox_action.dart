@@ -812,6 +812,27 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           'sing-box: $line',
           logLevel: singBoxLineLevel(line),
         ),
+        onSlowStart: (message) {
+          commonPrint.log(
+            'sing-box start slow: code=${message.code.name} '
+            'graceSeconds=${message.args['seconds']}',
+            logLevel: LogLevel.warning,
+          );
+          final current = state.value;
+          if (current?.state == SingBoxState.starting) {
+            state = AsyncData(
+              SingBoxStatus(
+                state: SingBoxState.starting,
+                message: message,
+                switchStage: current?.switchStage,
+                switchTarget: current?.switchTarget,
+                switchFrom: current?.switchFrom,
+                stageDetail: current?.stageDetail ?? '',
+                stageRoute: current?.stageRoute,
+              ),
+            );
+          }
+        },
       );
       final result = await runner.start(
         executable: binary,
@@ -824,7 +845,19 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         apiPort: prepared.apiPort,
         secret: prepared.secret,
       );
+      if (result.ok) {
+        commonPrint.log(
+          'sing-box cold start ready: '
+          'elapsedMs=${result.readyElapsed?.inMilliseconds} '
+          'slow=${result.slowStart}',
+        );
+      }
       if (!result.ok) {
+        commonPrint.log(
+          'sing-box start failed: code=${result.message?.code.name} '
+          'args=${result.message?.args}',
+          logLevel: LogLevel.error,
+        );
         final tail = result.tailLines.isEmpty ? '' : result.tailLines.last;
         return CoreSwitchStepResult(
           failure: CoreSwitchFailure.startFailed,
@@ -962,7 +995,8 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
 
   Future<void> _handleCrash(int code, List<String> tail) async {
     commonPrint.log(
-      'sing-box exited unexpectedly: code=$code',
+      'sing-box exited unexpectedly: '
+      'code=${SingBoxMsg.crashedExit.name} exitCode=$code',
       logLevel: LogLevel.error,
     );
     _runner = null;

@@ -231,113 +231,119 @@ class MessageLookup extends MessageLookupByLibrary {
       "${count} elementos de este perfil se degradan en sing-box; la lista nombra cada uno.";
 
   static String m83(seconds) =>
-      "sing-box no estuvo listo en ${seconds} segundos.";
+      "El proceso de sing-box sigue en ejecución, pero su canal de panel no respondió en ${seconds} segundos, así que este inicio se detuvo. Inténtalo de nuevo; si se repite, revisa los registros o cambia al núcleo mihomo.";
 
-  static String m84(port) =>
+  static String m84(code) =>
+      "sing-box se cerró poco después de iniciarse (código de salida ${code}).";
+
+  static String m85(seconds) =>
+      "sing-box está tardando en iniciarse y aún no está listo tras ${seconds} segundos. Espera un poco más; si sigue sin responder, revisa los registros.";
+
+  static String m86(port) =>
       "El núcleo anterior no ha liberado el puerto ${port}; el cambio se canceló.";
 
-  static String m85(routes) =>
+  static String m87(routes) =>
       "No se pudo descargar sing-box: se probaron ${routes} por turnos y ninguno funcionó. Comprueba la red e inténtalo de nuevo.";
 
-  static String m86(statusCode) =>
+  static String m88(statusCode) =>
       "No se pudo descargar sing-box: el servidor devolvió ${statusCode}. Inténtalo más tarde. Si sigue fallando, comprueba la red y vuelve a descargar.";
 
-  static String m87(arch) =>
+  static String m89(arch) =>
       "Arquitectura de Windows no compatible: ${arch}. Usa una versión compatible con este equipo o sigue usando el núcleo mihomo.";
 
-  static String m88(percent) => "Descargando sing-box… ${percent}%";
+  static String m90(percent) => "Descargando sing-box… ${percent}%";
 
-  static String m89(count) => "Tipos de grupo no compatibles ×${count}";
+  static String m91(count) => "Tipos de grupo no compatibles ×${count}";
 
-  static String m90(count) => "Grupos sin ningún miembro utilizable ×${count}";
+  static String m92(count) => "Grupos sin ningún miembro utilizable ×${count}";
 
-  static String m91(count) => "Nodos no utilizables ×${count}";
+  static String m93(count) => "Nodos no utilizables ×${count}";
 
-  static String m92(count) => "Otros elementos no traducidos ×${count}";
+  static String m94(count) => "Otros elementos no traducidos ×${count}";
 
-  static String m93(entries) =>
+  static String m95(entries) =>
       "Protocolos de nodo no compatibles con sing-box: ${entries}";
 
-  static String m94(count) => "Miembros REJECT omitidos ×${count}";
+  static String m96(count) => "Miembros REJECT omitidos ×${count}";
 
-  static String m95(count) => "Reglas no traducidas ×${count}";
+  static String m97(count) => "Reglas no traducidas ×${count}";
 
-  static String m96(version, path) =>
+  static String m98(version, path) =>
       "Binario gestionado por la aplicación (versión ${version}): ${path}";
 
-  static String m97(code) => "Mensaje de sing-box desconocido (${code})";
-
-  static String m98(port, pid) =>
-      "El puerto ${port} sigue ocupado por un sing-box restante de la ejecución anterior (PID ${pid}); sing-box no se inició";
-
-  static String m99(port, name, pid) =>
-      "El puerto ${port} sigue ocupado por ${name} (PID ${pid}); sing-box no se inició";
+  static String m99(code) => "Mensaje de sing-box desconocido (${code})";
 
   static String m100(port, pid) =>
-      "El puerto ${port} sigue ocupado por el proceso del núcleo mihomo de esta aplicación (PID ${pid}); sing-box no se inició";
+      "El puerto ${port} sigue ocupado por un sing-box restante de la ejecución anterior (PID ${pid}); sing-box no se inició";
 
-  static String m101(port) =>
-      "El puerto ${port} sigue ocupado por otro programa (propietario no determinado); sing-box no se inició";
+  static String m101(port, name, pid) =>
+      "El puerto ${port} sigue ocupado por ${name} (PID ${pid}); sing-box no se inició";
 
   static String m102(port, pid) =>
+      "El puerto ${port} sigue ocupado por el proceso del núcleo mihomo de esta aplicación (PID ${pid}); sing-box no se inició";
+
+  static String m103(port) =>
+      "El puerto ${port} sigue ocupado por otro programa (propietario no determinado); sing-box no se inició";
+
+  static String m104(port, pid) =>
       "El puerto ${port} sigue ocupado por un programa desconocido (PID ${pid}); sing-box no se inició";
 
-  static String m103(code) =>
+  static String m105(code) =>
       "sing-box se cerró inesperadamente (código de salida ${code})";
 
-  static String m104(port) =>
+  static String m106(port) =>
       "sing-box está en ejecución, proxy del sistema 127.0.0.1:${port} (configuración nativa directa)";
 
-  static String m105(port) =>
-      "sing-box está en ejecución (Android TUN, configuración nativa directa, panel 127.0.0.1:${port})";
-
-  static String m106(port) =>
-      "sing-box está en ejecución, proxy del sistema 127.0.0.1:${port}";
-
   static String m107(port) =>
-      "sing-box está en ejecución (Android TUN, panel 127.0.0.1:${port})";
+      "sing-box está en ejecución (Android TUN, configuración nativa directa, panel 127.0.0.1:${port})";
 
   static String m108(port) =>
       "sing-box está en ejecución, proxy del sistema 127.0.0.1:${port}";
 
-  static String m109(count) =>
+  static String m109(port) =>
+      "sing-box está en ejecución (Android TUN, panel 127.0.0.1:${port})";
+
+  static String m110(port) =>
+      "sing-box está en ejecución, proxy del sistema 127.0.0.1:${port}";
+
+  static String m111(count) =>
       " (${count} reglas o nodos no se tradujeron; consulta las notas de exportación)";
 
-  static String m110(label) => "${label} debe ser un solo elemento";
+  static String m112(label) => "${label} debe ser un solo elemento";
 
-  static String m111(mbps) => "↓ ${mbps} Mbps · conexión única";
+  static String m113(mbps) => "↓ ${mbps} Mbps · conexión única";
 
-  static String m112(format, count) => "Detectado: ${format}, ${count} nodo(s)";
+  static String m114(format, count) => "Detectado: ${format}, ${count} nodo(s)";
 
-  static String m113(error) =>
+  static String m115(error) =>
       "La descarga de la suscripción falló: ${error}. Comprueba el enlace y la red, y vuelve a intentarlo.";
 
-  static String m114(error) =>
+  static String m116(error) =>
       "La exportación falló: ${error}. Asegúrate de que el destino permite escritura y vuelve a intentarlo.";
 
-  static String m115(uri) => "Configuración de sing-box guardada en ${uri}";
-
-  static String m116(error) =>
-      "La importación falló: ${error}. Comprueba la configuración y vuelve a intentarlo. Si sigue fallando, revisa los registros.";
-
-  static String m117(error) =>
-      "No se pudo leer el archivo: ${error}. Asegúrate de que el archivo no se ha movido ni está en uso, y vuelve a elegirlo.";
+  static String m117(uri) => "Configuración de sing-box guardada en ${uri}";
 
   static String m118(error) =>
+      "La importación falló: ${error}. Comprueba la configuración y vuelve a intentarlo. Si sigue fallando, revisa los registros.";
+
+  static String m119(error) =>
+      "No se pudo leer el archivo: ${error}. Asegúrate de que el archivo no se ha movido ni está en uso, y vuelve a elegirlo.";
+
+  static String m120(error) =>
       "No se pudo analizar: ${error}. Comprueba que el contenido está completo y en el formato correcto, y vuelve a intentarlo.";
 
-  static String m119(items) => ", omitidos: ${items}";
+  static String m121(items) => ", omitidos: ${items}";
 
-  static String m120(items) => ", no compatibles: ${items}";
+  static String m122(items) => ", no compatibles: ${items}";
 
-  static String m121(items) => ", sin traducir: ${items}";
+  static String m123(items) => ", sin traducir: ${items}";
 
-  static String m122(label) => "${label} debe ser una URL";
+  static String m124(label) => "${label} debe ser una URL";
 
-  static String m123(count) =>
+  static String m125(count) =>
       "${Intl.plural(count, one: 'hace 1 año', other: 'hace ${count} años')}";
 
-  static String m124(count) =>
+  static String m126(count) =>
       "${Intl.plural(count, other: 'hace ${count} a')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -1796,22 +1802,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDetailStartAlreadyRunning": MessageLookupByLibrary.simpleMessage(
       "sing-box ya está en ejecución.",
     ),
-    "singBoxDetailStartExitedEarly": MessageLookupByLibrary.simpleMessage(
-      "sing-box se cerró poco después de iniciarse.",
-    ),
-    "singBoxDetailStartNotReady": m83,
-    "singBoxDetailSwitchPortNotReleased": m84,
+    "singBoxDetailStartChannelTimeout": m83,
+    "singBoxDetailStartExitedEarly": m84,
+    "singBoxDetailStartSlow": m85,
+    "singBoxDetailSwitchPortNotReleased": m86,
     "singBoxDownload": MessageLookupByLibrary.simpleMessage(
       "Descargar sing-box",
     ),
     "singBoxDownloadChecksumMismatch": MessageLookupByLibrary.simpleMessage(
       "El archivo de sing-box descargado no superó la suma de comprobación y se eliminó. Inténtalo de nuevo.",
     ),
-    "singBoxDownloadFailedAllRoutes": m85,
+    "singBoxDownloadFailedAllRoutes": m87,
     "singBoxDownloadFailedGeneric": MessageLookupByLibrary.simpleMessage(
       "No se pudo descargar sing-box. Comprueba la red e inténtalo de nuevo.",
     ),
-    "singBoxDownloadFailedHttp": m86,
+    "singBoxDownloadFailedHttp": m88,
     "singBoxDownloadHint": MessageLookupByLibrary.simpleMessage(
       "sing-box no viene incluido. Descargue la compilación oficial fijada (unos 33 MB) en la carpeta de datos de la aplicación; se conserva tras las actualizaciones. También puede colocar sing-box.exe manualmente, consulte tools/singbox/README.md.",
     ),
@@ -1833,17 +1838,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDownloadTimeout": MessageLookupByLibrary.simpleMessage(
       "La descarga de sing-box agotó el tiempo. Comprueba la red e inténtalo de nuevo.",
     ),
-    "singBoxDownloadUnsupportedArch": m87,
-    "singBoxDownloading": m88,
-    "singBoxDropGroupTypes": m89,
-    "singBoxDropGroupsDead": m90,
-    "singBoxDropNodesUnusable": m91,
-    "singBoxDropOthers": m92,
-    "singBoxDropProtocols": m93,
-    "singBoxDropRejectMembers": m94,
-    "singBoxDropRules": m95,
-    "singBoxManagedBinary": m96,
-    "singBoxMsgUnknown": m97,
+    "singBoxDownloadUnsupportedArch": m89,
+    "singBoxDownloading": m90,
+    "singBoxDropGroupTypes": m91,
+    "singBoxDropGroupsDead": m92,
+    "singBoxDropNodesUnusable": m93,
+    "singBoxDropOthers": m94,
+    "singBoxDropProtocols": m95,
+    "singBoxDropRejectMembers": m96,
+    "singBoxDropRules": m97,
+    "singBoxManagedBinary": m98,
+    "singBoxMsgUnknown": m99,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
       "La configuración no es un JSON válido y no puede usarse como configuración nativa de sing-box. Corrige la configuración y vuelve a importarla, o cambia al núcleo mihomo.",
     ),
@@ -1853,30 +1858,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "El nivel superior de la configuración no es un objeto JSON y no puede usarse como configuración nativa de sing-box. Haz que el nivel superior sea un objeto JSON y vuelve a importar, o cambia al núcleo mihomo.",
     ),
-    "singBoxPortBusyLeftover": m98,
-    "singBoxPortBusyNamedProgram": m99,
-    "singBoxPortBusyOwnMihomo": m100,
-    "singBoxPortBusyUnknown": m101,
-    "singBoxPortBusyUnknownProgram": m102,
+    "singBoxPortBusyLeftover": m100,
+    "singBoxPortBusyNamedProgram": m101,
+    "singBoxPortBusyOwnMihomo": m102,
+    "singBoxPortBusyUnknown": m103,
+    "singBoxPortBusyUnknownProgram": m104,
     "singBoxStatusCrashNextStep": MessageLookupByLibrary.simpleMessage(
       "Vuelve a conectarte. Si se repite, revisa los registros o cambia al núcleo mihomo.",
     ),
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage(
       "sin salida de registro",
     ),
-    "singBoxStatusCrashed": m103,
-    "singBoxStatusRunningNativeProxy": m104,
-    "singBoxStatusRunningNativeTun": m105,
-    "singBoxStatusRunningRenderedProxy": m106,
-    "singBoxStatusRunningRenderedTun": m107,
-    "singBoxStatusRunningSystemProxy": m108,
+    "singBoxStatusCrashed": m105,
+    "singBoxStatusRunningNativeProxy": m106,
+    "singBoxStatusRunningNativeTun": m107,
+    "singBoxStatusRunningRenderedProxy": m108,
+    "singBoxStatusRunningRenderedTun": m109,
+    "singBoxStatusRunningSystemProxy": m110,
     "singBoxStatusRunningTun": MessageLookupByLibrary.simpleMessage(
       "sing-box está en ejecución (Android TUN)",
     ),
-    "singBoxStatusUntranslatedSuffix": m109,
+    "singBoxStatusUntranslatedSuffix": m111,
     "singleAdd": MessageLookupByLibrary.simpleMessage("Añadir uno"),
     "singleImport": MessageLookupByLibrary.simpleMessage("Importar uno"),
-    "singleValueTip": m110,
+    "singleValueTip": m112,
     "skipCertVerify": MessageLookupByLibrary.simpleMessage(
       "Omitir verificación de certificado",
     ),
@@ -1897,7 +1902,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Estadísticas de velocidad",
     ),
     "speedTest": MessageLookupByLibrary.simpleMessage("Prueba de velocidad"),
-    "speedTestReading": m111,
+    "speedTestReading": m113,
     "speedTestTrafficNotice": MessageLookupByLibrary.simpleMessage(
       "Una prueba de velocidad descarga entre 20 y 100 MB a través de este nodo. En una red móvil, ten en cuenta tu plan de datos.",
     ),
@@ -2010,21 +2015,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportDefaultLabel": MessageLookupByLibrary.simpleMessage(
       "Importación de Vessel",
     ),
-    "universalImportDetected": m112,
-    "universalImportDownloadFailed": m113,
+    "universalImportDetected": m114,
+    "universalImportDownloadFailed": m115,
     "universalImportDownloadParse": MessageLookupByLibrary.simpleMessage(
       "Descargar y analizar",
     ),
     "universalImportExportCancelled": MessageLookupByLibrary.simpleMessage(
       "Exportación cancelada.",
     ),
-    "universalImportExportFailed": m114,
-    "universalImportExportSaved": m115,
+    "universalImportExportFailed": m116,
+    "universalImportExportSaved": m117,
     "universalImportExportSingBox": MessageLookupByLibrary.simpleMessage(
       "Exportar configuración de sing-box",
     ),
-    "universalImportFailed": m116,
-    "universalImportFileReadFailed": m117,
+    "universalImportFailed": m118,
+    "universalImportFileReadFailed": m119,
     "universalImportFromFile": MessageLookupByLibrary.simpleMessage(
       "Importar desde archivo",
     ),
@@ -2056,7 +2061,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportNoNodesToImport": MessageLookupByLibrary.simpleMessage(
       "No hay nodos para importar.",
     ),
-    "universalImportParseFailed": m118,
+    "universalImportParseFailed": m120,
     "universalImportParseText": MessageLookupByLibrary.simpleMessage(
       "Analizar texto",
     ),
@@ -2069,7 +2074,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportPreviewTitle": MessageLookupByLibrary.simpleMessage(
       "Resultado del análisis",
     ),
-    "universalImportSkippedSuffix": m119,
+    "universalImportSkippedSuffix": m121,
     "universalImportSubtitle": MessageLookupByLibrary.simpleMessage(
       "Clash / sing-box / enlaces compartidos / suscripciones, en una sola importación",
     ),
@@ -2079,8 +2084,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportTitle": MessageLookupByLibrary.simpleMessage(
       "Importación universal",
     ),
-    "universalImportUnsupportedSuffix": m120,
-    "universalImportUntranslatedSuffix": m121,
+    "universalImportUnsupportedSuffix": m122,
+    "universalImportUntranslatedSuffix": m123,
     "universalImportUrlEmpty": MessageLookupByLibrary.simpleMessage(
       "Primero introduce una URL de suscripción.",
     ),
@@ -2094,7 +2099,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("Actualizar"),
     "upload": MessageLookupByLibrary.simpleMessage("Subida"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m122,
+    "urlTip": m124,
     "useHosts": MessageLookupByLibrary.simpleMessage("Usar hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage(
       "Usar hosts del sistema",
@@ -2114,8 +2119,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystem": MessageLookupByLibrary.simpleMessage(
       "Escribir en el sistema",
     ),
-    "yearsAgo": m123,
-    "yearsAgoShort": m124,
+    "yearsAgo": m125,
+    "yearsAgoShort": m126,
     "zhCN": MessageLookupByLibrary.simpleMessage("Chino simplificado"),
   };
 }

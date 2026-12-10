@@ -189,14 +189,17 @@ void main() {
   });
 
   test(
-    'runner times out and kills the process when api never answers',
+    'runner reports channel timeout and kills when api never answers',
     () async {
       final launcher = _FakeLauncher();
       addTearDown(() => launcher.last?.close());
+      final slow = <SingBoxMessage>[];
       final runner = SingBoxRunner(
         launcher: launcher,
         readyTimeout: const Duration(milliseconds: 300),
+        readyHardTimeout: const Duration(milliseconds: 900),
         pollInterval: const Duration(milliseconds: 50),
+        onSlowStart: slow.add,
       );
       final result = await runner.start(
         executable: 'sing-box',
@@ -210,12 +213,55 @@ void main() {
       expect(result.ok, isFalse);
       expect(
         result.message,
-        const SingBoxMessage(SingBoxMsg.startNotReady, args: {'seconds': 0}),
+        const SingBoxMessage(
+          SingBoxMsg.startChannelTimeout,
+          args: {'seconds': 0},
+        ),
       );
+      expect(result.slowStart, isTrue);
+      expect(slow.single.code, SingBoxMsg.startSlow);
       expect(runner.isRunning, isFalse);
       expect(launcher.last?.killed, isTrue);
     },
   );
+
+  test('a start slower than twice the grace is not declared dead', () async {
+    final probe = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+    final port = probe.port;
+    await probe.close();
+    final launcher = _FakeLauncher();
+    addTearDown(() => launcher.last?.close());
+    final slow = <SingBoxMessage>[];
+    final runner = SingBoxRunner(
+      launcher: launcher,
+      readyTimeout: const Duration(milliseconds: 200),
+      readyHardTimeout: const Duration(seconds: 3),
+      pollInterval: const Duration(milliseconds: 50),
+      onSlowStart: slow.add,
+    );
+    final future = runner.start(
+      executable: 'sing-box',
+      config: const {},
+      configDir: tempDir,
+      apiPort: port,
+      secret: 'secret',
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, port);
+    addTearDown(server.close);
+    server.listen((request) async {
+      request.response.headers.contentType = ContentType.json;
+      request.response.write(json.encode({'proxies': {}}));
+      await request.response.close();
+    });
+    final result = await future;
+    expect(result.ok, isTrue);
+    expect(result.slowStart, isTrue);
+    expect(result.readyElapsed, greaterThan(const Duration(milliseconds: 400)));
+    expect(slow.single.code, SingBoxMsg.startSlow);
+    expect(launcher.last?.killed, isFalse);
+    await runner.stop();
+  });
 
   test('runner reports a crash with exit code', () async {
     final launcher = _FakeLauncher();
@@ -242,6 +288,10 @@ void main() {
     launcher.last?.finish(1);
     final result = await future;
     expect(result.ok, isFalse);
+    expect(
+      result.message,
+      const SingBoxMessage(SingBoxMsg.startExitedEarly, args: {'code': 1}),
+    );
     await Future<void>.delayed(const Duration(milliseconds: 50));
     expect(crashCode, 1);
   });

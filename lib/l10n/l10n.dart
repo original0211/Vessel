@@ -6604,21 +6604,31 @@ class AppLocalizations {
     );
   }
 
-  /// `sing-box exited shortly after starting.`
-  String get singBoxDetailStartExitedEarly {
+  /// `sing-box exited shortly after starting (exit code {code}).`
+  String singBoxDetailStartExitedEarly(Object code) {
     return Intl.message(
-      'sing-box exited shortly after starting.',
+      'sing-box exited shortly after starting (exit code $code).',
       name: 'singBoxDetailStartExitedEarly',
       desc: '',
-      args: [],
+      args: [code],
     );
   }
 
-  /// `sing-box was not ready within {seconds} seconds.`
-  String singBoxDetailStartNotReady(Object seconds) {
+  /// `sing-box is starting slowly and is still not ready after {seconds} seconds. Please wait a little longer; if it stays unresponsive, check the logs.`
+  String singBoxDetailStartSlow(Object seconds) {
     return Intl.message(
-      'sing-box was not ready within $seconds seconds.',
-      name: 'singBoxDetailStartNotReady',
+      'sing-box is starting slowly and is still not ready after $seconds seconds. Please wait a little longer; if it stays unresponsive, check the logs.',
+      name: 'singBoxDetailStartSlow',
+      desc: '',
+      args: [seconds],
+    );
+  }
+
+  /// `The sing-box process is still running, but its panel channel did not answer within {seconds} seconds, so this start was stopped. Please retry; if it keeps happening, check the logs or switch to the mihomo core.`
+  String singBoxDetailStartChannelTimeout(Object seconds) {
+    return Intl.message(
+      'The sing-box process is still running, but its panel channel did not answer within $seconds seconds, so this start was stopped. Please retry; if it keeps happening, check the logs or switch to the mihomo core.',
+      name: 'singBoxDetailStartChannelTimeout',
       desc: '',
       args: [seconds],
     );

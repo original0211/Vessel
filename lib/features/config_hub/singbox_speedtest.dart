@@ -537,6 +537,7 @@ class SingBoxSpeedTester {
     final runner = SingBoxRunner(
       launcher: _launcher,
       readyTimeout: _readyTimeout,
+      readyHardTimeout: _readyTimeout,
       pollInterval: const Duration(milliseconds: 200),
     );
     _runner = runner;

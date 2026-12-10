@@ -60,8 +60,10 @@ const _zhSentences = <SingBoxMsg, String>{
   SingBoxMsg.dropRules: '规则未翻译 ×2',
   SingBoxMsg.dropOthers: '其他未翻译项 ×2',
   SingBoxMsg.startAlreadyRunning: 'sing-box 已在运行。',
-  SingBoxMsg.startExitedEarly: 'sing-box 启动后很快退出。',
-  SingBoxMsg.startNotReady: 'sing-box 未能在 15 秒内就绪。',
+  SingBoxMsg.startExitedEarly: 'sing-box 启动后很快退出（退出码 3）。',
+  SingBoxMsg.startSlow: 'sing-box 启动较慢，已超过 15 秒仍在等待就绪，请稍候；若长时间无响应，请查看日志。',
+  SingBoxMsg.startChannelTimeout:
+      'sing-box 进程仍在运行，但面板通道在 15 秒内未响应，已停止本次启动。请重试；若反复出现，请查看日志或改用 mihomo 核心。',
   SingBoxMsg.switchPortNotReleased: '旧核心未释放端口 7890，切换已中止。',
   SingBoxMsg.downloadRouteDirect: '直连',
   SingBoxMsg.downloadRouteSystemProxy: '系统代理',
@@ -322,6 +324,8 @@ void main() {
         SingBoxMsg.nativeInvalidJson,
         SingBoxMsg.nativeTopNotObject,
         SingBoxMsg.nativeMissingOutbounds,
+        SingBoxMsg.startSlow,
+        SingBoxMsg.startChannelTimeout,
       };
       // Detail codes render under a core-switch failure sentence,
       // which carries the next step; repeating it per segment would
@@ -343,7 +347,6 @@ void main() {
         SingBoxMsg.dropOthers,
         SingBoxMsg.startAlreadyRunning,
         SingBoxMsg.startExitedEarly,
-        SingBoxMsg.startNotReady,
         SingBoxMsg.switchPortNotReleased,
         SingBoxMsg.portBusyUnknown,
         SingBoxMsg.portBusyLeftoverSingBox,

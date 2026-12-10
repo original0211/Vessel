@@ -206,106 +206,112 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m82(count) =>
       "이 프로필의 ${count}개 항목이 sing-box에서 강등됩니다. 목록에서 항목별로 확인할 수 있습니다.";
 
-  static String m83(seconds) => "sing-box가 ${seconds}초 안에 준비되지 않았습니다.";
+  static String m83(seconds) =>
+      "sing-box 프로세스는 실행 중이지만 패널 채널이 ${seconds}초 안에 응답하지 않아 이번 시작을 중지했습니다. 다시 시도하세요. 반복되면 로그를 확인하거나 mihomo 코어로 전환하세요.";
 
-  static String m84(port) => "이전 코어가 포트 ${port}를 해제하지 않아 전환이 중단되었습니다.";
+  static String m84(code) => "sing-box가 시작 직후 종료되었습니다(종료 코드 ${code}).";
 
-  static String m85(routes) =>
+  static String m85(seconds) =>
+      "sing-box 시작이 느려 ${seconds}초가 지나도 준비되지 않았습니다. 조금 더 기다려 주세요. 계속 응답이 없으면 로그를 확인하세요.";
+
+  static String m86(port) => "이전 코어가 포트 ${port}를 해제하지 않아 전환이 중단되었습니다.";
+
+  static String m87(routes) =>
       "sing-box 다운로드에 실패했습니다: ${routes}를 차례로 시도했지만 모두 실패했습니다. 네트워크를 확인하고 다시 시도하세요.";
 
-  static String m86(statusCode) =>
+  static String m88(statusCode) =>
       "sing-box 다운로드에 실패했습니다: 서버가 ${statusCode}를 반환했습니다. 잠시 후 다시 시도하세요. 계속 실패하면 네트워크를 확인하고 다시 다운로드하세요.";
 
-  static String m87(arch) =>
+  static String m89(arch) =>
       "지원하지 않는 Windows 아키텍처: ${arch}. 이 기기에 맞는 빌드를 사용하거나 mihomo 코어를 계속 사용하세요.";
 
-  static String m88(percent) => "sing-box 다운로드 중… ${percent}%";
+  static String m90(percent) => "sing-box 다운로드 중… ${percent}%";
 
-  static String m89(count) => "지원하지 않는 그룹 유형 ×${count}";
+  static String m91(count) => "지원하지 않는 그룹 유형 ×${count}";
 
-  static String m90(count) => "사용 가능한 멤버가 없는 그룹 ×${count}";
+  static String m92(count) => "사용 가능한 멤버가 없는 그룹 ×${count}";
 
-  static String m91(count) => "사용할 수 없는 노드 ×${count}";
+  static String m93(count) => "사용할 수 없는 노드 ×${count}";
 
-  static String m92(count) => "기타 변환되지 않은 항목 ×${count}";
+  static String m94(count) => "기타 변환되지 않은 항목 ×${count}";
 
-  static String m93(entries) => "sing-box가 지원하지 않는 노드 프로토콜: ${entries}";
+  static String m95(entries) => "sing-box가 지원하지 않는 노드 프로토콜: ${entries}";
 
-  static String m94(count) => "건너뛴 REJECT 멤버 ×${count}";
+  static String m96(count) => "건너뛴 REJECT 멤버 ×${count}";
 
-  static String m95(count) => "변환되지 않은 규칙 ×${count}";
+  static String m97(count) => "변환되지 않은 규칙 ×${count}";
 
-  static String m96(version, path) => "앱이 관리하는 바이너리(버전 ${version}): ${path}";
+  static String m98(version, path) => "앱이 관리하는 바이너리(버전 ${version}): ${path}";
 
-  static String m97(code) => "알 수 없는 sing-box 메시지(${code})";
-
-  static String m98(port, pid) =>
-      "포트 ${port}가 이전 실행에서 남은 sing-box(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
-
-  static String m99(port, name, pid) =>
-      "포트 ${port}가 ${name}(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
+  static String m99(code) => "알 수 없는 sing-box 메시지(${code})";
 
   static String m100(port, pid) =>
-      "포트 ${port}가 이 앱의 mihomo 코어 프로세스(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
+      "포트 ${port}가 이전 실행에서 남은 sing-box(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
 
-  static String m101(port) =>
-      "포트 ${port}가 다른 프로그램에 의해 사용 중입니다(소유자를 판정할 수 없음). sing-box를 시작하지 않았습니다";
+  static String m101(port, name, pid) =>
+      "포트 ${port}가 ${name}(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
 
   static String m102(port, pid) =>
+      "포트 ${port}가 이 앱의 mihomo 코어 프로세스(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
+
+  static String m103(port) =>
+      "포트 ${port}가 다른 프로그램에 의해 사용 중입니다(소유자를 판정할 수 없음). sing-box를 시작하지 않았습니다";
+
+  static String m104(port, pid) =>
       "포트 ${port}가 알 수 없는 프로그램(PID ${pid})에 의해 사용 중입니다. sing-box를 시작하지 않았습니다";
 
-  static String m103(code) => "sing-box가 예기치 않게 종료되었습니다(종료 코드 ${code})";
+  static String m105(code) => "sing-box가 예기치 않게 종료되었습니다(종료 코드 ${code})";
 
-  static String m104(port) =>
+  static String m106(port) =>
       "sing-box 실행 중, 시스템 프록시 127.0.0.1:${port}(네이티브 구성 그대로 전달)";
 
-  static String m105(port) =>
-      "sing-box 실행 중(Android TUN, 네이티브 구성 그대로 전달, 패널 127.0.0.1:${port})";
-
-  static String m106(port) => "sing-box 실행 중, 시스템 프록시 127.0.0.1:${port}";
-
   static String m107(port) =>
-      "sing-box 실행 중(Android TUN, 패널 127.0.0.1:${port})";
+      "sing-box 실행 중(Android TUN, 네이티브 구성 그대로 전달, 패널 127.0.0.1:${port})";
 
   static String m108(port) => "sing-box 실행 중, 시스템 프록시 127.0.0.1:${port}";
 
-  static String m109(count) =>
+  static String m109(port) =>
+      "sing-box 실행 중(Android TUN, 패널 127.0.0.1:${port})";
+
+  static String m110(port) => "sing-box 실행 중, 시스템 프록시 127.0.0.1:${port}";
+
+  static String m111(count) =>
       "(${count}개의 규칙 또는 노드가 변환되지 않았습니다. 내보내기 설명을 참고하세요)";
 
-  static String m110(label) => "${label}은(는) 하나만 입력해야 합니다";
+  static String m112(label) => "${label}은(는) 하나만 입력해야 합니다";
 
-  static String m111(mbps) => "↓ ${mbps} Mbps · 단일 연결";
+  static String m113(mbps) => "↓ ${mbps} Mbps · 단일 연결";
 
-  static String m112(format, count) => "감지됨: ${format}, 노드 ${count}개";
+  static String m114(format, count) => "감지됨: ${format}, 노드 ${count}개";
 
-  static String m113(error) =>
+  static String m115(error) =>
       "구독 다운로드 실패: ${error}. 링크와 네트워크를 확인한 뒤 다시 시도하세요.";
 
-  static String m114(error) =>
+  static String m116(error) =>
       "내보내기 실패: ${error}. 저장 위치에 쓸 수 있는지 확인한 뒤 다시 시도하세요.";
 
-  static String m115(uri) => "sing-box 구성을 ${uri}에 저장했습니다";
-
-  static String m116(error) =>
-      "가져오기 실패: ${error}. 구성을 확인해 다시 시도하세요. 그래도 실패하면 로그를 확인하세요.";
-
-  static String m117(error) =>
-      "파일을 읽을 수 없습니다: ${error}. 파일이 이동되거나 사용 중이 아닌지 확인하고 다시 선택하세요.";
+  static String m117(uri) => "sing-box 구성을 ${uri}에 저장했습니다";
 
   static String m118(error) =>
+      "가져오기 실패: ${error}. 구성을 확인해 다시 시도하세요. 그래도 실패하면 로그를 확인하세요.";
+
+  static String m119(error) =>
+      "파일을 읽을 수 없습니다: ${error}. 파일이 이동되거나 사용 중이 아닌지 확인하고 다시 선택하세요.";
+
+  static String m120(error) =>
       "분석할 수 없습니다: ${error}. 내용이 완전하고 형식이 올바른지 확인한 뒤 다시 시도하세요.";
 
-  static String m119(items) => ", 건너뜀: ${items}";
+  static String m121(items) => ", 건너뜀: ${items}";
 
-  static String m120(items) => ", 지원되지 않음: ${items}";
+  static String m122(items) => ", 지원되지 않음: ${items}";
 
-  static String m121(items) => ", 변환되지 않음: ${items}";
+  static String m123(items) => ", 변환되지 않음: ${items}";
 
-  static String m122(label) => "${label}은(는) URL이어야 합니다";
+  static String m124(label) => "${label}은(는) URL이어야 합니다";
 
-  static String m123(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m125(count) => "${Intl.plural(count, other: '${count}년 전')}";
 
-  static String m124(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m126(count) => "${Intl.plural(count, other: '${count}년 전')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1478,20 +1484,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDetailStartAlreadyRunning": MessageLookupByLibrary.simpleMessage(
       "sing-box가 이미 실행 중입니다.",
     ),
-    "singBoxDetailStartExitedEarly": MessageLookupByLibrary.simpleMessage(
-      "sing-box가 시작 직후 종료되었습니다.",
-    ),
-    "singBoxDetailStartNotReady": m83,
-    "singBoxDetailSwitchPortNotReleased": m84,
+    "singBoxDetailStartChannelTimeout": m83,
+    "singBoxDetailStartExitedEarly": m84,
+    "singBoxDetailStartSlow": m85,
+    "singBoxDetailSwitchPortNotReleased": m86,
     "singBoxDownload": MessageLookupByLibrary.simpleMessage("sing-box 다운로드"),
     "singBoxDownloadChecksumMismatch": MessageLookupByLibrary.simpleMessage(
       "다운로드한 sing-box 압축 파일의 체크섬이 맞지 않아 삭제되었습니다. 다시 시도하세요.",
     ),
-    "singBoxDownloadFailedAllRoutes": m85,
+    "singBoxDownloadFailedAllRoutes": m87,
     "singBoxDownloadFailedGeneric": MessageLookupByLibrary.simpleMessage(
       "sing-box 다운로드에 실패했습니다. 네트워크를 확인하고 다시 시도하세요.",
     ),
-    "singBoxDownloadFailedHttp": m86,
+    "singBoxDownloadFailedHttp": m88,
     "singBoxDownloadHint": MessageLookupByLibrary.simpleMessage(
       "sing-box는 함께 제공되지 않습니다. 고정된 공식 빌드(약 33MB)를 앱 데이터 폴더에 다운로드하면 앱 업데이트 후에도 유지됩니다. tools/singbox/README.md를 참고해 sing-box.exe를 수동으로 배치할 수도 있습니다.",
     ),
@@ -1509,17 +1514,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxDownloadTimeout": MessageLookupByLibrary.simpleMessage(
       "sing-box 다운로드 시간이 초과되었습니다. 네트워크를 확인하고 다시 시도하세요.",
     ),
-    "singBoxDownloadUnsupportedArch": m87,
-    "singBoxDownloading": m88,
-    "singBoxDropGroupTypes": m89,
-    "singBoxDropGroupsDead": m90,
-    "singBoxDropNodesUnusable": m91,
-    "singBoxDropOthers": m92,
-    "singBoxDropProtocols": m93,
-    "singBoxDropRejectMembers": m94,
-    "singBoxDropRules": m95,
-    "singBoxManagedBinary": m96,
-    "singBoxMsgUnknown": m97,
+    "singBoxDownloadUnsupportedArch": m89,
+    "singBoxDownloading": m90,
+    "singBoxDropGroupTypes": m91,
+    "singBoxDropGroupsDead": m92,
+    "singBoxDropNodesUnusable": m93,
+    "singBoxDropOthers": m94,
+    "singBoxDropProtocols": m95,
+    "singBoxDropRejectMembers": m96,
+    "singBoxDropRules": m97,
+    "singBoxManagedBinary": m98,
+    "singBoxMsgUnknown": m99,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
       "구성이 유효한 JSON이 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다. 구성을 수정해 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
@@ -1529,28 +1534,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "구성의 최상위 수준이 JSON 객체가 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다. 최상위 수준을 JSON 객체로 바꿔 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
-    "singBoxPortBusyLeftover": m98,
-    "singBoxPortBusyNamedProgram": m99,
-    "singBoxPortBusyOwnMihomo": m100,
-    "singBoxPortBusyUnknown": m101,
-    "singBoxPortBusyUnknownProgram": m102,
+    "singBoxPortBusyLeftover": m100,
+    "singBoxPortBusyNamedProgram": m101,
+    "singBoxPortBusyOwnMihomo": m102,
+    "singBoxPortBusyUnknown": m103,
+    "singBoxPortBusyUnknownProgram": m104,
     "singBoxStatusCrashNextStep": MessageLookupByLibrary.simpleMessage(
       "다시 연결하세요. 반복되면 로그를 확인하거나 mihomo 코어로 전환하세요.",
     ),
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage("로그 출력 없음"),
-    "singBoxStatusCrashed": m103,
-    "singBoxStatusRunningNativeProxy": m104,
-    "singBoxStatusRunningNativeTun": m105,
-    "singBoxStatusRunningRenderedProxy": m106,
-    "singBoxStatusRunningRenderedTun": m107,
-    "singBoxStatusRunningSystemProxy": m108,
+    "singBoxStatusCrashed": m105,
+    "singBoxStatusRunningNativeProxy": m106,
+    "singBoxStatusRunningNativeTun": m107,
+    "singBoxStatusRunningRenderedProxy": m108,
+    "singBoxStatusRunningRenderedTun": m109,
+    "singBoxStatusRunningSystemProxy": m110,
     "singBoxStatusRunningTun": MessageLookupByLibrary.simpleMessage(
       "sing-box 실행 중(Android TUN)",
     ),
-    "singBoxStatusUntranslatedSuffix": m109,
+    "singBoxStatusUntranslatedSuffix": m111,
     "singleAdd": MessageLookupByLibrary.simpleMessage("개별 추가"),
     "singleImport": MessageLookupByLibrary.simpleMessage("개별 가져오기"),
-    "singleValueTip": m110,
+    "singleValueTip": m112,
     "skipCertVerify": MessageLookupByLibrary.simpleMessage("인증서 검증 건너뛰기"),
     "skipDomain": MessageLookupByLibrary.simpleMessage("건너뛸 도메인"),
     "skipDstAddress": MessageLookupByLibrary.simpleMessage("건너뛸 목적지 주소"),
@@ -1563,7 +1568,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "specialRules": MessageLookupByLibrary.simpleMessage("특수 규칙"),
     "speedStatistics": MessageLookupByLibrary.simpleMessage("속도 통계"),
     "speedTest": MessageLookupByLibrary.simpleMessage("속도 측정"),
-    "speedTestReading": m111,
+    "speedTestReading": m113,
     "speedTestTrafficNotice": MessageLookupByLibrary.simpleMessage(
       "속도 측정은 이 노드를 통해 약 20–100 MB를 다운로드합니다. 모바일 네트워크에서는 데이터 사용량에 유의하세요.",
     ),
@@ -1662,21 +1667,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportDefaultLabel": MessageLookupByLibrary.simpleMessage(
       "Vessel 가져오기",
     ),
-    "universalImportDetected": m112,
-    "universalImportDownloadFailed": m113,
+    "universalImportDetected": m114,
+    "universalImportDownloadFailed": m115,
     "universalImportDownloadParse": MessageLookupByLibrary.simpleMessage(
       "다운로드 및 분석",
     ),
     "universalImportExportCancelled": MessageLookupByLibrary.simpleMessage(
       "내보내기가 취소되었습니다.",
     ),
-    "universalImportExportFailed": m114,
-    "universalImportExportSaved": m115,
+    "universalImportExportFailed": m116,
+    "universalImportExportSaved": m117,
     "universalImportExportSingBox": MessageLookupByLibrary.simpleMessage(
       "sing-box 구성 내보내기",
     ),
-    "universalImportFailed": m116,
-    "universalImportFileReadFailed": m117,
+    "universalImportFailed": m118,
+    "universalImportFileReadFailed": m119,
     "universalImportFromFile": MessageLookupByLibrary.simpleMessage(
       "파일에서 가져오기",
     ),
@@ -1706,7 +1711,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportNoNodesToImport": MessageLookupByLibrary.simpleMessage(
       "가져올 노드가 없습니다.",
     ),
-    "universalImportParseFailed": m118,
+    "universalImportParseFailed": m120,
     "universalImportParseText": MessageLookupByLibrary.simpleMessage("텍스트 분석"),
     "universalImportPasteHint": MessageLookupByLibrary.simpleMessage(
       "구성 텍스트 붙여넣기…",
@@ -1715,7 +1720,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "universalImportPreviewTitle": MessageLookupByLibrary.simpleMessage(
       "분석 결과",
     ),
-    "universalImportSkippedSuffix": m119,
+    "universalImportSkippedSuffix": m121,
     "universalImportSubtitle": MessageLookupByLibrary.simpleMessage(
       "Clash / sing-box / 공유 링크 / 구독을 한 번에 가져오기",
     ),
@@ -1723,8 +1728,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "라우팅 템플릿",
     ),
     "universalImportTitle": MessageLookupByLibrary.simpleMessage("통합 가져오기"),
-    "universalImportUnsupportedSuffix": m120,
-    "universalImportUntranslatedSuffix": m121,
+    "universalImportUnsupportedSuffix": m122,
+    "universalImportUntranslatedSuffix": m123,
     "universalImportUrlEmpty": MessageLookupByLibrary.simpleMessage(
       "먼저 구독 URL을 입력하세요.",
     ),
@@ -1738,7 +1743,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "update": MessageLookupByLibrary.simpleMessage("업데이트"),
     "upload": MessageLookupByLibrary.simpleMessage("업로드"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m122,
+    "urlTip": m124,
     "useHosts": MessageLookupByLibrary.simpleMessage("hosts 사용"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("시스템 hosts 사용"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("사용한 트래픽"),
@@ -1754,8 +1759,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnIpv6": MessageLookupByLibrary.simpleMessage("VPN IPv6"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("화이트리스트 모드"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("시스템에 기록"),
-    "yearsAgo": m123,
-    "yearsAgoShort": m124,
+    "yearsAgo": m125,
+    "yearsAgoShort": m126,
     "zhCN": MessageLookupByLibrary.simpleMessage("중국어 간체"),
   };
 }

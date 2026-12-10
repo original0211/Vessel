@@ -226,6 +226,8 @@ class SingBoxStartResult {
     this.message,
     this.rawDetail = '',
     this.tailLines = const [],
+    this.readyElapsed,
+    this.slowStart = false,
   });
 
   final bool ok;
@@ -233,6 +235,9 @@ class SingBoxStartResult {
 
   final String rawDetail;
   final List<String> tailLines;
+
+  final Duration? readyElapsed;
+  final bool slowStart;
 }
 
 /// The old core held its port past the wait budget, so a switch aborted.
@@ -249,15 +254,23 @@ class SingBoxRunner {
   SingBoxRunner({
     required this.launcher,
     this.readyTimeout = const Duration(seconds: 15),
+    this.readyHardTimeout,
     this.pollInterval = const Duration(milliseconds: 500),
     this.onCrash,
     this.onLine,
+    this.onSlowStart,
   });
 
   final ProcessLauncher launcher;
+
+  /// Grace budget: past it a start is reported slow, never killed;
+  /// the hard cap (default three graces) ends a silent channel.
   final Duration readyTimeout;
+  final Duration? readyHardTimeout;
   final Duration pollInterval;
   final void Function(int exitCode, List<String> tailLines)? onCrash;
+
+  final void Function(SingBoxMessage message)? onSlowStart;
 
   /// Every stdout/stderr line, for the app log buffer. The tail above
   /// stays the crash-report source; this is the live trace.
@@ -302,12 +315,14 @@ class SingBoxRunner {
       await configDir.create(recursive: true);
       final configFile = File(p.join(configDir.path, 'config.json'));
       await configFile.writeAsString(configText ?? json.encode(config));
+      final spawnedAt = DateTime.now();
       final process = await launcher.start(executable, [
         'run',
         '-c',
         configFile.path,
       ], workingDirectory: configDir.path);
       _process = process;
+      int? exitCode;
       process.stdout
           .transform(utf8.decoder)
           .transform(const LineSplitter())
@@ -318,6 +333,7 @@ class SingBoxRunner {
           .listen(_recordLine);
       unawaited(
         process.exitCode.then((code) {
+          exitCode = code;
           final wasRunning = _process == process;
           _process = null;
           if (wasRunning && !_stopping) {
@@ -326,19 +342,38 @@ class SingBoxRunner {
         }),
       );
       final api = SingBoxClashApi(port: apiPort, secret: secret);
-      final deadline = DateTime.now().add(readyTimeout);
+      final hardTimeout = readyHardTimeout ?? readyTimeout * 3;
+      final deadline = spawnedAt.add(hardTimeout);
+      var slowStart = false;
       while (DateTime.now().isBefore(deadline)) {
         if (_process == null) {
           return SingBoxStartResult(
             ok: false,
-            message: const SingBoxMessage(SingBoxMsg.startExitedEarly),
+            message: SingBoxMessage(
+              SingBoxMsg.startExitedEarly,
+              args: {'code': exitCode ?? -1},
+            ),
             tailLines: tailLines,
           );
         }
         try {
           await api.getProxies();
-          return const SingBoxStartResult(ok: true);
+          return SingBoxStartResult(
+            ok: true,
+            readyElapsed: DateTime.now().difference(spawnedAt),
+            slowStart: slowStart,
+          );
         } catch (_) {
+          if (!slowStart &&
+              DateTime.now().difference(spawnedAt) > readyTimeout) {
+            slowStart = true;
+            onSlowStart?.call(
+              SingBoxMessage(
+                SingBoxMsg.startSlow,
+                args: {'seconds': readyTimeout.inSeconds},
+              ),
+            );
+          }
           await Future<void>.delayed(pollInterval);
         }
       }
@@ -346,10 +381,11 @@ class SingBoxRunner {
       return SingBoxStartResult(
         ok: false,
         message: SingBoxMessage(
-          SingBoxMsg.startNotReady,
-          args: {'seconds': readyTimeout.inSeconds},
+          SingBoxMsg.startChannelTimeout,
+          args: {'seconds': hardTimeout.inSeconds},
         ),
         tailLines: tailLines,
+        slowStart: slowStart,
       );
     } catch (e) {
       await stop();
