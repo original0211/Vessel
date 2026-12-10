@@ -68,9 +68,8 @@ void main() {
         (widget) =>
             widget is DecoratedBox &&
             ((widget.decoration as ShapeDecoration).shape as OutlinedBorder)
-                    .side
-                    .width ==
-                1,
+                    .side ==
+                focusRingSide(HaraPalette.light),
       ),
     );
     expect(outline, findsOneWidget);
