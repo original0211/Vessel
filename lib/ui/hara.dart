@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// GENERATED from tokens.source.json (design system v3.0.0 values) by
+/// GENERATED from tokens.source.json (design system v3.0.1 values) by
 /// generate.py in ~/workspace/design-tokens -- GENERATED, do not edit by hand.
 class HaraPalette {
   const HaraPalette({
@@ -12,6 +12,7 @@ class HaraPalette {
     required this.line,
     required this.borderStrong,
     required this.accent,
+    required this.onAccent,
     required this.danger,
     required this.success,
     required this.warning,
@@ -34,6 +35,10 @@ class HaraPalette {
   final Color borderStrong;
 
   final Color accent;
+
+  /// Text/icon on accent fills; dark mode takes dark text (white on
+  /// #E06A5E is only 3.28:1). No fill reads it yet; the guard pins that.
+  final Color onAccent;
   final Color danger;
   final Color success;
   final Color warning;
@@ -51,6 +56,7 @@ class HaraPalette {
     line: Color(0xFFE6E6E2),
     borderStrong: Color(0xFF8A8A84),
     accent: Color(0xFFB5322B),
+    onAccent: Color(0xFFFFFFFF),
     danger: Color(0xFFB42318),
     success: Color(0xFF1B6B3A),
     warning: Color(0xFF8A5A00),
@@ -67,6 +73,7 @@ class HaraPalette {
     line: Color(0xFF2C2C28),
     borderStrong: Color(0xFF6E6E66),
     accent: Color(0xFFE06A5E),
+    onAccent: Color(0xFF1A1A1A),
     danger: Color(0xFFF26D5B),
     success: Color(0xFF4CAF6D),
     warning: Color(0xFFD99A2B),
@@ -93,6 +100,7 @@ class HaraPalette {
       line: line ?? this.line,
       borderStrong: borderStrong,
       accent: accent,
+      onAccent: onAccent,
       danger: danger,
       success: success,
       warning: warning,
@@ -112,6 +120,7 @@ class HaraPalette {
         other.line == line &&
         other.borderStrong == borderStrong &&
         other.accent == accent &&
+        other.onAccent == onAccent &&
         other.danger == danger &&
         other.success == success &&
         other.warning == warning &&
@@ -129,6 +138,7 @@ class HaraPalette {
     line,
     borderStrong,
     accent,
+    onAccent,
     danger,
     success,
     warning,

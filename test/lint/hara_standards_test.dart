@@ -197,6 +197,8 @@ void main() {
     test('the v3.0 semantic colours keep their settled values', () {
       expect(HaraPalette.light.accent, const Color(0xFFB5322B));
       expect(HaraPalette.dark.accent, const Color(0xFFE06A5E));
+      expect(HaraPalette.light.onAccent, const Color(0xFFFFFFFF));
+      expect(HaraPalette.dark.onAccent, const Color(0xFF1A1A1A));
       expect(HaraPalette.light.danger, const Color(0xFFB42318));
       expect(HaraPalette.dark.danger, const Color(0xFFF26D5B));
       expect(
@@ -211,6 +213,33 @@ void main() {
       expect(HaraPalette.dark.warning, const Color(0xFFD99A2B));
       expect(HaraPalette.light.info, const Color(0xFF175CD3));
       expect(HaraPalette.dark.info, const Color(0xFF6AA6FF));
+    });
+
+    test('onAccent is registered before any accent fill reads it, and no '
+        'accent home fixes a white or black foreground', () {
+      const onAccentHomes = {'lib/ui/hara.dart'};
+      const accentHomes = {
+        'lib/ui/hara.dart',
+        'lib/ui/disc_motif.dart',
+        'lib/ui/surface.dart',
+      };
+      final fixedForeground = RegExp(
+        r'foregroundColor:\s*(Colors\.(white|black)|'
+        r'Color\(0xFF(FFFFFF|1A1A1A)\))',
+      );
+      final offenders = <String>[];
+      for (final file in libFiles()) {
+        final source = file.readAsStringSync();
+        if (!onAccentHomes.contains(file.path) &&
+            RegExp(r'\.onAccent(?![A-Za-z])').hasMatch(source)) {
+          offenders.add('${file.path}: unregistered onAccent reader');
+        }
+        if (accentHomes.contains(file.path) &&
+            fixedForeground.hasMatch(source)) {
+          offenders.add('${file.path}: fixed foreground on an accent home');
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
     });
 
     test('the A surfaces read no seeded color scheme', () {
