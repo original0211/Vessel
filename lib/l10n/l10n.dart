@@ -525,10 +525,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Please enter a valid profile URL`
+  /// `Please enter a valid profile URL. For example https://example.com/subscription. Please check the link is complete and try again.`
   String get profileUrlInvalidValidationDesc {
     return Intl.message(
-      'Please enter a valid profile URL',
+      'Please enter a valid profile URL. For example https://example.com/subscription. Please check the link is complete and try again.',
       name: 'profileUrlInvalidValidationDesc',
       desc: '',
       args: [],
@@ -560,10 +560,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Please enter a valid interval`
+  /// `Please enter a valid interval. Please enter a number of minutes greater than 0, for example 60.`
   String get profileAutoUpdateIntervalInvalidValidationDesc {
     return Intl.message(
-      'Please enter a valid interval',
+      'Please enter a valid interval. Please enter a number of minutes greater than 0, for example 60.',
       name: 'profileAutoUpdateIntervalInvalidValidationDesc',
       desc: '',
       args: [],
@@ -800,20 +800,20 @@ class AppLocalizations {
     );
   }
 
-  /// `Failed to switch proxy; the previous selection has been restored`
+  /// `Failed to switch proxy; the previous selection has been restored. Please make sure the core is running, then try again.`
   String get changeProxyFailedTip {
     return Intl.message(
-      'Failed to switch proxy; the previous selection has been restored',
+      'Failed to switch proxy; the previous selection has been restored. Please make sure the core is running, then try again.',
       name: 'changeProxyFailedTip',
       desc: '',
       args: [],
     );
   }
 
-  /// `Failed to save the change; it has been rolled back`
+  /// `Failed to save the change; it has been rolled back. Please try again later. If it keeps happening, restart the app and try again.`
   String get databaseWriteFailedTip {
     return Intl.message(
-      'Failed to save the change; it has been rolled back',
+      'Failed to save the change; it has been rolled back. Please try again later. If it keeps happening, restart the app and try again.',
       name: 'databaseWriteFailedTip',
       desc: '',
       args: [],
@@ -1130,10 +1130,10 @@ class AppLocalizations {
     return Intl.message('Copy', name: 'copy', desc: '', args: []);
   }
 
-  /// `Couldn't copy to the clipboard. The selection may be too large`
+  /// `Couldn't copy to the clipboard. The selection may be too large. Please select less content and try again.`
   String get clipboardWriteFailed {
     return Intl.message(
-      'Couldn\'t copy to the clipboard. The selection may be too large',
+      'Couldn\'t copy to the clipboard. The selection may be too large. Please select less content and try again.',
       name: 'clipboardWriteFailed',
       desc: '',
       args: [],
@@ -1490,10 +1490,10 @@ class AppLocalizations {
     );
   }
 
-  /// `This mrs file cannot be read`
+  /// `This mrs file cannot be read. Please make sure the file is complete and in mrs format, then try again.`
   String get ruleSetInvalidTip {
     return Intl.message(
-      'This mrs file cannot be read',
+      'This mrs file cannot be read. Please make sure the file is complete and in mrs format, then try again.',
       name: 'ruleSetInvalidTip',
       desc: '',
       args: [],
@@ -2725,10 +2725,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Not a subscription link or a proxy share link`
+  /// `Not a subscription link or a proxy share link. Please paste a complete subscription or proxy share link and try again.`
   String get invalidLinkTip {
     return Intl.message(
-      'Not a subscription link or a proxy share link',
+      'Not a subscription link or a proxy share link. Please paste a complete subscription or proxy share link and try again.',
       name: 'invalidLinkTip',
       desc: '',
       args: [],
@@ -2760,10 +2760,10 @@ class AppLocalizations {
     return Intl.message('Interval', name: 'interval', desc: '', args: []);
   }
 
-  /// `{label} already exists`
+  /// `{label} already exists. Please use a different name, or delete the existing item first and try again.`
   String existsTip(Object label) {
     return Intl.message(
-      '$label already exists',
+      '$label already exists. Please use a different name, or delete the existing item first and try again.',
       name: 'existsTip',
       desc: '',
       args: [label],
@@ -3395,10 +3395,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Unknown network error`
+  /// `Unknown network error. Please check the network connection and try again. If it still fails, check the logs.`
   String get unknownNetworkError {
     return Intl.message(
-      'Unknown network error',
+      'Unknown network error. Please check the network connection and try again. If it still fails, check the logs.',
       name: 'unknownNetworkError',
       desc: '',
       args: [],
@@ -3445,10 +3445,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Secure connection failed. The server's certificate may be invalid, or the connection is being intercepted`
+  /// `Secure connection failed. The server's certificate may be invalid, or the connection is being intercepted. Please check that the link is correct and the system time is accurate, then try again.`
   String get networkTlsError {
     return Intl.message(
-      'Secure connection failed. The server\'s certificate may be invalid, or the connection is being intercepted',
+      'Secure connection failed. The server\'s certificate may be invalid, or the connection is being intercepted. Please check that the link is correct and the system time is accurate, then try again.',
       name: 'networkTlsError',
       desc: '',
       args: [],
@@ -3505,10 +3505,10 @@ class AppLocalizations {
     );
   }
 
-  /// `The server rejected the request (HTTP {code})`
+  /// `The server rejected the request (HTTP {code}). Please check that the link and credentials are correct, then try again.`
   String networkBadResponseError(Object code) {
     return Intl.message(
-      'The server rejected the request (HTTP $code)',
+      'The server rejected the request (HTTP $code). Please check that the link and credentials are correct, then try again.',
       name: 'networkBadResponseError',
       desc: '',
       args: [code],
@@ -3525,10 +3525,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Invalid backup file`
+  /// `Invalid backup file. Please choose a backup file exported by this app and try again.`
   String get invalidBackupFile {
     return Intl.message(
-      'Invalid backup file',
+      'Invalid backup file. Please choose a backup file exported by this app and try again.',
       name: 'invalidBackupFile',
       desc: '',
       args: [],
@@ -3810,10 +3810,10 @@ class AppLocalizations {
     );
   }
 
-  /// `TUN could not be authorized, so it was turned off.`
+  /// `TUN could not be authorized, so it was turned off. Please reopen the app as administrator, then turn the TUN on again.`
   String get tunAuthorizationFailed {
     return Intl.message(
-      'TUN could not be authorized, so it was turned off.',
+      'TUN could not be authorized, so it was turned off. Please reopen the app as administrator, then turn the TUN on again.',
       name: 'tunAuthorizationFailed',
       desc: '',
       args: [],
@@ -5147,10 +5147,10 @@ class AppLocalizations {
     return Intl.message('Retry', name: 'retry', desc: '', args: []);
   }
 
-  /// `This QR code doesn't contain a profile link`
+  /// `This QR code doesn't contain a profile link. Please scan a QR code that contains a subscription or profile link, or import by link instead.`
   String get invalidProfileQrcode {
     return Intl.message(
-      'This QR code doesn\'t contain a profile link',
+      'This QR code doesn\'t contain a profile link. Please scan a QR code that contains a subscription or profile link, or import by link instead.',
       name: 'invalidProfileQrcode',
       desc: '',
       args: [],
@@ -5182,10 +5182,10 @@ class AppLocalizations {
     return Intl.message('Cache', name: 'cache', desc: '', args: []);
   }
 
-  /// `No proxy could be read from the links`
+  /// `No proxy could be read from the links. Please make sure the links are complete and not expired, then try again.`
   String get shareLinksInvalid {
     return Intl.message(
-      'No proxy could be read from the links',
+      'No proxy could be read from the links. Please make sure the links are complete and not expired, then try again.',
       name: 'shareLinksInvalid',
       desc: '',
       args: [],
@@ -6304,10 +6304,10 @@ class AppLocalizations {
     );
   }
 
-  /// `This platform does not support switching to sing-box.`
+  /// `This platform does not support switching to sing-box. Please keep using the mihomo core.`
   String get coreSwitchPlatformUnsupported {
     return Intl.message(
-      'This platform does not support switching to sing-box.',
+      'This platform does not support switching to sing-box. Please keep using the mihomo core.',
       name: 'coreSwitchPlatformUnsupported',
       desc: '',
       args: [],
@@ -6421,6 +6421,16 @@ class AppLocalizations {
       name: 'singBoxStatusCrashed',
       desc: '',
       args: [code],
+    );
+  }
+
+  /// `Please reconnect. If it keeps happening, check the logs or switch to the mihomo core.`
+  String get singBoxStatusCrashNextStep {
+    return Intl.message(
+      'Please reconnect. If it keeps happening, check the logs or switch to the mihomo core.',
+      name: 'singBoxStatusCrashNextStep',
+      desc: '',
+      args: [],
     );
   }
 
@@ -6664,20 +6674,20 @@ class AppLocalizations {
     );
   }
 
-  /// `Downloading sing-box failed: the server returned {statusCode}.`
+  /// `Downloading sing-box failed: the server returned {statusCode}. Please try again later. If it keeps failing, check the network and download again.`
   String singBoxDownloadFailedHttp(Object statusCode) {
     return Intl.message(
-      'Downloading sing-box failed: the server returned $statusCode.',
+      'Downloading sing-box failed: the server returned $statusCode. Please try again later. If it keeps failing, check the network and download again.',
       name: 'singBoxDownloadFailedHttp',
       desc: '',
       args: [statusCode],
     );
   }
 
-  /// `Unsupported Windows architecture: {arch}.`
+  /// `Unsupported Windows architecture: {arch}. Please use a build that matches this machine, or keep using the mihomo core.`
   String singBoxDownloadUnsupportedArch(Object arch) {
     return Intl.message(
-      'Unsupported Windows architecture: $arch.',
+      'Unsupported Windows architecture: $arch. Please use a build that matches this machine, or keep using the mihomo core.',
       name: 'singBoxDownloadUnsupportedArch',
       desc: '',
       args: [arch],
@@ -6714,40 +6724,40 @@ class AppLocalizations {
     );
   }
 
-  /// `The downloaded sing-box archive contains no usable sing-box.exe.`
+  /// `The downloaded sing-box archive contains no usable sing-box.exe. Please download again. If it still fails, place sing-box.exe manually as the download notes describe.`
   String get singBoxDownloadNoBinaryInArchive {
     return Intl.message(
-      'The downloaded sing-box archive contains no usable sing-box.exe.',
+      'The downloaded sing-box archive contains no usable sing-box.exe. Please download again. If it still fails, place sing-box.exe manually as the download notes describe.',
       name: 'singBoxDownloadNoBinaryInArchive',
       desc: '',
       args: [],
     );
   }
 
-  /// `The config is not valid JSON and cannot be used as a native sing-box config`
+  /// `The config is not valid JSON and cannot be used as a native sing-box config. Please fix the config and import it again, or switch to the mihomo core.`
   String get singBoxNativeInvalidJson {
     return Intl.message(
-      'The config is not valid JSON and cannot be used as a native sing-box config',
+      'The config is not valid JSON and cannot be used as a native sing-box config. Please fix the config and import it again, or switch to the mihomo core.',
       name: 'singBoxNativeInvalidJson',
       desc: '',
       args: [],
     );
   }
 
-  /// `The config top level is not a JSON object and cannot be used as a native sing-box config`
+  /// `The config top level is not a JSON object and cannot be used as a native sing-box config. Please make the top level a JSON object and import again, or switch to the mihomo core.`
   String get singBoxNativeTopNotObject {
     return Intl.message(
-      'The config top level is not a JSON object and cannot be used as a native sing-box config',
+      'The config top level is not a JSON object and cannot be used as a native sing-box config. Please make the top level a JSON object and import again, or switch to the mihomo core.',
       name: 'singBoxNativeTopNotObject',
       desc: '',
       args: [],
     );
   }
 
-  /// `The config has no outbounds and cannot be used as a native sing-box config`
+  /// `The config has no outbounds and cannot be used as a native sing-box config. Please add outbounds and import again, or switch to the mihomo core.`
   String get singBoxNativeMissingOutbounds {
     return Intl.message(
-      'The config has no outbounds and cannot be used as a native sing-box config',
+      'The config has no outbounds and cannot be used as a native sing-box config. Please add outbounds and import again, or switch to the mihomo core.',
       name: 'singBoxNativeMissingOutbounds',
       desc: '',
       args: [],
@@ -6964,110 +6974,110 @@ class AppLocalizations {
     );
   }
 
-  /// `Protocol {type} is not supported by sing-box`
+  /// `Protocol {type} is not supported by sing-box. To make this take effect, please switch to the mihomo core.`
   String singBoxDegradationReasonNodeProtocol(Object type) {
     return Intl.message(
-      'Protocol $type is not supported by sing-box',
+      'Protocol $type is not supported by sing-box. To make this take effect, please switch to the mihomo core.',
       name: 'singBoxDegradationReasonNodeProtocol',
       desc: '',
       args: [type],
     );
   }
 
-  /// `Missing a field sing-box requires (the WireGuard local address)`
+  /// `Missing a field sing-box requires (the WireGuard local address). Please add the WireGuard local address and import again.`
   String get singBoxDegradationReasonNodeUnusable {
     return Intl.message(
-      'Missing a field sing-box requires (the WireGuard local address)',
+      'Missing a field sing-box requires (the WireGuard local address). Please add the WireGuard local address and import again.',
       name: 'singBoxDegradationReasonNodeUnusable',
       desc: '',
       args: [],
     );
   }
 
-  /// `Group type {type} is not carried over; only select and url-test are`
+  /// `Group type {type} is not carried over; only select and url-test are. Please change the group type to select or url-test and import again, or switch to the mihomo core.`
   String singBoxDegradationReasonGroupType(Object type) {
     return Intl.message(
-      'Group type $type is not carried over; only select and url-test are',
+      'Group type $type is not carried over; only select and url-test are. Please change the group type to select or url-test and import again, or switch to the mihomo core.',
       name: 'singBoxDegradationReasonGroupType',
       desc: '',
       args: [type],
     );
   }
 
-  /// `Its members include other groups; nested groups are not carried over`
+  /// `Its members include other groups; nested groups are not carried over. Please expand nested groups into nodes and import again, or switch to the mihomo core.`
   String get singBoxDegradationReasonGroupNested {
     return Intl.message(
-      'Its members include other groups; nested groups are not carried over',
+      'Its members include other groups; nested groups are not carried over. Please expand nested groups into nodes and import again, or switch to the mihomo core.',
       name: 'singBoxDegradationReasonGroupNested',
       desc: '',
       args: [],
     );
   }
 
-  /// `Member {member} is unavailable under sing-box and was pruned`
+  /// `Member {member} is unavailable under sing-box and was pruned. To make this take effect, please switch to the mihomo core.`
   String singBoxDegradationReasonGroupMember(Object member) {
     return Intl.message(
-      'Member $member is unavailable under sing-box and was pruned',
+      'Member $member is unavailable under sing-box and was pruned. To make this take effect, please switch to the mihomo core.',
       name: 'singBoxDegradationReasonGroupMember',
       desc: '',
       args: [member],
     );
   }
 
-  /// `REJECT has no sing-box outbound and was pruned`
+  /// `REJECT has no sing-box outbound and was pruned. To make this take effect, please switch to the mihomo core.`
   String get singBoxDegradationReasonGroupMemberReject {
     return Intl.message(
-      'REJECT has no sing-box outbound and was pruned',
+      'REJECT has no sing-box outbound and was pruned. To make this take effect, please switch to the mihomo core.',
       name: 'singBoxDegradationReasonGroupMemberReject',
       desc: '',
       args: [],
     );
   }
 
-  /// `Every member is unavailable, so the group was dropped`
+  /// `Every member is unavailable, so the group was dropped. Please check that the member nodes work and import again, or switch to the mihomo core.`
   String get singBoxDegradationReasonGroupDropped {
     return Intl.message(
-      'Every member is unavailable, so the group was dropped',
+      'Every member is unavailable, so the group was dropped. Please check that the member nodes work and import again, or switch to the mihomo core.',
       name: 'singBoxDegradationReasonGroupDropped',
       desc: '',
       args: [],
     );
   }
 
-  /// `The chain target is unavailable under sing-box, so the chain does not apply`
+  /// `The chain target is unavailable under sing-box, so the chain does not apply. To make this take effect, please switch to the mihomo core.`
   String get singBoxDegradationReasonChain {
     return Intl.message(
-      'The chain target is unavailable under sing-box, so the chain does not apply',
+      'The chain target is unavailable under sing-box, so the chain does not apply. To make this take effect, please switch to the mihomo core.',
       name: 'singBoxDegradationReasonChain',
       desc: '',
       args: [],
     );
   }
 
-  /// `Group-level dialer-proxy has no sing-box equivalent`
+  /// `Group-level dialer-proxy has no sing-box equivalent. To make this take effect, please switch to the mihomo core.`
   String get singBoxDegradationReasonChainGroup {
     return Intl.message(
-      'Group-level dialer-proxy has no sing-box equivalent',
+      'Group-level dialer-proxy has no sing-box equivalent. To make this take effect, please switch to the mihomo core.',
       name: 'singBoxDegradationReasonChainGroup',
       desc: '',
       args: [],
     );
   }
 
-  /// `{count} subscription rules were not carried over; the built-in template applies`
+  /// `{count} subscription rules were not carried over; the built-in template applies. To use the subscription rules, please switch to the mihomo core or adjust the routing template.`
   String singBoxDegradationReasonRouting(Object count) {
     return Intl.message(
-      '$count subscription rules were not carried over; the built-in template applies',
+      '$count subscription rules were not carried over; the built-in template applies. To use the subscription rules, please switch to the mihomo core or adjust the routing template.',
       name: 'singBoxDegradationReasonRouting',
       desc: '',
       args: [count],
     );
   }
 
-  /// `Its members form a reference cycle; the whole group is not carried over`
+  /// `Its members form a reference cycle; the whole group is not carried over. Please fix the member references and import again, or switch to the mihomo core.`
   String get singBoxDegradationReasonGroupCycle {
     return Intl.message(
-      'Its members form a reference cycle; the whole group is not carried over',
+      'Its members form a reference cycle; the whole group is not carried over. Please fix the member references and import again, or switch to the mihomo core.',
       name: 'singBoxDegradationReasonGroupCycle',
       desc: '',
       args: [],
@@ -7499,10 +7509,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Could not parse: {error}`
+  /// `Could not parse: {error}. Please check that the content is complete and correctly formatted, then try again.`
   String universalImportParseFailed(Object error) {
     return Intl.message(
-      'Could not parse: $error',
+      'Could not parse: $error. Please check that the content is complete and correctly formatted, then try again.',
       name: 'universalImportParseFailed',
       desc: '',
       args: [error],
@@ -7519,20 +7529,20 @@ class AppLocalizations {
     );
   }
 
-  /// `Subscription download failed: {error}`
+  /// `Subscription download failed: {error}. Please check the link and the network, then try again.`
   String universalImportDownloadFailed(Object error) {
     return Intl.message(
-      'Subscription download failed: $error',
+      'Subscription download failed: $error. Please check the link and the network, then try again.',
       name: 'universalImportDownloadFailed',
       desc: '',
       args: [error],
     );
   }
 
-  /// `Could not read the file: {error}`
+  /// `Could not read the file: {error}. Please make sure the file has not been moved or locked, then choose it again.`
   String universalImportFileReadFailed(Object error) {
     return Intl.message(
-      'Could not read the file: $error',
+      'Could not read the file: $error. Please make sure the file has not been moved or locked, then choose it again.',
       name: 'universalImportFileReadFailed',
       desc: '',
       args: [error],
@@ -7549,20 +7559,20 @@ class AppLocalizations {
     );
   }
 
-  /// `Import failed: {error}`
+  /// `Import failed: {error}. Please check the config and try again. If it still fails, check the logs.`
   String universalImportFailed(Object error) {
     return Intl.message(
-      'Import failed: $error',
+      'Import failed: $error. Please check the config and try again. If it still fails, check the logs.',
       name: 'universalImportFailed',
       desc: '',
       args: [error],
     );
   }
 
-  /// `Export failed: {error}`
+  /// `Export failed: {error}. Please make sure the destination is writable, then try again.`
   String universalImportExportFailed(Object error) {
     return Intl.message(
-      'Export failed: $error',
+      'Export failed: $error. Please make sure the destination is writable, then try again.',
       name: 'universalImportExportFailed',
       desc: '',
       args: [error],

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kfusion/features/config_hub/singbox_message.dart';
@@ -65,15 +68,21 @@ const _zhSentences = <SingBoxMsg, String>{
   SingBoxMsg.downloadRouteAppProxy: '核心代理',
   SingBoxMsg.downloadFailedAllRoutes:
       '下载 sing-box 失败：已依次尝试direct, system proxy，均未成功。请检查网络后重试。',
-  SingBoxMsg.downloadFailedHttp: '下载 sing-box 失败：服务器返回 503。',
-  SingBoxMsg.downloadUnsupportedArch: '不支持的 Windows 架构：arm64。',
+  SingBoxMsg.downloadFailedHttp:
+      '下载 sing-box 失败：服务器返回 503。请稍后重试；若持续失败，请检查网络后再次下载。',
+  SingBoxMsg.downloadUnsupportedArch:
+      '不支持的 Windows 架构：arm64。请改用与本机架构匹配的版本，或继续使用 mihomo 核心。',
   SingBoxMsg.downloadTimeout: '下载 sing-box 超时，请检查网络后重试。',
   SingBoxMsg.downloadFailedGeneric: '下载 sing-box 失败，请检查网络后重试。',
   SingBoxMsg.downloadChecksumMismatch: '下载的 sing-box 压缩包校验不符，已删除，请重试。',
-  SingBoxMsg.downloadNoBinaryInArchive: '下载的 sing-box 压缩包里没有可用的 sing-box.exe。',
-  SingBoxMsg.nativeInvalidJson: '配置不是合法的 JSON，无法按 sing-box 原生配置使用',
-  SingBoxMsg.nativeTopNotObject: '配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用',
-  SingBoxMsg.nativeMissingOutbounds: '配置缺少 outbounds，无法按 sing-box 原生配置使用',
+  SingBoxMsg.downloadNoBinaryInArchive:
+      '下载的 sing-box 压缩包里没有可用的 sing-box.exe。请重新下载；若仍失败，请按下载说明手动摆放 sing-box.exe。',
+  SingBoxMsg.nativeInvalidJson:
+      '配置不是合法的 JSON，无法按 sing-box 原生配置使用。请修正配置内容后重新导入，或改用 mihomo 核心。',
+  SingBoxMsg.nativeTopNotObject:
+      '配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用。请把顶层改为 JSON 对象后重新导入，或改用 mihomo 核心。',
+  SingBoxMsg.nativeMissingOutbounds:
+      '配置缺少 outbounds，无法按 sing-box 原生配置使用。请补齐 outbounds 后重新导入，或改用 mihomo 核心。',
   SingBoxMsg.portBusyUnknown: '端口 7890 仍被其他程序占用（未能判定属主），sing-box 未启动',
   SingBoxMsg.portBusyLeftoverSingBox:
       '端口 7890 仍被上次运行遗留的 sing-box（PID 4242）占用，sing-box 未启动',
@@ -233,14 +242,14 @@ void main() {
           rawTail: 'last log line',
         ),
       ),
-      'sing-box 意外退出（退出码 1）：last log line',
+      'sing-box 意外退出（退出码 1）：last log line 请重新连接；若反复出现，请查看日志或改用 mihomo 核心。',
     );
     expect(
       singBoxStatusText(
         zh,
         const SingBoxMessage(SingBoxMsg.crashedExit, args: {'code': 1}),
       ),
-      'sing-box 意外退出（退出码 1）：无日志',
+      'sing-box 意外退出（退出码 1）：无日志 请重新连接；若反复出现，请查看日志或改用 mihomo 核心。',
     );
   });
 
@@ -280,5 +289,194 @@ void main() {
           const SingBoxDetail(rawDetail: 'y'),
       isFalse,
     );
+  });
+
+  test(
+    'every code carries a cause and a next step in all seven locales',
+    () async {
+      // Status and label codes state a fact; they carry no next step.
+      const statusCodes = {
+        SingBoxMsg.runningTun,
+        SingBoxMsg.runningSystemProxy,
+        SingBoxMsg.runningNativeTun,
+        SingBoxMsg.runningNativeProxy,
+        SingBoxMsg.runningRenderedTun,
+        SingBoxMsg.runningRenderedProxy,
+        SingBoxMsg.runningUntranslatedSuffix,
+        SingBoxMsg.downloadRouteDirect,
+        SingBoxMsg.downloadRouteSystemProxy,
+        SingBoxMsg.downloadRouteAppProxy,
+      };
+      // Codes presented on their own: the sentence itself must say
+      // what to do next.
+      const ownNextStepCodes = {
+        SingBoxMsg.crashedExit,
+        SingBoxMsg.detailNativeForMihomo,
+        SingBoxMsg.downloadFailedAllRoutes,
+        SingBoxMsg.downloadFailedHttp,
+        SingBoxMsg.downloadUnsupportedArch,
+        SingBoxMsg.downloadTimeout,
+        SingBoxMsg.downloadFailedGeneric,
+        SingBoxMsg.downloadChecksumMismatch,
+        SingBoxMsg.downloadNoBinaryInArchive,
+        SingBoxMsg.nativeInvalidJson,
+        SingBoxMsg.nativeTopNotObject,
+        SingBoxMsg.nativeMissingOutbounds,
+      };
+      // Detail codes render under a core-switch failure sentence,
+      // which carries the next step; repeating it per segment would
+      // double the guidance.
+      const outerCoveredCodes = {
+        SingBoxMsg.detailEmptyOrUnknownClash,
+        SingBoxMsg.detailNativeNoClashApi,
+        SingBoxMsg.detailNoUsableOutbound,
+        SingBoxMsg.detailNoUsableOutboundSummary,
+        SingBoxMsg.detailPanelUnresponsive,
+        SingBoxMsg.detailMihomoStopFailed,
+        SingBoxMsg.detailMihomoStopUnreleased,
+        SingBoxMsg.dropProtocols,
+        SingBoxMsg.dropNodesUnusable,
+        SingBoxMsg.dropGroupsDead,
+        SingBoxMsg.dropGroupTypes,
+        SingBoxMsg.dropRejectMembers,
+        SingBoxMsg.dropRules,
+        SingBoxMsg.dropOthers,
+        SingBoxMsg.startAlreadyRunning,
+        SingBoxMsg.startExitedEarly,
+        SingBoxMsg.startNotReady,
+        SingBoxMsg.switchPortNotReleased,
+        SingBoxMsg.portBusyUnknown,
+        SingBoxMsg.portBusyLeftoverSingBox,
+        SingBoxMsg.portBusyOwnMihomo,
+        SingBoxMsg.portBusyUnknownProgram,
+        SingBoxMsg.portBusyNamedProgram,
+      };
+      expect(
+        {...statusCodes, ...ownNextStepCodes, ...outerCoveredCodes},
+        SingBoxMsg.values.toSet(),
+        reason: 'every code is classified exactly once',
+      );
+      expect(
+        statusCodes.length + ownNextStepCodes.length + outerCoveredCodes.length,
+        SingBoxMsg.values.length,
+      );
+
+      final markers = <String, RegExp>{
+        'zh_CN': RegExp('请|重试|检查|切换|查看|重新|改用|确认|手动|等待|关闭'),
+        'en': RegExp(
+          'please|retry|check|switch|view|again|manually|confirm|wait|close',
+          caseSensitive: false,
+        ),
+        'ja': RegExp('ください|再試行|確認|切り替え|再接続|再度'),
+        'ru': RegExp(
+          'повторите|проверьте|переключитесь|снова|убедитесь|выберите|'
+          'используйте|вставьте|добавьте|исправьте|разверните|измените|'
+          'скачайте|переподключитесь|выделите|отсканируйте|введите|'
+          'сделайте|переоткройте|продолжайте|настройте|вручную|запустите',
+          caseSensitive: false,
+        ),
+        'fr': RegExp(
+          'veuillez|réessayez|vérifiez|passez|à nouveau|assurez|'
+          'choisissez|utilisez|collez|ajoutez|corrigez|changez|'
+          'téléchargez|reconnectez|réduisez|scannez|saisissez|faites|'
+          'rouvrez|continuez|ajustez|réimportez|réactivez|manuellement|'
+          'démarrez',
+          caseSensitive: false,
+        ),
+        'es': RegExp(
+          'inténtalo|inténtelo|comprueba|cambia|vuelve|asegúrate|elige|'
+          'usa|pega|añade|corrige|selecciona|escanea|introduce|haz|'
+          'sigue|ajusta|activa|revisa|manualmente|inicia',
+          caseSensitive: false,
+        ),
+        'ko': RegExp('하세요|다시|확인|전환|선택|사용|붙여넣|추가|수정|바꿔|스캔|입력|줄인|켜세요|계속|조정|가져오'),
+      };
+
+      List<String> outerSentences(AppLocalizations l) => [
+        l.coreSwitchNoProfile,
+        l.coreSwitchProfileUnreadable,
+        l.coreSwitchNotRenderable('sing-box'),
+        l.coreSwitchCheckUnresponsive,
+        l.coreSwitchStopFailed,
+        l.coreSwitchStartFailed('sing-box'),
+        l.coreSwitchStartFailedRestored('sing-box', 'mihomo'),
+        l.coreSwitchApplyFailed,
+        l.coreSwitchApplyFailedRestored('mihomo'),
+        l.coreSwitchBinaryUnavailable,
+        l.coreSwitchAdminRequired,
+        l.coreSwitchChannelUnavailable,
+        l.coreSwitchPlatformUnsupported,
+        l.coreSwitchRollbackFailed,
+        l.coreSwitchFailed,
+      ];
+
+      for (final entry in markers.entries) {
+        final locale = entry.key == 'zh_CN'
+            ? const Locale('zh_CN')
+            : Locale(entry.key);
+        final l = await AppLocalizations.load(locale);
+        final marker = entry.value;
+        for (final code in ownNextStepCodes) {
+          final text = code == SingBoxMsg.crashedExit
+              ? singBoxStatusText(
+                  l,
+                  const SingBoxMessage(
+                    SingBoxMsg.crashedExit,
+                    args: {'code': 3},
+                    rawTail: 'tail',
+                  ),
+                )
+              : singBoxMsgText(l, _sample(code));
+          final match = marker.firstMatch(text);
+          expect(match, isNotNull, reason: '$code (${entry.key}): $text');
+          expect(
+            text.substring(0, match!.start).trim(),
+            isNotEmpty,
+            reason: '$code (${entry.key}) states a cause before the step',
+          );
+        }
+        for (final code in outerCoveredCodes) {
+          expect(
+            singBoxMsgText(l, _sample(code)).trim(),
+            isNotEmpty,
+            reason: '$code (${entry.key}) states a cause',
+          );
+        }
+        for (final sentence in outerSentences(l)) {
+          expect(
+            marker.hasMatch(sentence),
+            isTrue,
+            reason: 'outer sentence (${entry.key}): $sentence',
+          );
+        }
+      }
+      await AppLocalizations.load(const Locale('zh_CN'));
+    },
+  );
+
+  test('sing-box placeholders agree across all seven locales', () {
+    final placeholder = RegExp(r'\{(\w+)\}');
+    Map<String, Set<String>> placeholdersOf(String locale) {
+      final arb =
+          jsonDecode(File('arb/intl_$locale.arb').readAsStringSync())
+              as Map<String, dynamic>;
+      return {
+        for (final entry in arb.entries)
+          if (entry.key.startsWith('singBox'))
+            entry.key: placeholder
+                .allMatches(entry.value as String)
+                .map((m) => m.group(1)!)
+                .toSet(),
+      };
+    }
+
+    final reference = placeholdersOf('zh_CN');
+    for (final locale in ['en', 'ja', 'ru', 'fr', 'es', 'ko']) {
+      final other = placeholdersOf(locale);
+      expect(other.keys.toSet(), reference.keys.toSet(), reason: locale);
+      for (final key in reference.keys) {
+        expect(other[key], reference[key], reason: '$key ($locale)');
+      }
+    }
   });
 }

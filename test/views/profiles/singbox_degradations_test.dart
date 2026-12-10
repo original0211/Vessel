@@ -119,7 +119,9 @@ void main() {
     expect(find.text('Node protocols'), findsOneWidget);
     expect(find.text('OVPN-1'), findsOneWidget);
     expect(
-      find.text('Protocol openvpn is not supported by sing-box'),
+      find.text(
+        'Protocol openvpn is not supported by sing-box. To make this take effect, please switch to the mihomo core.',
+      ),
       findsOneWidget,
     );
     expect(find.text('Group types'), findsOneWidget);
@@ -128,7 +130,8 @@ void main() {
     expect(
       find.text(
         '3 subscription rules were not carried over; '
-        'the built-in template applies',
+        'the built-in template applies. To use the subscription rules, '
+        'please switch to the mihomo core or adjust the routing template.',
       ),
       findsOneWidget,
     );
@@ -136,7 +139,8 @@ void main() {
     expect(find.text('WG-1'), findsOneWidget);
     expect(
       find.text(
-        'Missing a field sing-box requires (the WireGuard local address)',
+        'Missing a field sing-box requires (the WireGuard local address). '
+        'Please add the WireGuard local address and import again.',
       ),
       findsOneWidget,
     );
@@ -228,7 +232,10 @@ void main() {
         final coded = item(
           reasonCode: SingBoxDegradationReason.groupMemberCycle,
         );
-        expect(localizedSingBoxDegradationReason(zh, coded), '组成员引用成环，整组未承接');
+        expect(
+          localizedSingBoxDegradationReason(zh, coded),
+          '组成员引用成环，整组未承接。请修正组成员引用后重新导入，或改用 mihomo 核心。',
+        );
         // Rendering follows the loaded locale; English needs its own load.
         final enLoaded = await AppLocalizations.load(const Locale('en'));
         expect(
@@ -249,7 +256,10 @@ void main() {
         ),
       );
       final nested = item(reason: '组成员嵌套超过一层，整组未承接');
-      expect(localizedSingBoxDegradationReason(zh, nested), '成员包含其他组，嵌套组未承接');
+      expect(
+        localizedSingBoxDegradationReason(zh, nested),
+        '成员包含其他组，嵌套组未承接。请把嵌套组展开为节点后重新导入，或改用 mihomo 核心。',
+      );
     });
 
     test('no English rendering of any reason code carries Han', () async {
@@ -280,7 +290,7 @@ void main() {
         );
         expect(
           localizedSingBoxDegradationReason(zh, coded),
-          '3 条订阅分流规则未移植，由内置模板替代',
+          '3 条订阅分流规则未移植，由内置模板替代。如需订阅分流规则生效，请改用 mihomo 核心，或在路由模板中调整。',
         );
         expect(singBoxDegradationItemName(zh, coded), '订阅分流规则');
         final enLoaded = await AppLocalizations.load(const Locale('en'));

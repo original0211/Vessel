@@ -95,7 +95,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m33(label) => "${label}을(를) 입력하세요";
 
-  static String m34(label) => "${label}이(가) 이미 있습니다";
+  static String m34(label) =>
+      "${label}이(가) 이미 있습니다. 다른 이름을 사용하거나 기존 항목을 먼저 삭제한 뒤 다시 시도하세요.";
 
   static String m35(count) => "${count}개 항목 실패";
 
@@ -135,7 +136,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m52(code) =>
       "서버가 접근을 거부했습니다(HTTP ${code}). 링크가 만료되었거나 자격 증명이 잘못되었을 수 있습니다";
 
-  static String m53(code) => "서버가 요청을 거부했습니다(HTTP ${code})";
+  static String m53(code) =>
+      "서버가 요청을 거부했습니다(HTTP ${code}). 링크와 자격 증명이 올바른지 확인한 뒤 다시 시도하세요.";
 
   static String m54(code) =>
       "이 주소에서 아무것도 찾지 못했습니다(HTTP ${code}). URL이 올바른지 확인하세요";
@@ -169,14 +171,17 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m68(link) => "읽을 수 있는 프록시가 없습니다: ${link}";
 
-  static String m69(member) => "멤버 ${member}은(는) sing-box에서 사용할 수 없어 제외되었습니다";
+  static String m69(member) =>
+      "멤버 ${member}은(는) sing-box에서 사용할 수 없어 제외되었습니다. 이 항목을 적용하려면 mihomo 코어로 전환하세요.";
 
   static String m70(type) =>
-      "그룹 유형 ${type}은(는) 이관되지 않습니다. select와 url-test만 이관됩니다";
+      "그룹 유형 ${type}은(는) 이관되지 않습니다. select와 url-test만 이관됩니다. 그룹 유형을 select 또는 url-test로 바꿔 다시 가져오거나 mihomo 코어로 전환하세요.";
 
-  static String m71(type) => "프로토콜 ${type}은(는) sing-box에서 지원되지 않습니다";
+  static String m71(type) =>
+      "프로토콜 ${type}은(는) sing-box에서 지원되지 않습니다. 이 항목을 적용하려면 mihomo 코어로 전환하세요.";
 
-  static String m72(count) => "구독 규칙 ${count}건이 이관되지 않아 내장 템플릿이 적용됩니다";
+  static String m72(count) =>
+      "구독 규칙 ${count}건이 이관되지 않아 내장 템플릿이 적용됩니다. 구독 규칙을 적용하려면 mihomo 코어로 전환하거나 라우팅 템플릿을 조정하세요.";
 
   static String m73(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
 
@@ -199,9 +204,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "sing-box 다운로드에 실패했습니다: ${routes}를 차례로 시도했지만 모두 실패했습니다. 네트워크를 확인하고 다시 시도하세요.";
 
   static String m82(statusCode) =>
-      "sing-box 다운로드에 실패했습니다: 서버가 ${statusCode}를 반환했습니다.";
+      "sing-box 다운로드에 실패했습니다: 서버가 ${statusCode}를 반환했습니다. 잠시 후 다시 시도하세요. 계속 실패하면 네트워크를 확인하고 다시 다운로드하세요.";
 
-  static String m83(arch) => "지원하지 않는 Windows 아키텍처: ${arch}.";
+  static String m83(arch) =>
+      "지원하지 않는 Windows 아키텍처: ${arch}. 이 기기에 맞는 빌드를 사용하거나 mihomo 코어를 계속 사용하세요.";
 
   static String m84(percent) => "sing-box 다운로드 중… ${percent}%";
 
@@ -262,17 +268,22 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m108(format, count) => "감지됨: ${format}, 노드 ${count}개";
 
-  static String m109(error) => "구독 다운로드 실패: ${error}";
+  static String m109(error) =>
+      "구독 다운로드 실패: ${error}. 링크와 네트워크를 확인한 뒤 다시 시도하세요.";
 
-  static String m110(error) => "내보내기 실패: ${error}";
+  static String m110(error) =>
+      "내보내기 실패: ${error}. 저장 위치에 쓸 수 있는지 확인한 뒤 다시 시도하세요.";
 
   static String m111(uri) => "sing-box 구성을 ${uri}에 저장했습니다";
 
-  static String m112(error) => "가져오기 실패: ${error}";
+  static String m112(error) =>
+      "가져오기 실패: ${error}. 구성을 확인해 다시 시도하세요. 그래도 실패하면 로그를 확인하세요.";
 
-  static String m113(error) => "파일을 읽을 수 없습니다: ${error}";
+  static String m113(error) =>
+      "파일을 읽을 수 없습니다: ${error}. 파일이 이동되거나 사용 중이 아닌지 확인하고 다시 선택하세요.";
 
-  static String m114(error) => "분석할 수 없습니다: ${error}";
+  static String m114(error) =>
+      "분석할 수 없습니다: ${error}. 내용이 완전하고 형식이 올바른지 확인한 뒤 다시 시도하세요.";
 
   static String m115(items) => ", 건너뜀: ${items}";
 
@@ -406,7 +417,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancel": MessageLookupByLibrary.simpleMessage("취소"),
     "cancelSelectAll": MessageLookupByLibrary.simpleMessage("모두 선택 해제"),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
-      "프록시를 전환하지 못해 이전 선택을 복원했습니다",
+      "프록시를 전환하지 못해 이전 선택을 복원했습니다. 코어가 실행 중인지 확인한 뒤 다시 시도하세요.",
     ),
     "changelogBreaking": MessageLookupByLibrary.simpleMessage("호환성 변경"),
     "changelogFeatures": MessageLookupByLibrary.simpleMessage("새로운 기능"),
@@ -430,7 +441,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "clipboardExport": MessageLookupByLibrary.simpleMessage("클립보드로 내보내기"),
     "clipboardImport": MessageLookupByLibrary.simpleMessage("클립보드에서 가져오기"),
     "clipboardWriteFailed": MessageLookupByLibrary.simpleMessage(
-      "클립보드에 복사하지 못했습니다. 선택 영역이 너무 클 수 있습니다",
+      "클립보드에 복사하지 못했습니다. 선택 영역이 너무 클 수 있습니다. 선택 범위를 줄인 뒤 다시 시도하세요.",
     ),
     "close": MessageLookupByLibrary.simpleMessage("닫기"),
     "closeConnections": MessageLookupByLibrary.simpleMessage("연결 종료"),
@@ -496,7 +507,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "coreSwitchNotRenderable": m7,
     "coreSwitchPlatformUnsupported": MessageLookupByLibrary.simpleMessage(
-      "이 플랫폼에서는 sing-box로 전환할 수 없습니다.",
+      "이 플랫폼에서는 sing-box로 전환할 수 없습니다. mihomo 코어를 계속 사용하세요.",
     ),
     "coreSwitchProfileUnreadable": MessageLookupByLibrary.simpleMessage(
       "현재 프로필이 비어 있거나 읽을 수 없습니다. 프로필을 확인한 뒤 다시 시도하세요.",
@@ -542,7 +553,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("다크"),
     "dashboard": MessageLookupByLibrary.simpleMessage("대시보드"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
-      "변경 사항을 저장하지 못해 되돌렸습니다",
+      "변경 사항을 저장하지 못해 되돌렸습니다. 잠시 후 다시 시도하세요. 반복되면 앱을 다시 시작해 시도하세요.",
     ),
     "daysAgo": m23,
     "daysAgoShort": m24,
@@ -831,7 +842,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "interfaceNameModeFollow": MessageLookupByLibrary.simpleMessage("구성 따르기"),
     "internet": MessageLookupByLibrary.simpleMessage("인터넷"),
     "interval": MessageLookupByLibrary.simpleMessage("간격"),
-    "invalidBackupFile": MessageLookupByLibrary.simpleMessage("올바르지 않은 백업 파일"),
+    "invalidBackupFile": MessageLookupByLibrary.simpleMessage(
+      "올바르지 않은 백업 파일. 이 앱에서 내보낸 백업 파일을 선택해 다시 시도하세요.",
+    ),
     "invalidCidrContent": MessageLookupByLibrary.simpleMessage(
       "192.168.0.0/16과 같은 CIDR 형식의 IP 범위를 입력하세요",
     ),
@@ -840,7 +853,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "invalidIconSet": MessageLookupByLibrary.simpleMessage("올바른 아이콘 세트가 아닙니다"),
     "invalidLinkTip": MessageLookupByLibrary.simpleMessage(
-      "구독 링크 또는 프록시 공유 링크가 아닙니다",
+      "구독 링크 또는 프록시 공유 링크가 아닙니다. 완전한 구독 링크나 프록시 공유 링크를 붙여넣고 다시 시도하세요.",
     ),
     "invalidListenContent": MessageLookupByLibrary.simpleMessage(
       "0.0.0.0:1053과 같은 주소와 포트를 입력하세요",
@@ -850,7 +863,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "invalidPolicy": m41,
     "invalidProfileQrcode": MessageLookupByLibrary.simpleMessage(
-      "이 QR 코드에는 프로필 링크가 없습니다",
+      "이 QR 코드에는 프로필 링크가 없습니다. 구독 또는 프로필 링크가 있는 QR 코드를 스캔하거나 링크로 가져오세요.",
     ),
     "invalidRangeContent": MessageLookupByLibrary.simpleMessage(
       "80 또는 8000-9000과 같은 숫자나 범위를 /로 구분하여 입력하세요",
@@ -997,7 +1010,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "요청 시간이 초과되었습니다. 네트워크나 프록시를 확인한 후 다시 시도하세요",
     ),
     "networkTlsError": MessageLookupByLibrary.simpleMessage(
-      "보안 연결에 실패했습니다. 서버 인증서가 올바르지 않거나 연결이 가로채이고 있을 수 있습니다",
+      "보안 연결에 실패했습니다. 서버 인증서가 올바르지 않거나 연결이 가로채이고 있을 수 있습니다. 링크가 올바르고 시스템 시간이 정확한지 확인한 뒤 다시 시도하세요.",
     ),
     "nextMatch": MessageLookupByLibrary.simpleMessage("다음 결과"),
     "noData": MessageLookupByLibrary.simpleMessage("데이터 없음"),
@@ -1050,7 +1063,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "process": MessageLookupByLibrary.simpleMessage("프로세스"),
     "profile": MessageLookupByLibrary.simpleMessage("프로필"),
     "profileAutoUpdateIntervalInvalidValidationDesc":
-        MessageLookupByLibrary.simpleMessage("올바른 간격을 입력하세요"),
+        MessageLookupByLibrary.simpleMessage(
+          "올바른 간격을 입력하세요. 0보다 큰 분 수를 입력하세요. 예: 60.",
+        ),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage("자동 업데이트 간격을 입력하세요"),
     "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
@@ -1067,7 +1082,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "프로필 이름을 입력하세요",
     ),
     "profileUrlInvalidValidationDesc": MessageLookupByLibrary.simpleMessage(
-      "올바른 프로필 URL을 입력하세요",
+      "올바른 프로필 URL을 입력하세요. 예: https://example.com/subscription. 링크가 완전한지 확인하고 다시 시도하세요.",
     ),
     "profileUrlNullValidationDesc": MessageLookupByLibrary.simpleMessage(
       "프로필 URL을 입력하세요",
@@ -1276,7 +1291,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "규칙 세트에 사용할 수 있는 항목이 없습니다",
     ),
     "ruleSetInvalidTip": MessageLookupByLibrary.simpleMessage(
-      "이 mrs 파일을 읽을 수 없습니다",
+      "이 mrs 파일을 읽을 수 없습니다. 파일이 완전하고 mrs 형식인지 확인한 뒤 다시 시도하세요.",
     ),
     "ruleSetMixedTip": MessageLookupByLibrary.simpleMessage(
       "규칙 세트에 도메인과 IP 범위가 섞여 있어 유형을 판별할 수 없습니다",
@@ -1304,7 +1319,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("설정"),
     "shareLinkUnreadable": m68,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
-      "링크에서 읽을 수 있는 프록시가 없습니다",
+      "링크에서 읽을 수 있는 프록시가 없습니다. 링크가 완전하고 만료되지 않았는지 확인한 뒤 다시 시도하세요.",
     ),
     "show": MessageLookupByLibrary.simpleMessage("표시"),
     "showLess": MessageLookupByLibrary.simpleMessage("접기"),
@@ -1341,30 +1356,30 @@ class MessageLookup extends MessageLookupByLibrary {
       "라우팅",
     ),
     "singBoxDegradationReasonChain": MessageLookupByLibrary.simpleMessage(
-      "체인 대상을 sing-box에서 사용할 수 없어 체인이 적용되지 않습니다",
+      "체인 대상을 sing-box에서 사용할 수 없어 체인이 적용되지 않습니다. 이 항목을 적용하려면 mihomo 코어로 전환하세요.",
     ),
     "singBoxDegradationReasonChainGroup": MessageLookupByLibrary.simpleMessage(
-      "그룹 수준 dialer-proxy에는 sing-box 대응 항목이 없습니다",
+      "그룹 수준 dialer-proxy에는 sing-box 대응 항목이 없습니다. 이 항목을 적용하려면 mihomo 코어로 전환하세요.",
     ),
     "singBoxDegradationReasonGroupCycle": MessageLookupByLibrary.simpleMessage(
-      "멤버가 참조 사이클을 이룹니다. 그룹 전체가 이관되지 않습니다",
+      "멤버가 참조 사이클을 이룹니다. 그룹 전체가 이관되지 않습니다. 멤버 참조를 수정해 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
-    "singBoxDegradationReasonGroupDropped":
-        MessageLookupByLibrary.simpleMessage("사용 가능한 멤버가 없어 그룹이 삭제되었습니다"),
+    "singBoxDegradationReasonGroupDropped": MessageLookupByLibrary.simpleMessage(
+      "사용 가능한 멤버가 없어 그룹이 삭제되었습니다. 멤버 노드가 동작하는지 확인해 다시 가져오거나 mihomo 코어로 전환하세요.",
+    ),
     "singBoxDegradationReasonGroupMember": m69,
     "singBoxDegradationReasonGroupMemberReject":
         MessageLookupByLibrary.simpleMessage(
-          "REJECT에는 sing-box 아웃바운드가 없어 제외되었습니다",
+          "REJECT에는 sing-box 아웃바운드가 없어 제외되었습니다. 이 항목을 적용하려면 mihomo 코어로 전환하세요.",
         ),
     "singBoxDegradationReasonGroupNested": MessageLookupByLibrary.simpleMessage(
-      "멤버에 다른 그룹이 포함되어 있습니다. 중첩 그룹은 이관되지 않습니다",
+      "멤버에 다른 그룹이 포함되어 있습니다. 중첩 그룹은 이관되지 않습니다. 중첩 그룹을 노드로 펼쳐 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
     "singBoxDegradationReasonGroupType": m70,
     "singBoxDegradationReasonNodeProtocol": m71,
-    "singBoxDegradationReasonNodeUnusable":
-        MessageLookupByLibrary.simpleMessage(
-          "sing-box에 필요한 항목(WireGuard 로컬 주소)이 없습니다",
-        ),
+    "singBoxDegradationReasonNodeUnusable": MessageLookupByLibrary.simpleMessage(
+      "sing-box에 필요한 항목(WireGuard 로컬 주소)이 없습니다. WireGuard 로컬 주소를 추가해 다시 가져오세요.",
+    ),
     "singBoxDegradationReasonRouting": m72,
     "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
       "구독 라우팅 규칙",
@@ -1452,7 +1467,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "sing-box는 함께 제공되지 않습니다. 고정된 공식 빌드(약 33MB)를 앱 데이터 폴더에 다운로드하면 앱 업데이트 후에도 유지됩니다. tools/singbox/README.md를 참고해 sing-box.exe를 수동으로 배치할 수도 있습니다.",
     ),
     "singBoxDownloadNoBinaryInArchive": MessageLookupByLibrary.simpleMessage(
-      "다운로드한 sing-box 압축 파일에 사용할 수 있는 sing-box.exe가 없습니다.",
+      "다운로드한 sing-box 압축 파일에 사용할 수 있는 sing-box.exe가 없습니다. 다시 다운로드하세요. 그래도 실패하면 다운로드 안내에 따라 sing-box.exe를 직접 배치하세요.",
     ),
     "singBoxDownloadRetry": MessageLookupByLibrary.simpleMessage("다운로드 다시 시도"),
     "singBoxDownloadRouteAppProxy": MessageLookupByLibrary.simpleMessage(
@@ -1477,19 +1492,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxManagedBinary": m92,
     "singBoxMsgUnknown": m93,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
-      "구성이 유효한 JSON이 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다",
+      "구성이 유효한 JSON이 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다. 구성을 수정해 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
     "singBoxNativeMissingOutbounds": MessageLookupByLibrary.simpleMessage(
-      "구성에 outbounds가 없어 sing-box 네이티브 구성으로 사용할 수 없습니다",
+      "구성에 outbounds가 없어 sing-box 네이티브 구성으로 사용할 수 없습니다. outbounds를 추가해 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
-      "구성의 최상위 수준이 JSON 객체가 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다",
+      "구성의 최상위 수준이 JSON 객체가 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다. 최상위 수준을 JSON 객체로 바꿔 다시 가져오거나 mihomo 코어로 전환하세요.",
     ),
     "singBoxPortBusyLeftover": m94,
     "singBoxPortBusyNamedProgram": m95,
     "singBoxPortBusyOwnMihomo": m96,
     "singBoxPortBusyUnknown": m97,
     "singBoxPortBusyUnknownProgram": m98,
+    "singBoxStatusCrashNextStep": MessageLookupByLibrary.simpleMessage(
+      "다시 연결하세요. 반복되면 로그를 확인하거나 mihomo 코어로 전환하세요.",
+    ),
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage("로그 출력 없음"),
     "singBoxStatusCrashed": m99,
     "singBoxStatusRunningNativeProxy": m100,
@@ -1587,7 +1605,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transport": MessageLookupByLibrary.simpleMessage("전송"),
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
-      "TUN 권한을 얻지 못해 끄기로 되돌렸습니다.",
+      "TUN 권한을 얻지 못해 끄기로 되돌렸습니다. 관리자 권한으로 앱을 다시 연 뒤 TUN을 다시 켜세요.",
     ),
     "tunDesc": MessageLookupByLibrary.simpleMessage("TUN은 관리자 모드에서만 작동합니다."),
     "tunOverrideDesc": MessageLookupByLibrary.simpleMessage(
@@ -1683,7 +1701,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "unknown": MessageLookupByLibrary.simpleMessage("알 수 없음"),
     "unknownNetworkError": MessageLookupByLibrary.simpleMessage(
-      "알 수 없는 네트워크 오류",
+      "알 수 없는 네트워크 오류. 네트워크 연결을 확인해 다시 시도하세요. 그래도 실패하면 로그를 확인하세요.",
     ),
     "unmaximize": MessageLookupByLibrary.simpleMessage("이전 크기로 복원"),
     "unnamed": MessageLookupByLibrary.simpleMessage("이름 없음"),

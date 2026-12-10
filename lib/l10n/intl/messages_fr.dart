@@ -109,7 +109,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m33(label) => "${label} ne peut pas être vide";
 
-  static String m34(label) => "${label} existe déjà";
+  static String m34(label) =>
+      "${label} existe déjà. Utilisez un autre nom, ou supprimez d’abord l’élément existant, puis réessayez.";
 
   static String m35(count) => "${count} éléments en échec";
 
@@ -157,7 +158,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m52(code) =>
       "Le serveur a refusé l’accès (HTTP ${code}). Le lien a peut-être expiré, ou les identifiants sont incorrects";
 
-  static String m53(code) => "Le serveur a rejeté la requête (HTTP ${code})";
+  static String m53(code) =>
+      "Le serveur a rejeté la requête (HTTP ${code}). Vérifiez que le lien et les identifiants sont corrects, puis réessayez.";
 
   static String m54(code) =>
       "Rien n’a été trouvé à cette adresse (HTTP ${code}). Vérifiez que l’URL est correcte";
@@ -197,16 +199,16 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m68(link) => "Aucun proxy n’a pu être lu dans ${link}";
 
   static String m69(member) =>
-      "Le membre ${member} est indisponible sous sing-box et a été retiré";
+      "Le membre ${member} est indisponible sous sing-box et a été retiré. Pour que cela prenne effet, passez au cœur mihomo.";
 
   static String m70(type) =>
-      "Le type de groupe ${type} n\'est pas repris ; seuls select et url-test le sont";
+      "Le type de groupe ${type} n\'est pas repris ; seuls select et url-test le sont. Changez le type de groupe en select ou url-test et réimportez, ou passez au cœur mihomo.";
 
   static String m71(type) =>
-      "Le protocole ${type} n\'est pas pris en charge par sing-box";
+      "Le protocole ${type} n\'est pas pris en charge par sing-box. Pour que cela prenne effet, passez au cœur mihomo.";
 
   static String m72(count) =>
-      "${count} règles d\'abonnement n\'ont pas été reprises ; le modèle intégré s\'applique";
+      "${count} règles d\'abonnement n\'ont pas été reprises ; le modèle intégré s\'applique. Pour appliquer les règles d’abonnement, passez au cœur mihomo ou ajustez le modèle de routage.";
 
   static String m73(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
 
@@ -231,10 +233,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Échec du téléchargement de sing-box : ${routes} ont été essayés tour à tour, sans succès. Vérifiez le réseau puis réessayez.";
 
   static String m82(statusCode) =>
-      "Échec du téléchargement de sing-box : le serveur a renvoyé ${statusCode}.";
+      "Échec du téléchargement de sing-box : le serveur a renvoyé ${statusCode}. Réessayez plus tard. Si l’échec persiste, vérifiez le réseau et téléchargez à nouveau.";
 
   static String m83(arch) =>
-      "Architecture Windows non prise en charge : ${arch}.";
+      "Architecture Windows non prise en charge : ${arch}. Utilisez une version adaptée à cette machine, ou continuez avec le cœur mihomo.";
 
   static String m84(percent) => "Téléchargement de sing-box… ${percent} %";
 
@@ -301,17 +303,21 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m108(format, count) => "Détecté : ${format}, ${count} nœud(s)";
 
   static String m109(error) =>
-      "Échec du téléchargement de l\'abonnement : ${error}";
+      "Échec du téléchargement de l\'abonnement : ${error}. Vérifiez le lien et le réseau, puis réessayez.";
 
-  static String m110(error) => "Échec de l\'export : ${error}";
+  static String m110(error) =>
+      "Échec de l\'export : ${error}. Assurez-vous que la destination est inscriptible, puis réessayez.";
 
   static String m111(uri) => "Configuration sing-box enregistrée dans ${uri}";
 
-  static String m112(error) => "Échec de l\'import : ${error}";
+  static String m112(error) =>
+      "Échec de l\'import : ${error}. Vérifiez la configuration et réessayez. Si l’échec persiste, consultez les journaux.";
 
-  static String m113(error) => "Impossible de lire le fichier : ${error}";
+  static String m113(error) =>
+      "Impossible de lire le fichier : ${error}. Assurez-vous que le fichier n’a pas été déplacé ni verrouillé, puis choisissez-le à nouveau.";
 
-  static String m114(error) => "Analyse impossible : ${error}";
+  static String m114(error) =>
+      "Analyse impossible : ${error}. Vérifiez que le contenu est complet et au bon format, puis réessayez.";
 
   static String m115(items) => ", ignorés : ${items}";
 
@@ -489,7 +495,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tout désélectionner",
     ),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
-      "Échec du changement de proxy ; la sélection précédente a été rétablie",
+      "Échec du changement de proxy ; la sélection précédente a été rétablie. Assurez-vous que le cœur est en cours d’exécution, puis réessayez.",
     ),
     "changelogBreaking": MessageLookupByLibrary.simpleMessage(
       "Changements majeurs",
@@ -531,7 +537,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Importer depuis le presse-papiers",
     ),
     "clipboardWriteFailed": MessageLookupByLibrary.simpleMessage(
-      "Impossible de copier dans le presse-papiers. La sélection est peut-être trop volumineuse",
+      "Impossible de copier dans le presse-papiers. La sélection est peut-être trop volumineuse. Réduisez la sélection, puis réessayez.",
     ),
     "close": MessageLookupByLibrary.simpleMessage("Fermer"),
     "closeConnections": MessageLookupByLibrary.simpleMessage(
@@ -609,7 +615,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "coreSwitchNotRenderable": m7,
     "coreSwitchPlatformUnsupported": MessageLookupByLibrary.simpleMessage(
-      "Cette plateforme ne prend pas en charge le passage à sing-box.",
+      "Cette plateforme ne prend pas en charge le passage à sing-box. Continuez à utiliser le cœur mihomo.",
     ),
     "coreSwitchProfileUnreadable": MessageLookupByLibrary.simpleMessage(
       "Le profil actuel est vide ou illisible. Vérifiez le profil, puis réessayez.",
@@ -659,7 +665,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("Sombre"),
     "dashboard": MessageLookupByLibrary.simpleMessage("Tableau de bord"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
-      "Échec de l’enregistrement de la modification ; elle a été annulée",
+      "Échec de l’enregistrement de la modification ; elle a été annulée. Réessayez plus tard. Si cela se répète, redémarrez l’application et réessayez.",
     ),
     "daysAgo": m23,
     "daysAgoShort": m24,
@@ -1024,7 +1030,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "internet": MessageLookupByLibrary.simpleMessage("Internet"),
     "interval": MessageLookupByLibrary.simpleMessage("Intervalle"),
     "invalidBackupFile": MessageLookupByLibrary.simpleMessage(
-      "Fichier de sauvegarde non valide",
+      "Fichier de sauvegarde non valide. Choisissez un fichier de sauvegarde exporté par cette application, puis réessayez.",
     ),
     "invalidCidrContent": MessageLookupByLibrary.simpleMessage(
       "Saisissez une plage d’IP au format CIDR, par exemple 192.168.0.0/16",
@@ -1036,7 +1042,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Jeu d’icônes non valide",
     ),
     "invalidLinkTip": MessageLookupByLibrary.simpleMessage(
-      "Ce n’est ni un lien d’abonnement ni un lien de partage de proxy",
+      "Ce n’est ni un lien d’abonnement ni un lien de partage de proxy. Collez un lien d’abonnement ou de partage de proxy complet, puis réessayez.",
     ),
     "invalidListenContent": MessageLookupByLibrary.simpleMessage(
       "Saisissez une adresse et un port, par exemple 0.0.0.0:1053",
@@ -1046,7 +1052,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "invalidPolicy": m41,
     "invalidProfileQrcode": MessageLookupByLibrary.simpleMessage(
-      "Ce code QR ne contient pas de lien de profil",
+      "Ce code QR ne contient pas de lien de profil. Scannez un code QR contenant un lien d’abonnement ou de profil, ou importez par lien.",
     ),
     "invalidRangeContent": MessageLookupByLibrary.simpleMessage(
       "Saisissez des nombres ou des plages tels que 80 ou 8000-9000, séparés par /",
@@ -1225,7 +1231,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "La requête a expiré. Vérifiez votre réseau ou votre proxy, puis réessayez",
     ),
     "networkTlsError": MessageLookupByLibrary.simpleMessage(
-      "Échec de la connexion sécurisée. Le certificat du serveur est peut-être invalide, ou la connexion est interceptée",
+      "Échec de la connexion sécurisée. Le certificat du serveur est peut-être invalide, ou la connexion est interceptée. Vérifiez que le lien est correct et que l’heure du système est exacte, puis réessayez.",
     ),
     "nextMatch": MessageLookupByLibrary.simpleMessage("Résultat suivant"),
     "noData": MessageLookupByLibrary.simpleMessage("Aucune donnée"),
@@ -1301,7 +1307,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
     "profileAutoUpdateIntervalInvalidValidationDesc":
         MessageLookupByLibrary.simpleMessage(
-          "Veuillez saisir un intervalle valide",
+          "Veuillez saisir un intervalle valide. Saisissez un nombre de minutes supérieur à 0, par exemple 60.",
         ),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage(
@@ -1321,7 +1327,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Veuillez saisir le nom du profil",
     ),
     "profileUrlInvalidValidationDesc": MessageLookupByLibrary.simpleMessage(
-      "Veuillez saisir une URL de profil valide",
+      "Veuillez saisir une URL de profil valide. Par exemple https://example.com/subscription. Vérifiez que le lien est complet, puis réessayez.",
     ),
     "profileUrlNullValidationDesc": MessageLookupByLibrary.simpleMessage(
       "Veuillez saisir l’URL du profil",
@@ -1584,7 +1590,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Le jeu de règles ne contient aucune entrée exploitable",
     ),
     "ruleSetInvalidTip": MessageLookupByLibrary.simpleMessage(
-      "Ce fichier mrs est illisible",
+      "Ce fichier mrs est illisible. Assurez-vous que le fichier est complet et au format mrs, puis réessayez.",
     ),
     "ruleSetMixedTip": MessageLookupByLibrary.simpleMessage(
       "Le jeu de règles mélange des domaines et des plages d’IP : son type est indéterminable",
@@ -1620,7 +1626,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("Paramètres"),
     "shareLinkUnreadable": m68,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
-      "Aucun proxy n’a pu être lu dans les liens",
+      "Aucun proxy n’a pu être lu dans les liens. Assurez-vous que les liens sont complets et non expirés, puis réessayez.",
     ),
     "show": MessageLookupByLibrary.simpleMessage("Afficher"),
     "showLess": MessageLookupByLibrary.simpleMessage("Réduire"),
@@ -1665,30 +1671,29 @@ class MessageLookup extends MessageLookupByLibrary {
       "Routage",
     ),
     "singBoxDegradationReasonChain": MessageLookupByLibrary.simpleMessage(
-      "La cible de la chaîne est indisponible sous sing-box, la chaîne ne s\'applique pas",
+      "La cible de la chaîne est indisponible sous sing-box, la chaîne ne s\'applique pas. Pour que cela prenne effet, passez au cœur mihomo.",
     ),
     "singBoxDegradationReasonChainGroup": MessageLookupByLibrary.simpleMessage(
-      "Le dialer-proxy de groupe n\'a pas d\'équivalent sing-box",
+      "Le dialer-proxy de groupe n\'a pas d\'équivalent sing-box. Pour que cela prenne effet, passez au cœur mihomo.",
     ),
     "singBoxDegradationReasonGroupCycle": MessageLookupByLibrary.simpleMessage(
-      "Ses membres forment un cycle de références ; le groupe entier n\'est pas repris",
+      "Ses membres forment un cycle de références ; le groupe entier n\'est pas repris. Corrigez les références des membres et réimportez, ou passez au cœur mihomo.",
     ),
-    "singBoxDegradationReasonGroupDropped":
-        MessageLookupByLibrary.simpleMessage(
-          "Tous les membres sont indisponibles, le groupe a donc été supprimé",
-        ),
+    "singBoxDegradationReasonGroupDropped": MessageLookupByLibrary.simpleMessage(
+      "Tous les membres sont indisponibles, le groupe a donc été supprimé. Vérifiez que les nœuds membres fonctionnent et réimportez, ou passez au cœur mihomo.",
+    ),
     "singBoxDegradationReasonGroupMember": m69,
     "singBoxDegradationReasonGroupMemberReject":
         MessageLookupByLibrary.simpleMessage(
-          "REJECT n\'a pas de sortie sing-box et a été retiré",
+          "REJECT n\'a pas de sortie sing-box et a été retiré. Pour que cela prenne effet, passez au cœur mihomo.",
         ),
     "singBoxDegradationReasonGroupNested": MessageLookupByLibrary.simpleMessage(
-      "Ses membres incluent d\'autres groupes ; les groupes imbriqués ne sont pas repris",
+      "Ses membres incluent d\'autres groupes ; les groupes imbriqués ne sont pas repris. Dépliez les groupes imbriqués en nœuds et réimportez, ou passez au cœur mihomo.",
     ),
     "singBoxDegradationReasonGroupType": m70,
     "singBoxDegradationReasonNodeProtocol": m71,
     "singBoxDegradationReasonNodeUnusable": MessageLookupByLibrary.simpleMessage(
-      "Il manque un champ requis par sing-box (l\'adresse locale WireGuard)",
+      "Il manque un champ requis par sing-box (l\'adresse locale WireGuard). Ajoutez l’adresse locale WireGuard et réimportez.",
     ),
     "singBoxDegradationReasonRouting": m72,
     "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
@@ -1781,7 +1786,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "sing-box n’est pas inclus. Téléchargez la version officielle épinglée (environ 33 Mo) dans le dossier de données de l’application ; elle survit aux mises à jour. Vous pouvez aussi placer sing-box.exe manuellement, voir tools/singbox/README.md.",
     ),
     "singBoxDownloadNoBinaryInArchive": MessageLookupByLibrary.simpleMessage(
-      "L’archive sing-box téléchargée ne contient aucun sing-box.exe utilisable.",
+      "L’archive sing-box téléchargée ne contient aucun sing-box.exe utilisable. Téléchargez à nouveau. Si l’échec persiste, placez sing-box.exe manuellement comme indiqué dans les notes de téléchargement.",
     ),
     "singBoxDownloadRetry": MessageLookupByLibrary.simpleMessage(
       "Réessayer le téléchargement",
@@ -1810,19 +1815,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxManagedBinary": m92,
     "singBoxMsgUnknown": m93,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
-      "La configuration n’est pas un JSON valide et ne peut pas être utilisée comme configuration sing-box native",
+      "La configuration n’est pas un JSON valide et ne peut pas être utilisée comme configuration sing-box native. Corrigez la configuration et réimportez-la, ou passez au cœur mihomo.",
     ),
     "singBoxNativeMissingOutbounds": MessageLookupByLibrary.simpleMessage(
-      "La configuration ne contient pas d’outbounds et ne peut pas être utilisée comme configuration sing-box native",
+      "La configuration ne contient pas d’outbounds et ne peut pas être utilisée comme configuration sing-box native. Ajoutez des outbounds et réimportez, ou passez au cœur mihomo.",
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
-      "Le niveau supérieur de la configuration n’est pas un objet JSON et ne peut pas être utilisé comme configuration sing-box native",
+      "Le niveau supérieur de la configuration n’est pas un objet JSON et ne peut pas être utilisé comme configuration sing-box native. Faites du niveau supérieur un objet JSON et réimportez, ou passez au cœur mihomo.",
     ),
     "singBoxPortBusyLeftover": m94,
     "singBoxPortBusyNamedProgram": m95,
     "singBoxPortBusyOwnMihomo": m96,
     "singBoxPortBusyUnknown": m97,
     "singBoxPortBusyUnknownProgram": m98,
+    "singBoxStatusCrashNextStep": MessageLookupByLibrary.simpleMessage(
+      "Reconnectez-vous. Si cela se répète, consultez les journaux ou passez au cœur mihomo.",
+    ),
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage(
       "aucune sortie de journal",
     ),
@@ -1940,7 +1948,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transport": MessageLookupByLibrary.simpleMessage("Transport"),
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
-      "TUN n’a pas pu être autorisé et a donc été désactivé.",
+      "TUN n’a pas pu être autorisé et a donc été désactivé. Rouvrez l’application en tant qu’administrateur, puis réactivez le TUN.",
     ),
     "tunDesc": MessageLookupByLibrary.simpleMessage(
       "TUN ne fonctionne qu’en mode administrateur.",
@@ -2048,7 +2056,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "unknown": MessageLookupByLibrary.simpleMessage("Inconnu"),
     "unknownNetworkError": MessageLookupByLibrary.simpleMessage(
-      "Erreur réseau inconnue",
+      "Erreur réseau inconnue. Vérifiez la connexion réseau et réessayez. Si l’échec persiste, consultez les journaux.",
     ),
     "unmaximize": MessageLookupByLibrary.simpleMessage("Restaurer"),
     "unnamed": MessageLookupByLibrary.simpleMessage("Sans nom"),

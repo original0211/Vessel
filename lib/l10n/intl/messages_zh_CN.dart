@@ -91,7 +91,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m33(label) => "${label}不能为空";
 
-  static String m34(label) => "${label}当前已存在";
+  static String m34(label) => "${label}当前已存在。请换一个名称，或先删除已有的同名项后重试。";
 
   static String m35(count) => "${count} 项失败";
 
@@ -130,7 +130,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m52(code) => "服务器拒绝访问（HTTP ${code}），链接可能已过期或凭据有误";
 
-  static String m53(code) => "服务器拒绝了请求（HTTP ${code}）";
+  static String m53(code) => "服务器拒绝了请求（HTTP ${code}）。请确认链接与凭据无误后重试。";
 
   static String m54(code) => "该地址下没有内容（HTTP ${code}），请确认链接是否正确";
 
@@ -162,13 +162,16 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m68(link) => "无法从 ${link} 中读取代理";
 
-  static String m69(member) => "成员 ${member} 在 sing-box 下不可用，已剪除";
+  static String m69(member) =>
+      "成员 ${member} 在 sing-box 下不可用，已剪除。如需此项生效，请改用 mihomo 核心。";
 
-  static String m70(type) => "组类型 ${type} 未承接，仅保留 select 与 url-test";
+  static String m70(type) =>
+      "组类型 ${type} 未承接，仅保留 select 与 url-test。请把组类型改为 select 或 url-test 后重新导入，或改用 mihomo 核心。";
 
-  static String m71(type) => "协议 ${type} 不受 sing-box 支持";
+  static String m71(type) => "协议 ${type} 不受 sing-box 支持。如需此项生效，请改用 mihomo 核心。";
 
-  static String m72(count) => "${count} 条订阅分流规则未移植，由内置模板替代";
+  static String m72(count) =>
+      "${count} 条订阅分流规则未移植，由内置模板替代。如需订阅分流规则生效，请改用 mihomo 核心，或在路由模板中调整。";
 
   static String m73(type) => "组类型 ${type} 未承接（契约只保留 select / url-test）";
 
@@ -188,9 +191,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m81(routes) => "下载 sing-box 失败：已依次尝试${routes}，均未成功。请检查网络后重试。";
 
-  static String m82(statusCode) => "下载 sing-box 失败：服务器返回 ${statusCode}。";
+  static String m82(statusCode) =>
+      "下载 sing-box 失败：服务器返回 ${statusCode}。请稍后重试；若持续失败，请检查网络后再次下载。";
 
-  static String m83(arch) => "不支持的 Windows 架构：${arch}。";
+  static String m83(arch) =>
+      "不支持的 Windows 架构：${arch}。请改用与本机架构匹配的版本，或继续使用 mihomo 核心。";
 
   static String m84(percent) => "正在下载 sing-box…${percent}%";
 
@@ -247,17 +252,17 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m108(format, count) => "检测到：${format}，${count} 个节点";
 
-  static String m109(error) => "订阅下载失败：${error}";
+  static String m109(error) => "订阅下载失败：${error}。请检查链接与网络后重试。";
 
-  static String m110(error) => "导出失败：${error}";
+  static String m110(error) => "导出失败：${error}。请确认保存位置可写后重试。";
 
   static String m111(uri) => "sing-box 配置已保存到 ${uri}";
 
-  static String m112(error) => "导入失败：${error}";
+  static String m112(error) => "导入失败：${error}。请检查配置内容后重试；若仍失败，请查看日志。";
 
-  static String m113(error) => "文件读取失败：${error}";
+  static String m113(error) => "文件读取失败：${error}。请确认文件未被移动或占用，并重新选择文件。";
 
-  static String m114(error) => "无法解析：${error}";
+  static String m114(error) => "无法解析：${error}。请检查内容是否完整、格式是否正确后重试。";
 
   static String m115(items) => "，跳过：${items}";
 
@@ -379,7 +384,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancel": MessageLookupByLibrary.simpleMessage("取消"),
     "cancelSelectAll": MessageLookupByLibrary.simpleMessage("取消全选"),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
-      "切换代理失败，已恢复上一次的选择",
+      "切换代理失败，已恢复上一次的选择。请确认核心正在运行后重试。",
     ),
     "changelogBreaking": MessageLookupByLibrary.simpleMessage("重大变更"),
     "changelogFeatures": MessageLookupByLibrary.simpleMessage("新功能"),
@@ -403,7 +408,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "clipboardExport": MessageLookupByLibrary.simpleMessage("导出剪贴板"),
     "clipboardImport": MessageLookupByLibrary.simpleMessage("剪贴板导入"),
     "clipboardWriteFailed": MessageLookupByLibrary.simpleMessage(
-      "无法复制到剪贴板，所选内容可能过大",
+      "无法复制到剪贴板，所选内容可能过大。请缩小所选内容后重试。",
     ),
     "close": MessageLookupByLibrary.simpleMessage("关闭"),
     "closeConnections": MessageLookupByLibrary.simpleMessage("关闭连接"),
@@ -467,7 +472,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "coreSwitchNotRenderable": m7,
     "coreSwitchPlatformUnsupported": MessageLookupByLibrary.simpleMessage(
-      "当前平台暂不支持切换到 sing-box。",
+      "当前平台暂不支持切换到 sing-box。请继续使用 mihomo 核心。",
     ),
     "coreSwitchProfileUnreadable": MessageLookupByLibrary.simpleMessage(
       "当前配置内容为空或无法读取。请检查配置后重试。",
@@ -511,7 +516,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "dark": MessageLookupByLibrary.simpleMessage("深色"),
     "dashboard": MessageLookupByLibrary.simpleMessage("仪表盘"),
     "databaseWriteFailedTip": MessageLookupByLibrary.simpleMessage(
-      "保存更改失败，已回滚",
+      "保存更改失败，已回滚。请稍后重试；若反复出现，请重启应用后再试。",
     ),
     "daysAgo": m23,
     "daysAgoShort": m24,
@@ -774,7 +779,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "interfaceNameModeFollow": MessageLookupByLibrary.simpleMessage("跟随配置"),
     "internet": MessageLookupByLibrary.simpleMessage("互联网"),
     "interval": MessageLookupByLibrary.simpleMessage("间隔"),
-    "invalidBackupFile": MessageLookupByLibrary.simpleMessage("无效备份文件"),
+    "invalidBackupFile": MessageLookupByLibrary.simpleMessage(
+      "无效备份文件。请选择由本应用导出的备份文件后重试。",
+    ),
     "invalidCidrContent": MessageLookupByLibrary.simpleMessage(
       "请输入 CIDR 格式的 IP 段，如 192.168.0.0/16",
     ),
@@ -782,7 +789,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "DSCP 标记不能超过 63",
     ),
     "invalidIconSet": MessageLookupByLibrary.simpleMessage("不是有效的图标集"),
-    "invalidLinkTip": MessageLookupByLibrary.simpleMessage("不是有效的订阅链接或代理分享链接"),
+    "invalidLinkTip": MessageLookupByLibrary.simpleMessage(
+      "不是有效的订阅链接或代理分享链接。请粘贴完整的订阅链接或代理分享链接后重试。",
+    ),
     "invalidListenContent": MessageLookupByLibrary.simpleMessage(
       "请输入地址和端口，如 0.0.0.0:1053",
     ),
@@ -791,7 +800,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "invalidPolicy": m41,
     "invalidProfileQrcode": MessageLookupByLibrary.simpleMessage(
-      "该二维码不包含配置文件链接",
+      "该二维码不包含配置文件链接。请扫描包含订阅或配置链接的二维码，或改用链接导入。",
     ),
     "invalidRangeContent": MessageLookupByLibrary.simpleMessage(
       "请输入数字或范围，如 80 或 8000-9000，多个用 / 分隔",
@@ -924,7 +933,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "请求超时，请检查网络或代理后重试",
     ),
     "networkTlsError": MessageLookupByLibrary.simpleMessage(
-      "安全连接失败，服务器证书可能无效，或连接被拦截",
+      "安全连接失败，服务器证书可能无效，或连接被拦截。请确认链接正确、系统时间准确后重试。",
     ),
     "nextMatch": MessageLookupByLibrary.simpleMessage("下一个匹配"),
     "noData": MessageLookupByLibrary.simpleMessage("暂无数据"),
@@ -975,7 +984,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "process": MessageLookupByLibrary.simpleMessage("进程"),
     "profile": MessageLookupByLibrary.simpleMessage("配置"),
     "profileAutoUpdateIntervalInvalidValidationDesc":
-        MessageLookupByLibrary.simpleMessage("请输入有效间隔时间格式"),
+        MessageLookupByLibrary.simpleMessage("请输入有效间隔时间格式。请输入大于 0 的分钟数，例如 60。"),
     "profileAutoUpdateIntervalNullValidationDesc":
         MessageLookupByLibrary.simpleMessage("请输入自动更新间隔时间"),
     "profileCoreAndroidNote": MessageLookupByLibrary.simpleMessage(
@@ -992,7 +1001,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "请输入配置名称",
     ),
     "profileUrlInvalidValidationDesc": MessageLookupByLibrary.simpleMessage(
-      "请输入有效配置URL",
+      "请输入有效配置URL。例如 https://example.com/subscription，请确认链接完整后重试。",
     ),
     "profileUrlNullValidationDesc": MessageLookupByLibrary.simpleMessage(
       "请输入配置URL",
@@ -1182,7 +1191,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "ruleProviders": MessageLookupByLibrary.simpleMessage("规则集"),
     "ruleSetEmptyTip": MessageLookupByLibrary.simpleMessage("规则集中没有可用的条目"),
-    "ruleSetInvalidTip": MessageLookupByLibrary.simpleMessage("无法读取该 mrs 文件"),
+    "ruleSetInvalidTip": MessageLookupByLibrary.simpleMessage(
+      "无法读取该 mrs 文件。请确认文件完整且为 mrs 格式后重试。",
+    ),
     "ruleSetMixedTip": MessageLookupByLibrary.simpleMessage(
       "规则集同时包含域名和 IP 段，无法判断类型",
     ),
@@ -1208,7 +1219,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "serviceStatus": MessageLookupByLibrary.simpleMessage("服务状态"),
     "settings": MessageLookupByLibrary.simpleMessage("设置"),
     "shareLinkUnreadable": m68,
-    "shareLinksInvalid": MessageLookupByLibrary.simpleMessage("无法从链接中读取代理"),
+    "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
+      "无法从链接中读取代理。请确认链接完整且未过期后重试。",
+    ),
     "show": MessageLookupByLibrary.simpleMessage("显示"),
     "showLess": MessageLookupByLibrary.simpleMessage("收起"),
     "showMore": MessageLookupByLibrary.simpleMessage("展开"),
@@ -1242,27 +1255,31 @@ class MessageLookup extends MessageLookupByLibrary {
       "分流模板",
     ),
     "singBoxDegradationReasonChain": MessageLookupByLibrary.simpleMessage(
-      "链式前置目标在 sing-box 下不可用，未生效",
+      "链式前置目标在 sing-box 下不可用，未生效。如需此项生效，请改用 mihomo 核心。",
     ),
     "singBoxDegradationReasonChainGroup": MessageLookupByLibrary.simpleMessage(
-      "组级 dialer-proxy 在 sing-box 无对应字段",
+      "组级 dialer-proxy 在 sing-box 无对应字段。如需此项生效，请改用 mihomo 核心。",
     ),
     "singBoxDegradationReasonGroupCycle": MessageLookupByLibrary.simpleMessage(
-      "组成员引用成环，整组未承接",
+      "组成员引用成环，整组未承接。请修正组成员引用后重新导入，或改用 mihomo 核心。",
     ),
     "singBoxDegradationReasonGroupDropped":
-        MessageLookupByLibrary.simpleMessage("组内成员全部不可用，整组已跳过"),
+        MessageLookupByLibrary.simpleMessage(
+          "组内成员全部不可用，整组已跳过。请检查成员节点是否可用后重新导入，或改用 mihomo 核心。",
+        ),
     "singBoxDegradationReasonGroupMember": m69,
     "singBoxDegradationReasonGroupMemberReject":
-        MessageLookupByLibrary.simpleMessage("REJECT 在 sing-box 无对应出站，已剪除"),
+        MessageLookupByLibrary.simpleMessage(
+          "REJECT 在 sing-box 无对应出站，已剪除。如需此项生效，请改用 mihomo 核心。",
+        ),
     "singBoxDegradationReasonGroupNested": MessageLookupByLibrary.simpleMessage(
-      "成员包含其他组，嵌套组未承接",
+      "成员包含其他组，嵌套组未承接。请把嵌套组展开为节点后重新导入，或改用 mihomo 核心。",
     ),
     "singBoxDegradationReasonGroupType": m70,
     "singBoxDegradationReasonNodeProtocol": m71,
     "singBoxDegradationReasonNodeUnusable":
         MessageLookupByLibrary.simpleMessage(
-          "缺少 sing-box 所需参数（WireGuard 本地地址）",
+          "缺少 sing-box 所需参数（WireGuard 本地地址）。请补齐 WireGuard 本地地址后重新导入。",
         ),
     "singBoxDegradationReasonRouting": m72,
     "singBoxDegradationRoutingItemName": MessageLookupByLibrary.simpleMessage(
@@ -1351,7 +1368,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "sing-box 未随包附带。可下载官方钉版（约 33 MB）到应用数据目录，应用升级不会丢失；也可按 tools/singbox/README.md 手工摆放 sing-box.exe。",
     ),
     "singBoxDownloadNoBinaryInArchive": MessageLookupByLibrary.simpleMessage(
-      "下载的 sing-box 压缩包里没有可用的 sing-box.exe。",
+      "下载的 sing-box 压缩包里没有可用的 sing-box.exe。请重新下载；若仍失败，请按下载说明手动摆放 sing-box.exe。",
     ),
     "singBoxDownloadRetry": MessageLookupByLibrary.simpleMessage("重试下载"),
     "singBoxDownloadRouteAppProxy": MessageLookupByLibrary.simpleMessage(
@@ -1376,19 +1393,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "singBoxManagedBinary": m92,
     "singBoxMsgUnknown": m93,
     "singBoxNativeInvalidJson": MessageLookupByLibrary.simpleMessage(
-      "配置不是合法的 JSON，无法按 sing-box 原生配置使用",
+      "配置不是合法的 JSON，无法按 sing-box 原生配置使用。请修正配置内容后重新导入，或改用 mihomo 核心。",
     ),
     "singBoxNativeMissingOutbounds": MessageLookupByLibrary.simpleMessage(
-      "配置缺少 outbounds，无法按 sing-box 原生配置使用",
+      "配置缺少 outbounds，无法按 sing-box 原生配置使用。请补齐 outbounds 后重新导入，或改用 mihomo 核心。",
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
-      "配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用",
+      "配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用。请把顶层改为 JSON 对象后重新导入，或改用 mihomo 核心。",
     ),
     "singBoxPortBusyLeftover": m94,
     "singBoxPortBusyNamedProgram": m95,
     "singBoxPortBusyOwnMihomo": m96,
     "singBoxPortBusyUnknown": m97,
     "singBoxPortBusyUnknownProgram": m98,
+    "singBoxStatusCrashNextStep": MessageLookupByLibrary.simpleMessage(
+      "请重新连接；若反复出现，请查看日志或改用 mihomo 核心。",
+    ),
     "singBoxStatusCrashNoLog": MessageLookupByLibrary.simpleMessage("无日志"),
     "singBoxStatusCrashed": m99,
     "singBoxStatusRunningNativeProxy": m100,
@@ -1478,7 +1498,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transport": MessageLookupByLibrary.simpleMessage("传输协议"),
     "tun": MessageLookupByLibrary.simpleMessage("虚拟网卡"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
-      "虚拟网卡授权失败，已关闭。",
+      "虚拟网卡授权失败，已关闭。请以管理员身份重新打开应用后，再开启虚拟网卡。",
     ),
     "tunDesc": MessageLookupByLibrary.simpleMessage("虚拟网卡仅在管理员模式生效。"),
     "tunOverrideDesc": MessageLookupByLibrary.simpleMessage(
@@ -1563,7 +1583,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "请先填写订阅链接。",
     ),
     "unknown": MessageLookupByLibrary.simpleMessage("未知"),
-    "unknownNetworkError": MessageLookupByLibrary.simpleMessage("未知网络错误"),
+    "unknownNetworkError": MessageLookupByLibrary.simpleMessage(
+      "未知网络错误。请检查网络连接后重试；若仍失败，请查看日志。",
+    ),
     "unmaximize": MessageLookupByLibrary.simpleMessage("向下还原"),
     "unnamed": MessageLookupByLibrary.simpleMessage("未命名"),
     "unpinWindow": MessageLookupByLibrary.simpleMessage("取消置顶"),

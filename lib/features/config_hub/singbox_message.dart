@@ -129,7 +129,7 @@ String singBoxMsgText(AppLocalizations l10n, SingBoxMessage message) {
 }
 
 /// Renders a status line: its coded sentence, a crash's log tail (or
-/// the no-log sentence), then any coded suffix.
+/// the no-log sentence) and its next step, then any coded suffix.
 String singBoxStatusText(
   AppLocalizations l10n,
   SingBoxMessage? message, {
@@ -141,7 +141,7 @@ String singBoxStatusText(
     final tail = message.rawTail.isNotEmpty
         ? message.rawTail
         : l10n.singBoxStatusCrashNoLog;
-    text = '$text：$tail';
+    text = '$text：$tail ${l10n.singBoxStatusCrashNextStep}';
   }
   if (suffix != null) text += singBoxMsgText(l10n, suffix);
   return text;
