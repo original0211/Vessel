@@ -5,74 +5,46 @@ import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/surface.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Corner radii. A surface takes one of the main tiers — [xl] for a card,
-/// [lg] for a row card, [floating] for the dock, dialogs and menus, [md]
-/// for a block inside a card, [sm] for a small mark or chip, [full] for a
-/// pill — rather than a step in between; [xs] and [xxl] serve the steps of
-/// [AppCorner.fit] and sheets, and [alert] is a dialog's own.
+/// Corner radii, design system v3.0 semantic tiers: control for buttons
+/// and inputs, card for cards, dialogs, sheets and menus, [full] for the
+/// pill (switch and chip only), [none] for square list rows.
 abstract final class AppCorner {
   static const double none = 0;
-
-  /// The Hara A tier declares its corners, and the declaration is zero.
-  static const double hara = none;
-
-  /// The one rounded tier: buttons take 2, every other surface stays at 0.
-  static const double button = 2;
-  static const double xs = 4;
-  static const double sm = 8;
-  static const double md = 16;
-  static const double lg = 20;
-  static const double xl = 22;
-  static const double floating = 26;
-  static const double xxl = 28;
-
-  /// UIAlertController's corner on iOS 27, rounder than a sheet's.
-  static const double alert = 34;
   static const double full = 1000;
 
-  static double fit(double shortestSide) {
+  static bool _isTouch(TargetPlatform platform) =>
+      platform == TargetPlatform.android || platform == TargetPlatform.iOS;
+
+  static double controlFor(TargetPlatform platform) =>
+      _isTouch(platform) ? 8 : 6;
+
+  static double cardFor(TargetPlatform platform) => _isTouch(platform) ? 12 : 8;
+
+  static double controlOf(BuildContext context) =>
+      controlFor(Theme.of(context).platform);
+
+  static double cardOf(BuildContext context) =>
+      cardFor(Theme.of(context).platform);
+
+  static double fit(double shortestSide, TargetPlatform platform) {
     final limit = shortestSide / 3;
-    if (limit >= xxl) return xxl;
-    if (limit >= floating) return floating;
-    if (limit >= xl) return xl;
-    if (limit >= lg) return lg;
-    if (limit >= md) return md;
-    if (limit >= sm) return sm;
-    if (limit >= xs) return xs;
+    if (limit >= cardFor(platform)) return cardFor(platform);
+    if (limit >= controlFor(platform)) return controlFor(platform);
     return none;
   }
 }
 
 abstract final class AppRadius {
   static const BorderRadius none = BorderRadius.zero;
-  static const BorderRadius hara = none;
-  static const BorderRadius button = BorderRadius.all(
-    Radius.circular(AppCorner.button),
-  );
-  static const BorderRadius xs = BorderRadius.all(
-    Radius.circular(AppCorner.xs),
-  );
-  static const BorderRadius sm = BorderRadius.all(
-    Radius.circular(AppCorner.sm),
-  );
-  static const BorderRadius md = BorderRadius.all(
-    Radius.circular(AppCorner.md),
-  );
-  static const BorderRadius lg = BorderRadius.all(
-    Radius.circular(AppCorner.lg),
-  );
-  static const BorderRadius xl = BorderRadius.all(
-    Radius.circular(AppCorner.xl),
-  );
-  static const BorderRadius floating = BorderRadius.all(
-    Radius.circular(AppCorner.floating),
-  );
-  static const BorderRadius xxl = BorderRadius.all(
-    Radius.circular(AppCorner.xxl),
-  );
   static const BorderRadius full = BorderRadius.all(
     Radius.circular(AppCorner.full),
   );
+
+  static BorderRadius controlOf(BuildContext context) =>
+      BorderRadius.circular(AppCorner.controlOf(context));
+
+  static BorderRadius cardOf(BuildContext context) =>
+      BorderRadius.circular(AppCorner.cardOf(context));
 
   static BorderRadius all(double corner) => BorderRadius.circular(corner);
 
@@ -90,36 +62,19 @@ abstract final class AppRadius {
 
 abstract final class AppShape {
   static const RoundedSuperellipseBorder none = RoundedSuperellipseBorder();
-  static const RoundedSuperellipseBorder hara = none;
-  static const RoundedSuperellipseBorder button = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.button,
-  );
-  static const RoundedSuperellipseBorder xs = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.xs,
-  );
-  static const RoundedSuperellipseBorder sm = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.sm,
-  );
-  static const RoundedSuperellipseBorder md = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.md,
-  );
-  static const RoundedSuperellipseBorder lg = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.lg,
-  );
-  static const RoundedSuperellipseBorder xl = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.xl,
-  );
-  static const RoundedSuperellipseBorder floating = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.floating,
-  );
-  static const RoundedSuperellipseBorder xxl = RoundedSuperellipseBorder(
-    borderRadius: AppRadius.xxl,
-  );
   static const RoundedSuperellipseBorder full = RoundedSuperellipseBorder(
     borderRadius: AppRadius.full,
   );
   static const CircleBorder circle = CircleBorder();
-  static const AppInputBorder input = AppInputBorder();
+
+  static RoundedSuperellipseBorder controlOf(BuildContext context) =>
+      RoundedSuperellipseBorder(borderRadius: AppRadius.controlOf(context));
+
+  static RoundedSuperellipseBorder cardOf(BuildContext context) =>
+      RoundedSuperellipseBorder(borderRadius: AppRadius.cardOf(context));
+
+  static AppInputBorder inputOf(BuildContext context) =>
+      AppInputBorder(borderRadius: AppRadius.controlOf(context));
 
   static RoundedSuperellipseBorder all(double corner) =>
       RoundedSuperellipseBorder(borderRadius: AppRadius.all(corner));
@@ -141,7 +96,7 @@ abstract final class AppShape {
 class AppInputBorder extends InputBorder {
   const AppInputBorder({
     super.borderSide = const BorderSide(),
-    this.borderRadius = AppRadius.md,
+    this.borderRadius = const BorderRadius.all(Radius.circular(6)),
     this.gapPadding = 4.0,
   });
 
@@ -285,67 +240,68 @@ extension AppShapeThemeExt on ThemeData {
     width: HaraSpace.hairline,
   );
 
-  ThemeData get withAppShapes => copyWith(
-    cardTheme: cardTheme.copyWith(shape: AppShape.xl),
-    dialogTheme: dialogTheme.copyWith(
-      shape: AppShape.floating.copyWith(side: colorScheme.cabinRimSide),
-    ),
-    bottomSheetTheme: bottomSheetTheme.copyWith(
-      shape: AppShape.top(AppCorner.floating),
-    ),
-    snackBarTheme: snackBarTheme.copyWith(shape: AppShape.xs),
-    tooltipTheme: tooltipTheme.copyWith(
-      // A decoration replaces Material's tooltip colours too, so restate them.
-      decoration: ShapeDecoration(
-        shape: AppShape.xs,
-        color: switch (brightness) {
-          Brightness.dark => Colors.white.withAlpha(230),
-          Brightness.light => Colors.grey[700]!.withAlpha(230),
-        },
+  ThemeData get withAppShapes {
+    final control = AppShape.all(AppCorner.controlFor(platform));
+    final card = AppShape.all(AppCorner.cardFor(platform));
+    final buttonShape = ButtonStyle(shape: WidgetStatePropertyAll(control));
+    return copyWith(
+      cardTheme: cardTheme.copyWith(shape: card),
+      dialogTheme: dialogTheme.copyWith(
+        shape: card.copyWith(side: colorScheme.cabinRimSide),
       ),
-    ),
-    chipTheme: chipTheme.copyWith(shape: AppShape.sm),
-    popupMenuTheme: popupMenuTheme.copyWith(
-      shape: AppShape.hara.copyWith(side: _menuRim),
-    ),
-    menuTheme: MenuThemeData(
-      style: (menuTheme.style ?? const MenuStyle()).copyWith(
-        shape: WidgetStatePropertyAll(AppShape.hara.copyWith(side: _menuRim)),
+      bottomSheetTheme: bottomSheetTheme.copyWith(
+        shape: AppShape.top(AppCorner.cardFor(platform)),
       ),
-    ),
-    inputDecorationTheme: inputDecorationTheme.copyWith(border: AppShape.input),
-    floatingActionButtonTheme: floatingActionButtonTheme.copyWith(
-      shape: AppShape.md,
-    ),
-    navigationBarTheme: navigationBarTheme.copyWith(
-      indicatorShape: AppShape.full,
-    ),
-    navigationRailTheme: navigationRailTheme.copyWith(
-      indicatorShape: AppShape.full,
-    ),
-    progressIndicatorTheme: progressIndicatorTheme.copyWith(
-      borderRadius: AppRadius.full,
-    ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: filledButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
-    ),
-    textButtonTheme: TextButtonThemeData(
-      style: textButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: outlinedButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: elevatedButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
-    ),
-    iconButtonTheme: IconButtonThemeData(
-      style: iconButtonTheme.style?.merge(_buttonShape) ?? _buttonShape,
-    ),
-  );
+      snackBarTheme: snackBarTheme.copyWith(shape: card),
+      tooltipTheme: tooltipTheme.copyWith(
+        // A decoration replaces Material's tooltip colours too, so restate them.
+        decoration: ShapeDecoration(
+          shape: control,
+          color: switch (brightness) {
+            Brightness.dark => Colors.white.withAlpha(230),
+            Brightness.light => Colors.grey[700]!.withAlpha(230),
+          },
+        ),
+      ),
+      chipTheme: chipTheme.copyWith(shape: AppShape.full),
+      popupMenuTheme: popupMenuTheme.copyWith(
+        shape: card.copyWith(side: _menuRim),
+      ),
+      menuTheme: MenuThemeData(
+        style: (menuTheme.style ?? const MenuStyle()).copyWith(
+          shape: WidgetStatePropertyAll(card.copyWith(side: _menuRim)),
+        ),
+      ),
+      inputDecorationTheme: inputDecorationTheme.copyWith(
+        border: AppInputBorder(
+          borderRadius: AppRadius.all(AppCorner.controlFor(platform)),
+        ),
+      ),
+      floatingActionButtonTheme: floatingActionButtonTheme.copyWith(
+        shape: card,
+      ),
+      navigationBarTheme: navigationBarTheme.copyWith(indicatorShape: control),
+      navigationRailTheme: navigationRailTheme.copyWith(
+        indicatorShape: control,
+      ),
+      progressIndicatorTheme: progressIndicatorTheme.copyWith(
+        borderRadius: AppRadius.all(AppCorner.controlFor(platform)),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: filledButtonTheme.style?.merge(buttonShape) ?? buttonShape,
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: textButtonTheme.style?.merge(buttonShape) ?? buttonShape,
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: outlinedButtonTheme.style?.merge(buttonShape) ?? buttonShape,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: elevatedButtonTheme.style?.merge(buttonShape) ?? buttonShape,
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: iconButtonTheme.style?.merge(buttonShape) ?? buttonShape,
+      ),
+    );
+  }
 }
-
-// Buttons take the family's 2 dp button corner; a button's fill, outline
-// or ink alone carries its kind, never a capsule silhouette.
-const _buttonShape = ButtonStyle(
-  shape: WidgetStatePropertyAll(AppShape.button),
-);

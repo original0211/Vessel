@@ -1148,7 +1148,7 @@ class _FindField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final square = AppShape.input.copyWith(borderRadius: AppRadius.hara);
+    final fieldShape = AppShape.inputOf(context);
     final height = _findButtonSize.button;
     return TextField(
       maxLines: 1,
@@ -1165,10 +1165,10 @@ class _FindField extends StatelessWidget {
         filled: true,
         fillColor: context.raisedSurfaceLevel.colorOf(colorScheme),
         hintText: hintText,
-        border: square.copyWith(borderSide: BorderSide.none),
-        enabledBorder: square.copyWith(borderSide: BorderSide.none),
-        focusedBorder: square.copyWith(
-          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+        border: fieldShape.copyWith(borderSide: BorderSide.none),
+        enabledBorder: fieldShape.copyWith(borderSide: BorderSide.none),
+        focusedBorder: fieldShape.copyWith(
+          borderSide: focusBorderSide(context.haraPalette),
         ),
         contentPadding: const EdgeInsetsDirectional.only(end: 8),
         prefixIcon: GlyphIcon(glyph, size: 20),
@@ -1216,9 +1216,7 @@ class _FindOptionToggle extends StatelessWidget {
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             )
-            .merge(
-              focusRingStyle(context.haraPalette.ink, standsOff: selected),
-            ),
+            .merge(focusRingStyle(context.haraPalette, standsOff: selected)),
         icon: AnimatedGlyph(glyph: glyph, filled: selected),
       ),
     );
@@ -1252,9 +1250,7 @@ class _FindBarButton extends StatelessWidget {
               ? IconButton.styleFrom(
                   backgroundColor: colorScheme.primary,
                   foregroundColor: colorScheme.onPrimary,
-                ).merge(
-                  focusRingStyle(context.haraPalette.ink, standsOff: true),
-                )
+                ).merge(focusRingStyle(context.haraPalette, standsOff: true))
               : null,
           icon: GlyphIcon(glyph),
         ),

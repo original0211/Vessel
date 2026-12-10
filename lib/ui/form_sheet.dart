@@ -105,7 +105,7 @@ class _FormSheet extends StatelessWidget {
                 width: double.infinity,
                 child: Material(
                   color: backgroundColor ?? context.haraPalette.bg,
-                  shape: AppShape.hara.copyWith(
+                  shape: AppShape.cardOf(context).copyWith(
                     side: BorderSide(
                       color: palette.line,
                       width: HaraSpace.hairline,

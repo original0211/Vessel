@@ -9,8 +9,6 @@ const _suggestionItemGap = 4.0;
 const _suggestionItemPadding = 10.0;
 const _suggestionMinWidth = 160.0;
 const _suggestionDetailGap = 16.0;
-const _suggestionItemShape = AppShape.sm;
-final _suggestionShape = AppShape.all(AppCorner.sm + _suggestionInset);
 
 class EditorCompletionPopup extends StatefulWidget {
   final CodeForgeSuggestionDetails details;
@@ -117,7 +115,7 @@ class _EditorCompletionPopupState extends State<EditorCompletionPopup> {
       padding: const EdgeInsets.symmetric(vertical: _suggestionItemGap / 2),
       child: InkWell(
         canRequestFocus: false,
-        customBorder: _suggestionItemShape,
+        customBorder: AppShape.controlOf(context),
         splashColor: Colors.transparent,
         onTap: () => widget.details.onAccept(index),
         child: Ink(
@@ -126,7 +124,7 @@ class _EditorCompletionPopupState extends State<EditorCompletionPopup> {
           ),
           decoration: ShapeDecoration(
             color: selected ? colorScheme.primaryContainer : null,
-            shape: _suggestionItemShape,
+            shape: AppShape.controlOf(context),
           ),
           child: Row(
             children: [
@@ -186,7 +184,7 @@ class _EditorCompletionPopupState extends State<EditorCompletionPopup> {
           ).colorOf(context.colorScheme),
           textStyle: widget.textStyle,
           clipBehavior: Clip.antiAlias,
-          shape: _suggestionShape,
+          shape: AppShape.cardOf(context),
           child: SizedBox(
             width: width,
             child: ScrollConfiguration(

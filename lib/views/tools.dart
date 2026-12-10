@@ -378,7 +378,7 @@ class _LocaleRow extends ConsumerWidget {
             targetBuilder: (open) {
               openMenu = open;
               return InkWell(
-                customBorder: AppShape.hara,
+                customBorder: AppShape.none,
                 onTap: open,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

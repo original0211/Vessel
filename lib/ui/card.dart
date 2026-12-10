@@ -155,7 +155,7 @@ class CommonCard extends StatelessWidget {
             )
           : context.colorScheme.cabinRimSide;
     }
-    final side = focusRingSide(context.haraPalette.ink);
+    final side = focusRingSide(context.haraPalette);
     return isError ? side.copyWith(color: context.haraPalette.danger) : side;
   }
 
@@ -209,7 +209,7 @@ class CommonCard extends StatelessWidget {
         style:
             FilledButton.styleFrom(
               padding: padding ?? EdgeInsets.zero,
-              shape: shape ?? AppShape.all(radius ?? AppCorner.xl),
+              shape: shape ?? AppShape.all(radius ?? AppCorner.cardOf(context)),
               iconSize: commonCardIconSize,
               iconColor: iconColor,
               foregroundColor: foregroundColor,

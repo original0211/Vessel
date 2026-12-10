@@ -404,7 +404,7 @@ class CoreSwitchCard extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: switching || selected ? null : () => onSelectCore(kind),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10),

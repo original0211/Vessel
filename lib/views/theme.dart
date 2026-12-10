@@ -62,7 +62,7 @@ class _ResetAction extends StatelessWidget {
       child: Tooltip(
         message: context.appLocalizations.reset,
         child: InkWell(
-          customBorder: AppShape.hara,
+          customBorder: AppShape.none,
           onTap: onPressed,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

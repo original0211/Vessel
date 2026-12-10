@@ -37,9 +37,8 @@ const _avoidGap = 8.0;
 
 const _cardInset = 8.0;
 
-const _cardRadius = AppCorner.hara;
-
-const _itemRadius = _cardRadius > _cardInset ? _cardRadius - _cardInset : 0.0;
+double _itemRadiusOf(double cardRadius) =>
+    cardRadius > _cardInset ? cardRadius - _cardInset : 0.0;
 
 const _itemIconSize = 20.0;
 const _submenuArrowSize = 16.0;
@@ -475,6 +474,7 @@ class _PopupMorph extends SingleChildRenderObjectWidget {
       surfaceColor: surfaceColor,
       shadows: shadows,
       glass: glass,
+      cardRadius: AppCorner.cardOf(context),
     );
   }
 
@@ -496,7 +496,8 @@ class _PopupMorph extends SingleChildRenderObjectWidget {
       ..rimColor = rimColor
       ..surfaceColor = surfaceColor
       ..shadows = shadows
-      ..glass = glass;
+      ..glass = glass
+      ..cardRadius = AppCorner.cardOf(context);
   }
 }
 
@@ -529,7 +530,9 @@ class _RenderPopupMorph extends RenderProxyBox {
     required Color surfaceColor,
     required List<BoxShadow> shadows,
     required _PlatterGlass? glass,
+    required double cardRadius,
   }) : _anchor = anchor,
+       _cardRadius = cardRadius,
        _animation = animation,
        _platter = platter,
        _sourceColor = sourceColor,
@@ -540,6 +543,15 @@ class _RenderPopupMorph extends RenderProxyBox {
        _glass = glass;
 
   late final _pane = LiquidGlassPane(markNeedsPaint);
+
+  double _cardRadius;
+  set cardRadius(double value) {
+    if (value == _cardRadius) {
+      return;
+    }
+    _cardRadius = value;
+    markNeedsPaint();
+  }
 
   Animation<double> grow;
   Animation<double> moveX;
@@ -2051,7 +2063,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
     // A press is the menu's to follow across the rows, so the row's own ink
     // only shows hover and focus.
     final child = InkWell(
-      customBorder: AppShape.all(_itemRadius),
+      customBorder: AppShape.all(_itemRadiusOf(AppCorner.cardOf(context))),
       onTap: onTap,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
@@ -2059,7 +2071,7 @@ class _CommonPopupMenuState extends State<CommonPopupMenu>
       child: DecoratedBox(
         decoration: ShapeDecoration(
           color: pressed ? Theme.of(context).highlightColor : null,
-          shape: AppShape.all(_itemRadius),
+          shape: AppShape.all(_itemRadiusOf(AppCorner.cardOf(context))),
         ),
         child: Padding(
           padding: arrow != null ? _itemArrowPadding : _itemPadding,
@@ -2512,6 +2524,7 @@ class PopupMenuCard extends SingleChildRenderObjectWidget {
       rim: rim,
       rimColor: rimColor,
       bare: bare,
+      cardRadius: AppCorner.cardOf(context),
     );
   }
 
@@ -2526,7 +2539,8 @@ class PopupMenuCard extends SingleChildRenderObjectWidget {
       ..glass = glass
       ..rim = rim
       ..rimColor = rimColor
-      ..bare = bare;
+      ..bare = bare
+      ..cardRadius = AppCorner.cardOf(context);
   }
 }
 
@@ -2541,7 +2555,9 @@ class _RenderPopupMenuCard extends RenderProxyBox {
     required LiquidGlassRim? rim,
     required Color rimColor,
     required bool bare,
+    required double cardRadius,
   }) : _grow = grow,
+       _cardRadius = cardRadius,
        _origin = origin,
        _shadows = shadows,
        _fill = fill,
@@ -2656,9 +2672,21 @@ class _RenderPopupMenuCard extends RenderProxyBox {
     return Rect.lerp(item, bounds, _grow)!;
   }
 
+  double _cardRadius;
+  set cardRadius(double value) {
+    if (value == _cardRadius) {
+      return;
+    }
+    _cardRadius = value;
+    markNeedsPaint();
+  }
+
   double get _radius => _origin == null
       ? _cardRadius
-      : math.max(0.0, lerpDouble(_itemRadius, _cardRadius, _grow)!);
+      : math.max(
+          0.0,
+          lerpDouble(_itemRadiusOf(_cardRadius), _cardRadius, _grow)!,
+        );
 
   @override
   bool hitTest(BoxHitTestResult result, {required Offset position}) {

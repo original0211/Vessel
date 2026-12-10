@@ -128,6 +128,6 @@ void main() {
     final plain = _styleOf(tester, cards.at(2));
     expect(_backgroundOf(plain), SurfaceLevel.card.colorOf(_theme.colorScheme));
     expect(_sideOf(plain), _theme.colorScheme.cabinRimSide);
-    expect(_radiusOf(plain), AppRadius.xl);
+    expect(_radiusOf(plain), AppRadius.all(AppCorner.cardFor(_theme.platform)));
   });
 }

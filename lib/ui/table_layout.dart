@@ -231,7 +231,7 @@ class _ResizeHandleState extends State<_ResizeHandle> {
               child: DecoratedBox(
                 decoration: ShapeDecoration(
                   color: Theme.of(context).colorScheme.outline,
-                  shape: AppShape.full,
+                  shape: AppShape.controlOf(context),
                 ),
               ),
             ),

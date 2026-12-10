@@ -24,7 +24,7 @@ class ExpireChip extends StatelessWidget {
       child: DecoratedBox(
         decoration: ShapeDecoration(
           color: palette.surface,
-          shape: AppShape.hara.copyWith(
+          shape: AppShape.full.copyWith(
             side: BorderSide(color: palette.line, width: HaraSpace.hairline),
           ),
         ),

@@ -258,7 +258,7 @@ class CommonDialog extends StatelessWidget {
     final dialog = AlertDialog(
       backgroundColor: palette.surface,
       elevation: 0,
-      shape: AppShape.hara.copyWith(
+      shape: AppShape.cardOf(context).copyWith(
         side: BorderSide(color: palette.line, width: HaraSpace.hairline),
       ),
       titleTextStyle: hasFields
@@ -303,7 +303,6 @@ class CommonDialog extends StatelessWidget {
         child: SingleChildScrollView(
           child: hasFields
               ? FilledInputTheme(
-                  borderRadius: AppRadius.hara,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: _textInset - _actionInset - _fieldInputGap,
                     vertical: 12,
@@ -517,7 +516,7 @@ class _AlertAction extends StatelessWidget {
                   : actionStyle.copyWith(fontWeight: FontWeight.w400),
               minimumSize: const Size(0, _actionHeight),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              shape: AppShape.button,
+              shape: AppShape.controlOf(context),
               visualDensity: VisualDensity.standard,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               splashFactory: NoSplash.splashFactory,
@@ -530,7 +529,7 @@ class _AlertAction extends StatelessWidget {
                 WidgetState.pressed: foreground.withValues(alpha: 0.12),
                 WidgetState.hovered: foreground.withValues(alpha: 0.08),
               }),
-              side: focusRingStyle(context.haraPalette.ink).side,
+              side: focusRingStyle(context.haraPalette).side,
             ),
       ),
       child: child,

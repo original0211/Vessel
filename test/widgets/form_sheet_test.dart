@@ -87,7 +87,7 @@ void main() {
     expect(cardShape, isA<RoundedSuperellipseBorder>());
     final side = (cardShape as RoundedSuperellipseBorder).side;
     expect(side.width, HaraSpace.hairline);
-    expect(cardShape.borderRadius, BorderRadius.zero);
+    expect(cardShape.borderRadius, AppRadius.cardOf(tester.element(card)));
     expect(_field(tester).textAlign, TextAlign.end);
     expect(_field(tester).decoration?.border, isA<NoInputBorder>());
     expect(find.widgetWithText(TextButton, 'Cancel'), findsOneWidget);
@@ -109,21 +109,24 @@ void main() {
     expect(find.widgetWithText(TextButton, 'Cancel'), findsNothing);
   });
 
-  testWidgets('a mobile form sheet clips its hugging scaffold square', (
-    tester,
-  ) async {
-    await _open(tester, const Size(390, 844));
+  testWidgets(
+    'a mobile form sheet clips its hugging scaffold at the card tier',
+    (tester) async {
+      await _open(tester, const Size(390, 844));
 
-    final clip = find.descendant(
-      of: find.byType(CommonScaffold),
-      matching: find.byType(ClipRSuperellipse),
-    );
-    expect(clip, findsOneWidget);
-    expect(
-      tester.widget<ClipRSuperellipse>(clip).borderRadius,
-      AppRadius.top(AppCorner.hara),
-    );
-  });
+      final clip = find.descendant(
+        of: find.byType(CommonScaffold),
+        matching: find.byType(ClipRSuperellipse),
+      );
+      expect(clip, findsOneWidget);
+      expect(
+        tester.widget<ClipRSuperellipse>(clip).borderRadius,
+        AppRadius.top(
+          AppCorner.cardOf(tester.element(find.byType(CommonScaffold))),
+        ),
+      );
+    },
+  );
 
   testWidgets('a bare field floats no label, whose focus animation would lay '
       'the form out on every frame', (tester) async {

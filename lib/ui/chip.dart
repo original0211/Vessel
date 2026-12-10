@@ -1,4 +1,4 @@
-import 'package:kfusion/ui/color.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/context.dart';
 import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/ui/measure.dart';
@@ -8,7 +8,7 @@ import 'package:kfusion/ui/typography.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 
-/// A neutral chip: the raised surface at the sm corner under variant text.
+/// A neutral chip: the raised surface at the pill corner under variant text.
 /// Chips mark, they do not carry structure — a status takes a [TonalChip]
 /// in its semantic container colour, as `RecordLabel` does, and selection
 /// is a `SelectionCheck` or `SelectionBadge`, never a chip's fill.
@@ -47,7 +47,7 @@ class CommonChip extends StatelessWidget {
             InkWell(
               onTap: onDeleted,
               customBorder: AppShape.circle,
-              focusColor: colorScheme.primary.opacity30,
+              focusColor: focusWashColor(context.haraPalette),
               child: GlyphIcon(
                 AppGlyphs.close,
                 size: 14,
@@ -59,7 +59,7 @@ class CommonChip extends StatelessWidget {
     );
     return Material(
       color: context.raisedSurfaceLevel.colorOf(colorScheme),
-      shape: AppShape.sm,
+      shape: AppShape.full,
       clipBehavior: Clip.antiAlias,
       child: content,
     );
@@ -104,7 +104,7 @@ class TonalChip extends StatelessWidget {
     );
     return Material(
       color: color,
-      shape: AppShape.sm,
+      shape: AppShape.full,
       clipBehavior: Clip.antiAlias,
       child: onPressed == null
           ? content
@@ -216,7 +216,7 @@ class MetaChip extends StatelessWidget {
     return DecoratedBox(
       decoration: ShapeDecoration(
         color: context.raisedSurfaceLevel.colorOf(colorScheme),
-        shape: AppShape.sm,
+        shape: AppShape.full,
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),

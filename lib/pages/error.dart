@@ -175,7 +175,7 @@ class _InitErrorScreenState extends State<InitErrorScreen> {
                         DecoratedBox(
                           decoration: ShapeDecoration(
                             color: colorScheme.errorContainer,
-                            shape: AppShape.full,
+                            shape: AppShape.circle,
                           ),
                           child: SizedBox.square(
                             dimension: 56,
@@ -297,7 +297,7 @@ class _ErrorSection extends StatelessWidget {
         DecoratedBox(
           decoration: ShapeDecoration(
             color: backgroundColor,
-            shape: AppShape.xl,
+            shape: AppShape.cardOf(context),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),

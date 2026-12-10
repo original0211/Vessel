@@ -399,7 +399,7 @@ class _AccessViewState extends ConsumerState<AccessView>
           Semantics(
             button: true,
             child: InkWell(
-              customBorder: AppShape.hara,
+              customBorder: AppShape.none,
               onTap: () => _handleEnable(true),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -582,7 +582,7 @@ class PackageListItem extends StatelessWidget {
     return Semantics(
       toggled: value,
       child: InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: () => onChanged(!value),
         child: SizedBox(
           height: 72,
@@ -807,7 +807,7 @@ class _HaraBoundOptions<T> extends ConsumerWidget {
             targetBuilder: (open) {
               openMenu = open;
               return InkWell(
-                customBorder: AppShape.hara,
+                customBorder: AppShape.none,
                 onTap: open,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

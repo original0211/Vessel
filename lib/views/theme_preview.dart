@@ -78,7 +78,7 @@ class _PreviewChoiceRow<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.haraPalette;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: onPressed,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

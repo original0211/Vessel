@@ -57,6 +57,7 @@ class CommonScrollBar extends StatelessWidget {
 
   Widget _buildScrollBar(BuildContext context, Widget child) {
     return _AppScrollbar(
+      shape: AppShape.controlOf(context),
       controller: controller,
       thumbVisibility: thumbVisibility,
       onScrub: onScrub,
@@ -169,12 +170,12 @@ class _AppScrollbar extends RawScrollbar {
 
   const _AppScrollbar({
     required super.child,
+    required super.shape,
     super.controller,
     super.thumbVisibility,
     this.onScrub,
   }) : super(
          interactive: true,
-         shape: AppShape.full,
          minThumbLength: _minThumbLength,
          crossAxisMargin: _crossAxisMargin,
          fadeDuration: const Duration(milliseconds: 250),
@@ -645,7 +646,7 @@ class _ScrollbarHintPill extends StatelessWidget {
       key: const ValueKey('scrollbarHintPill'),
       decoration: ShapeDecoration(
         color: SurfaceLevel.floatingOf(colorScheme).colorOf(colorScheme),
-        shape: AppShape.sm,
+        shape: AppShape.cardOf(context),
         shadows: kElevationToShadow[2],
       ),
       child: Padding(

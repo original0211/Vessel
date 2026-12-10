@@ -344,7 +344,7 @@ class _UniversalImportViewState extends ConsumerState<UniversalImportView> {
                     title: l10n.universalImportTemplateLabel,
                     child: CommonPopupBox(
                       targetBuilder: (open) => InkWell(
-                        customBorder: AppShape.hara,
+                        customBorder: AppShape.none,
                         onTap: open,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
@@ -481,7 +481,7 @@ class _HaraSourceRow extends StatelessWidget {
     final palette = context.haraPalette;
     final enabled = onTap != null;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 15),
@@ -579,7 +579,7 @@ class _HaraPrimaryAction extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),
@@ -605,7 +605,7 @@ class _HaraTextAction extends StatelessWidget {
     return Align(
       alignment: Alignment.centerLeft,
       child: InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),

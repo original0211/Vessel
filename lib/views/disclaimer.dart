@@ -503,7 +503,6 @@ class _RestateDialogState extends State<_RestateDialog> {
           statement: statement,
           canConfirm: restatement == _Restatement.complete,
           confirmation: FilledInputTheme(
-            borderRadius: AppRadius.hara,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 16,
               vertical: 12,

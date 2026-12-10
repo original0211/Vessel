@@ -542,11 +542,11 @@ class WindowHeaderActions extends StatelessWidget {
                 tooltip: state.isPinned
                     ? appLocalizations.unpinWindow
                     : appLocalizations.pinWindow,
-                style: const ButtonStyle(
-                  shape: WidgetStatePropertyAll(CircleBorder()),
-                  minimumSize: WidgetStatePropertyAll(Size.zero),
-                  maximumSize: WidgetStatePropertyAll(Size.infinite),
-                  iconSize: WidgetStatePropertyAll(pinIconSize),
+                style: ButtonStyle(
+                  shape: WidgetStatePropertyAll(AppShape.controlOf(context)),
+                  minimumSize: const WidgetStatePropertyAll(Size.zero),
+                  maximumSize: const WidgetStatePropertyAll(Size.infinite),
+                  iconSize: const WidgetStatePropertyAll(pinIconSize),
                 ),
                 onPressed: onPin,
                 icon: AnimatedGlyph(

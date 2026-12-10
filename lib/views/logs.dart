@@ -232,7 +232,7 @@ class _LogWell extends StatelessWidget {
     final palette = context.haraPalette;
     return DecoratedBox(
       decoration: ShapeDecoration(
-        shape: AppShape.hara.copyWith(
+        shape: AppShape.cardOf(context).copyWith(
           side: BorderSide(color: palette.line, width: HaraSpace.hairline),
         ),
       ),

@@ -434,7 +434,7 @@ class RecordTableRow extends StatelessWidget {
       type: MaterialType.transparency,
       child: InkWell(
         onTap: onTap,
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         child: DefaultTextStyle(
           style: style.copyWith(
             color: palette.ink,
@@ -457,7 +457,7 @@ class RecordTableRow extends StatelessWidget {
       row = DecoratedBox(
         decoration: ShapeDecoration(
           color: palette.surface,
-          shape: AppShape.hara,
+          shape: AppShape.none,
         ),
         child: row,
       );

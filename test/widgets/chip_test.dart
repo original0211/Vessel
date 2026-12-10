@@ -21,7 +21,7 @@ void main() {
           matching: find.byType(Material),
         ),
       );
-      expect(material.shape, AppShape.sm);
+      expect(material.shape, AppShape.full);
       final text = tester.widget<Text>(find.text('stable'));
       final scheme = Theme.of(
         tester.element(find.byType(CommonChip)),

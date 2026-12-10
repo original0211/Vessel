@@ -29,7 +29,7 @@ class SegmentedControl<T> extends StatelessWidget {
       padding: const EdgeInsets.all(_inset),
       decoration: ShapeDecoration(
         color: context.raisedSurfaceLevel.colorOf(colorScheme),
-        shape: AppShape.full,
+        shape: AppShape.cardOf(context),
       ),
       child: Stack(
         children: [
@@ -47,7 +47,7 @@ class SegmentedControl<T> extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: ShapeDecoration(
                     color: colorScheme.onSurface,
-                    shape: AppShape.full,
+                    shape: AppShape.controlOf(context),
                   ),
                 ),
               ),
@@ -60,14 +60,14 @@ class SegmentedControl<T> extends StatelessWidget {
                     selected: option == value,
                     button: true,
                     child: FocusRing(
-                      shape: AppShape.full,
+                      shape: AppShape.controlOf(context),
                       standsOff: option == value,
                       child: Material(
                         type: MaterialType.transparency,
-                        shape: AppShape.full,
+                        shape: AppShape.controlOf(context),
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
-                          customBorder: AppShape.full,
+                          customBorder: AppShape.controlOf(context),
                           mouseCursor: option == value
                               ? SystemMouseCursors.basic
                               : null,

@@ -92,7 +92,7 @@ void main() {
           ),
         );
         final shape = decoration.shape as RoundedSuperellipseBorder;
-        expect(shape.borderRadius, AppRadius.hara);
+        expect(shape.borderRadius, AppRadius.cardOf(context));
         expect(shape.side.color, palette.line);
         expect(shape.side.width, HaraSpace.hairline);
         expect(decoration.color, palette.bg);
@@ -201,7 +201,7 @@ void main() {
       final decoration = well.decoration as ShapeDecoration;
       expect(decoration.color, isNull);
       final shape = decoration.shape as RoundedSuperellipseBorder;
-      expect(shape.borderRadius, AppRadius.hara);
+      expect(shape.borderRadius, AppRadius.cardOf(context));
       expect(shape.side.color, palette.line);
       expect(shape.side.width, HaraSpace.hairline);
       expect(

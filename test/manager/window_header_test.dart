@@ -277,7 +277,7 @@ void main() {
       );
     });
 
-    testWidgets('the pin keeps the round Material button in a square slot', (
+    testWidgets('the pin keeps the control-tier button in a square slot', (
       tester,
     ) async {
       await pumpBar(tester, width: 900);
@@ -292,8 +292,10 @@ void main() {
       expect(tester.getCenter(_pinIcon), tester.getCenter(pin));
       expect(
         tester.widget<IconButton>(pin).style?.shape?.resolve({}),
-        const CircleBorder(),
-        reason: 'the pin keeps the round ripple of a regular icon button',
+        AppShape.all(
+          AppCorner.controlFor(Theme.of(tester.element(pin)).platform),
+        ),
+        reason: 'the pin takes the v3.0 control corner like any button',
       );
       expect(
         tester.getRect(pin).right,

@@ -9,25 +9,26 @@ ShapeBorder? _shapeOf(WidgetTester tester, Finder button) => tester
     .shape;
 
 void main() {
-  test('the declared main corner tiers keep their values', () {
-    expect(AppCorner.xl, 22, reason: 'card');
-    expect(AppCorner.lg, 20, reason: 'row card');
-    expect(AppCorner.floating, 26, reason: 'dock, dialog and menu');
-    expect(AppCorner.md, 16, reason: 'block');
-    expect(AppCorner.sm, 8, reason: 'small mark or chip');
-    expect(AppCorner.button, 2, reason: 'button');
-    expect(AppShape.xl.borderRadius, AppRadius.xl);
-    expect(AppShape.floating.borderRadius, AppRadius.floating);
-    expect(AppShape.md.borderRadius, AppRadius.md);
-    expect(AppShape.sm.borderRadius, AppRadius.sm);
+  test('the v3.0 semantic tiers keep their platform values', () {
+    expect(AppCorner.controlFor(TargetPlatform.windows), 6);
+    expect(AppCorner.cardFor(TargetPlatform.windows), 8);
+    expect(AppCorner.controlFor(TargetPlatform.macOS), 6);
+    expect(AppCorner.cardFor(TargetPlatform.linux), 8);
+    expect(AppCorner.controlFor(TargetPlatform.android), 8);
+    expect(AppCorner.cardFor(TargetPlatform.android), 12);
+    expect(AppCorner.none, 0);
+    expect(AppShape.full.borderRadius, AppRadius.full);
   });
 
-  testWidgets('buttons take the 2 dp button corner, not the capsule', (
+  testWidgets('buttons take the control corner, not the capsule', (
     tester,
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: ThemeData(useMaterial3: true).withAppShapes,
+        theme: ThemeData(
+          useMaterial3: true,
+          platform: TargetPlatform.windows,
+        ).withAppShapes,
         home: Scaffold(
           body: Column(
             children: [
@@ -59,19 +60,44 @@ void main() {
         isA<RoundedSuperellipseBorder>().having(
           (shape) => shape.borderRadius,
           'borderRadius',
-          AppRadius.button,
+          AppRadius.all(6),
         ),
         reason: '$type',
       );
     }
   });
 
-  testWidgets('bar buttons and their shared fills take the button corner', (
+  testWidgets('android buttons take the 8 dp control corner', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(
+          useMaterial3: true,
+          platform: TargetPlatform.android,
+        ).withAppShapes,
+        home: Scaffold(
+          body: FilledButton(onPressed: () {}, child: const Text('filled')),
+        ),
+      ),
+    );
+    expect(
+      _shapeOf(tester, find.byType(FilledButton)),
+      isA<RoundedSuperellipseBorder>().having(
+        (shape) => shape.borderRadius,
+        'borderRadius',
+        AppRadius.all(8),
+      ),
+    );
+  });
+
+  testWidgets('bar buttons and their shared fills take the control corner', (
     tester,
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: ThemeData(useMaterial3: true).withAppShapes.withAppSurfaces,
+        theme: ThemeData(
+          useMaterial3: true,
+          platform: TargetPlatform.windows,
+        ).withAppShapes.withAppSurfaces,
         home: Scaffold(
           body: Column(
             children: [
@@ -102,7 +128,7 @@ void main() {
         isA<RoundedSuperellipseBorder>().having(
           (shape) => shape.borderRadius,
           'borderRadius',
-          AppRadius.button,
+          AppRadius.all(6),
         ),
         reason: '$type',
       );
@@ -122,7 +148,7 @@ void main() {
         isA<RoundedSuperellipseBorder>().having(
           (shape) => shape.borderRadius,
           'borderRadius',
-          AppRadius.button,
+          AppRadius.all(6),
         ),
         reason: '$host',
       );
@@ -163,12 +189,15 @@ void main() {
     for (final brightness in Brightness.values) {
       final material = await shownWith(ThemeData(brightness: brightness));
       final app = await shownWith(
-        ThemeData(brightness: brightness).withAppShapes,
+        ThemeData(
+          brightness: brightness,
+          platform: TargetPlatform.windows,
+        ).withAppShapes,
       );
       expect(
         app,
         isA<ShapeDecoration>()
-            .having((it) => it.shape, 'shape', AppShape.xs)
+            .having((it) => it.shape, 'shape', AppShape.all(6))
             .having(
               (it) => it.color,
               'color',

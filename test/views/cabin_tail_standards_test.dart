@@ -20,18 +20,22 @@ ColorScheme _scheme(Brightness brightness) =>
 
 ThemeData _theme(Brightness brightness) {
   final scheme = _scheme(brightness);
-  return ThemeData(colorScheme: scheme, useMaterial3: true).withAppShapes;
+  return ThemeData(
+    colorScheme: scheme,
+    useMaterial3: true,
+    platform: TargetPlatform.windows,
+  ).withAppShapes;
 }
 
 void main() {
   group('floating shapes at the theme base', () {
     for (final brightness in Brightness.values) {
-      test('dialog keeps the cabin rim while menus take the hara hairline '
+      test('dialog keeps the cabin rim while menus take the hairline '
           '($brightness)', () {
         final scheme = _scheme(brightness);
         final theme = _theme(brightness);
-        final floating = AppShape.floating.copyWith(side: scheme.cabinRimSide);
-        final menu = AppShape.hara.copyWith(
+        final floating = AppShape.all(8).copyWith(side: scheme.cabinRimSide);
+        final menu = AppShape.all(8).copyWith(
           side: BorderSide(
             color: HaraPalette.of(brightness).line,
             width: HaraSpace.hairline,
@@ -41,7 +45,7 @@ void main() {
         expect(theme.dialogTheme.shape, floating);
         expect(theme.popupMenuTheme.shape, menu);
         expect(theme.menuTheme.style?.shape?.resolve({}), menu);
-        expect(theme.bottomSheetTheme.shape, AppShape.top(AppCorner.floating));
+        expect(theme.bottomSheetTheme.shape, AppShape.top(8));
       });
     }
   });

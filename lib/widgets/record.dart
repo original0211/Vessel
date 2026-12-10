@@ -58,7 +58,7 @@ class RecordListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.haraPalette;
-    final shape = AppShape.hara.copyWith(
+    final shape = AppShape.cardOf(context).copyWith(
       side: BorderSide(color: palette.line, width: HaraSpace.hairline),
     );
     return Padding(

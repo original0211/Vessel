@@ -89,7 +89,7 @@ class PagedSheet extends StatelessWidget {
       animationDuration: Duration.zero,
       color: _sheetColorOf(context),
       shape: type == SheetType.bottomSheet
-          ? AppShape.top(AppCorner.hara)
+          ? AppShape.top(AppCorner.cardOf(context))
           : AppShape.none,
       clipBehavior: Clip.antiAlias,
       child: NavigatorResizable(child: child),

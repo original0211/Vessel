@@ -25,12 +25,14 @@ ThemeData _appTheme(Brightness brightness, {bool pureBlack = false}) {
 void main() {
   group('popup surfaces at the theme base', () {
     for (final brightness in Brightness.values) {
-      test('menus and the canvas stand on the field, square and '
+      test('menus and the canvas stand on the field, card-tiered and '
           'unshadowed ($brightness)', () {
         final theme = _appTheme(brightness);
         final palette = HaraPalette.of(brightness);
         final rim = BorderSide(color: palette.line, width: HaraSpace.hairline);
-        final menuShape = AppShape.hara.copyWith(side: rim);
+        final menuShape = AppShape.all(
+          AppCorner.cardFor(theme.platform),
+        ).copyWith(side: rim);
 
         expect(theme.canvasColor, palette.bg);
         expect(theme.popupMenuTheme.color, palette.bg);

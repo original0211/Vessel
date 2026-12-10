@@ -61,8 +61,8 @@ BorderSide _ringSide(WidgetTester tester, Key key) {
 }
 
 Matcher _ring({required bool standsOff}) => isA<BorderSide>()
-    .having((side) => side.color, 'color', HaraPalette.light.ink)
-    .having((side) => side.width, 'width', 1)
+    .having((side) => side.color, 'color', HaraPalette.light.accent)
+    .having((side) => side.width, 'width', 2)
     .having(
       (side) => side.strokeAlign,
       'strokeAlign',

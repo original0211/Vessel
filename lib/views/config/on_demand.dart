@@ -210,7 +210,7 @@ class _OnDemandViewState extends ConsumerState<OnDemandView>
               horizontal: _authorizeButtonPadding,
             ),
             minimumSize: const Size(_minAuthorizeButtonWidth, 40),
-            shape: AppShape.button,
+            shape: AppShape.controlOf(context),
             side: BorderSide(color: palette.line, width: HaraSpace.hairline),
           ),
           onPressed: onPressed,

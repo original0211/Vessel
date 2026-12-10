@@ -473,7 +473,7 @@ class _CoreKindField extends ConsumerWidget {
     final selected = kind == current;
     final palette = context.haraPalette;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: selected
           ? null
           : () => ref.read(coreKindsProvider.notifier).setKind(profileId, kind),
@@ -513,7 +513,7 @@ class _CoreKindField extends ConsumerWidget {
     final isEnd =
         position == ItemPosition.end || position == ItemPosition.startAndEnd;
     return CommonCard(
-      shape: AppShape.hara,
+      shape: AppShape.cardOf(context),
       flat: true,
       padding: EdgeInsets.zero,
       child: Padding(

@@ -543,7 +543,7 @@ class _MessageCardState extends State<_MessageCard>
             surfaceTintColor: Colors.transparent,
             shadowColor: colorScheme.shadow.withValues(alpha: 0.6),
             elevation: 3,
-            shape: AppShape.lg,
+            shape: AppShape.cardOf(context),
             child: ConstrainedBox(
               constraints: const BoxConstraints(
                 minHeight: _messageMinHeight,

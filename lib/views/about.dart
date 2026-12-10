@@ -192,7 +192,7 @@ class _AboutHero extends StatelessWidget {
           button: true,
           enabled: !isCheckingUpdate,
           child: InkWell(
-            customBorder: AppShape.hara,
+            customBorder: AppShape.none,
             onTap: isCheckingUpdate ? null : onCheckUpdate,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),

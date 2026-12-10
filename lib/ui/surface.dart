@@ -206,8 +206,8 @@ extension AppSurfaceThemeExt on ThemeData {
     final field = fieldColor;
     final palette = this.palette;
     final card = SurfaceLevel.card.colorOf(colorScheme);
-    final ring = focusRingStyle(palette.ink);
-    final standingRing = focusRingStyle(palette.ink, standsOff: true);
+    final ring = focusRingStyle(palette);
+    final standingRing = focusRingStyle(palette, standsOff: true);
     return copyWith(
       dividerTheme: dividerTheme.copyWith(
         color: colorScheme.onSurface.withValues(alpha: 0.14),
@@ -269,22 +269,31 @@ extension AppSurfaceThemeExt on ThemeData {
   }
 }
 
-const _focusRingWidth = 1.0;
+const _focusRingWidth = 2.0;
 const _focusRingGap = 1.0;
 
-BorderSide focusRingSide(Color ink, {bool standsOff = false}) => BorderSide(
-  color: ink,
-  width: _focusRingWidth,
-  strokeAlign: standsOff
-      ? 1 + 2 * _focusRingGap / _focusRingWidth
-      : BorderSide.strokeAlignInside,
-);
+/// The v3.0 focus outline: 2 dp of the brand accent, read here only.
+BorderSide focusRingSide(HaraPalette palette, {bool standsOff = false}) =>
+    BorderSide(
+      color: palette.accent,
+      width: _focusRingWidth,
+      strokeAlign: standsOff
+          ? 1 + 2 * _focusRingGap / _focusRingWidth
+          : BorderSide.strokeAlignInside,
+    );
 
-ButtonStyle focusRingStyle(Color ink, {bool standsOff = false}) => ButtonStyle(
-  side: WidgetStateProperty<BorderSide?>.fromMap({
-    WidgetState.focused: focusRingSide(ink, standsOff: standsOff),
-  }),
-);
+ButtonStyle focusRingStyle(HaraPalette palette, {bool standsOff = false}) =>
+    ButtonStyle(
+      side: WidgetStateProperty<BorderSide?>.fromMap({
+        WidgetState.focused: focusRingSide(palette, standsOff: standsOff),
+      }),
+    );
+
+BorderSide focusBorderSide(HaraPalette palette) =>
+    BorderSide(color: palette.accent, width: _focusRingWidth);
+
+Color focusWashColor(HaraPalette palette) =>
+    palette.accent.withValues(alpha: 0.3);
 
 /// [focusRingSide] on [shape] while focus is in [child], for ink not a button.
 class FocusRing extends StatefulWidget {
@@ -325,7 +334,7 @@ class _FocusRingState extends State<FocusRing> {
           shape: widget.shape.copyWith(
             side: _focused
                 ? focusRingSide(
-                    context.haraPalette.ink,
+                    context.haraPalette,
                     standsOff: widget.standsOff,
                   )
                 : BorderSide.none,

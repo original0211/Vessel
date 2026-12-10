@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'hara.dart';
 import 'shape.dart';
+import 'surface.dart';
 
 /// One text navigation entry. Labels only: the A navigation carries no
 /// glyphs, badges or fills.
@@ -157,7 +158,7 @@ class _HaraNavBarButtonState extends State<_HaraNavBarButton> {
       child: InkWell(
         onTap: widget.onTap,
         onFocusChange: (focused) => setState(() => _focused = focused),
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         splashColor: HaraPalette.transparent,
         highlightColor: HaraPalette.transparent,
         hoverColor: HaraPalette.transparent,
@@ -165,7 +166,7 @@ class _HaraNavBarButtonState extends State<_HaraNavBarButton> {
         child: DecoratedBox(
           decoration: BoxDecoration(
             border: _focused
-                ? Border.all(color: palette.ink, width: 1)
+                ? Border.fromBorderSide(focusRingSide(palette))
                 : const Border.fromBorderSide(BorderSide.none),
           ),
           child: Column(
@@ -221,7 +222,7 @@ class _HaraNavRailButtonState extends State<_HaraNavRailButton> {
       child: InkWell(
         onTap: widget.onTap,
         onFocusChange: (focused) => setState(() => _focused = focused),
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         splashColor: HaraPalette.transparent,
         highlightColor: HaraPalette.transparent,
         hoverColor: HaraPalette.transparent,
@@ -229,7 +230,7 @@ class _HaraNavRailButtonState extends State<_HaraNavRailButton> {
         child: DecoratedBox(
           decoration: BoxDecoration(
             border: _focused
-                ? Border.all(color: palette.ink, width: 1)
+                ? Border.fromBorderSide(focusRingSide(palette))
                 : const Border.fromBorderSide(BorderSide.none),
           ),
           child: SizedBox(

@@ -232,7 +232,7 @@ class HaraProxyGroupSection extends ConsumerWidget {
     );
     if (onToggleFold == null) return row;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: onToggleFold,
       child: row,
     );
@@ -362,7 +362,7 @@ class _HaraAutoRow extends ConsumerWidget {
     );
     final marked = isExit && selected;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: () => ref
           .read(proxiesActionProvider.notifier)
           .changeProxyDebounce(group.name, childTag),
@@ -460,7 +460,7 @@ class _HaraProxyRow extends ConsumerWidget {
     final isGroup = GroupType.values.any((type) => type.name == proxy.type);
     final marked = isExit && selected;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: locked
           ? null
           : () => selectGroupProxy(
@@ -662,7 +662,7 @@ Future<bool> _confirmSpeedTestTraffic(
               ),
               const SizedBox(height: 12),
               InkWell(
-                customBorder: AppShape.hara,
+                customBorder: AppShape.none,
                 onTap: () => setState(() => suppress = !suppress),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

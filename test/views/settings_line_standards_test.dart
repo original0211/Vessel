@@ -53,11 +53,11 @@ void main() {
       final strayShapes = find.descendant(
         of: view,
         matching: find.byWidgetPredicate((widget) {
-          if (widget is Material) return widget.shape == AppShape.lg;
+          if (widget is Material) return widget.shape == AppShape.all(20);
           if (widget is Container) {
             final decoration = widget.decoration;
             return decoration is ShapeDecoration &&
-                decoration.shape == AppShape.lg;
+                decoration.shape == AppShape.all(20);
           }
           return false;
         }),

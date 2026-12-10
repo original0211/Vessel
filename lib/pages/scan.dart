@@ -330,7 +330,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
   ) {
     final colorScheme = theme.colorScheme;
     final scanWindow = layout.scanWindow;
-    final borderRadius = AppCorner.fit(scanWindow.width);
+    final borderRadius = AppCorner.fit(scanWindow.width, theme.platform);
     final appLocalizations = context.appLocalizations;
     return Stack(
       children: [
@@ -632,7 +632,7 @@ class _TorchButton extends StatelessWidget {
                       foregroundColor: lit ? colorScheme.onPrimary : null,
                     ).merge(
                       focusRingStyle(
-                        context.haraPalette.ink,
+                        context.haraPalette,
                         standsOff: lit && !glass,
                       ),
                     ),
@@ -656,7 +656,7 @@ class ScannerOverlay extends CustomPainter {
   const ScannerOverlay({
     required this.scanWindow,
     required this.color,
-    this.borderRadius = AppCorner.md,
+    required this.borderRadius,
   });
 
   final Rect scanWindow;

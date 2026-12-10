@@ -206,7 +206,14 @@ void main() {
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Tap to authorize'),
     );
-    expect(button.style?.shape?.resolve(<WidgetState>{}), AppShape.button);
+    expect(
+      button.style?.shape?.resolve(<WidgetState>{}),
+      AppShape.all(
+        AppCorner.controlFor(
+          Theme.of(tester.element(find.byType(FilledButton).first)).platform,
+        ),
+      ),
+    );
     expect(
       button.style?.backgroundColor?.resolve(<WidgetState>{}),
       isNotNull,
@@ -256,7 +263,14 @@ void main() {
     final button = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Authorized'),
     );
-    expect(button.style?.shape?.resolve(<WidgetState>{}), AppShape.button);
+    expect(
+      button.style?.shape?.resolve(<WidgetState>{}),
+      AppShape.all(
+        AppCorner.controlFor(
+          Theme.of(tester.element(find.byType(FilledButton).first)).platform,
+        ),
+      ),
+    );
     expect(
       button.style?.backgroundColor?.resolve(<WidgetState>{}),
       palette.bg,

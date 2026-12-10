@@ -108,7 +108,7 @@ class _HaraProfilesViewState extends ConsumerState<HaraProfilesView> {
     final localizations = context.appLocalizations;
     Widget action(String label, VoidCallback onTap) {
       return InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
@@ -233,7 +233,7 @@ class _HaraProfileRow extends ConsumerWidget {
     return ContextMenuRegion(
       menuItems: isUpdating ? null : profileMenuItems(context, ref, profile),
       child: InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: () {
           ref.read(currentProfileIdProvider.notifier).value = profile.id;
         },
@@ -370,7 +370,7 @@ class _HaraProfileRow extends ConsumerWidget {
     return [
       const SizedBox(height: HaraSpace.profileMetaGap),
       InkWell(
-        customBorder: AppShape.hara,
+        customBorder: AppShape.none,
         onTap: () {
           BaseNavigator.push(
             context,

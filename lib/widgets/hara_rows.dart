@@ -43,7 +43,7 @@ class HaraRow extends StatelessWidget {
       ],
     );
     if (onTap == null) return content;
-    return InkWell(customBorder: AppShape.hara, onTap: onTap, child: content);
+    return InkWell(customBorder: AppShape.none, onTap: onTap, child: content);
   }
 }
 
@@ -152,7 +152,7 @@ class HaraOpenRow extends StatelessWidget {
     return OpenContainer<dynamic>(
       clipBehavior: Clip.none,
       closedColor: palette.bg,
-      closedShape: AppShape.hara,
+      closedShape: AppShape.none,
       closedBuilder: (context, action) {
         return HaraRow(onTap: action, child: _content(context));
       },
@@ -281,7 +281,7 @@ class HaraOptionsRow<T> extends StatelessWidget {
               targetBuilder: (open) {
                 openMenu = open;
                 return InkWell(
-                  customBorder: AppShape.hara,
+                  customBorder: AppShape.none,
                   onTap: open,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -324,7 +324,7 @@ class HaraAddRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.haraPalette;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

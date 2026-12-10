@@ -84,7 +84,7 @@ class _TonalButtonGroupState extends State<TonalButtonGroup> {
           : DecoratedBox(
               decoration: ShapeDecoration(
                 color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                shape: AppShape.button,
+                shape: AppShape.controlOf(context),
               ),
               child: buttons,
             ),
@@ -117,7 +117,7 @@ class TonalButton extends StatelessWidget {
       child: DecoratedBox(
         decoration: ShapeDecoration(
           color: context.raisedSurfaceLevel.colorOf(context.colorScheme),
-          shape: AppShape.button,
+          shape: AppShape.controlOf(context),
         ),
         child: TonalButtonTheme(
           grouped: true,
@@ -196,9 +196,7 @@ class TonalButtonTheme extends StatelessWidget {
               }),
             )
             .merge(pane)
-            .merge(
-              focusRingStyle(context.haraPalette.ink, standsOff: standsOff),
-            );
+            .merge(focusRingStyle(context.haraPalette, standsOff: standsOff));
     final iconPane = paneOf((states) => states.contains(WidgetState.selected));
     final filledPane = paneOf(
       (states) => !states.contains(WidgetState.disabled),
@@ -218,7 +216,7 @@ class TonalButtonTheme extends StatelessWidget {
             disabledForegroundColor: disabledForeground,
             fixedSize: Size.square(size.button),
             minimumSize: Size.square(size.button),
-            shape: AppShape.button,
+            shape: AppShape.controlOf(context),
             padding: EdgeInsets.zero,
             iconSize: size.icon,
             visualDensity: VisualDensity.standard,
@@ -240,7 +238,7 @@ class TonalButtonTheme extends StatelessWidget {
               disabledForegroundColor: grouped ? disabledForeground : null,
               minimumSize: Size.square(size.button),
               padding: const EdgeInsets.symmetric(horizontal: 14),
-              shape: AppShape.button,
+              shape: AppShape.controlOf(context),
               visualDensity: VisualDensity.standard,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),

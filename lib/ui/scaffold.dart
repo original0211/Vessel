@@ -302,7 +302,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
   Widget _buildDockedSearch(AppBarSearchState searchState) {
     final colorScheme = context.colorScheme;
     final glass = LiquidGlassScope.of(context);
-    final square = AppShape.input.copyWith(borderRadius: AppRadius.hara);
+    final fieldShape = AppShape.inputOf(context);
     final fieldPadding =
         (BottomInsetScope.dockedSearchHeight -
             MeasureScope.of(context).textHeight(AppTextStyle.body)) /
@@ -311,9 +311,9 @@ class CommonScaffoldState extends State<CommonScaffold> {
       data: InputDecorationTheme.of(context).copyWith(
         filled: !glass,
         fillColor: SurfaceLevel.floatingOf(colorScheme).colorOf(colorScheme),
-        border: square.copyWith(borderSide: BorderSide.none),
-        focusedBorder: square.copyWith(
-          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+        border: fieldShape.copyWith(borderSide: BorderSide.none),
+        focusedBorder: fieldShape.copyWith(
+          borderSide: focusBorderSide(context.haraPalette),
         ),
         contentPadding: EdgeInsets.symmetric(
           horizontal: 12,
@@ -345,7 +345,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
               )
             : DecoratedBox(
                 decoration: ShapeDecoration(
-                  shape: AppShape.hara,
+                  shape: AppShape.cardOf(context),
                   shadows: dockShadows(colorScheme),
                 ),
                 child: field,
@@ -855,7 +855,7 @@ class CommonScaffoldState extends State<CommonScaffold> {
     return AppBarInsetScope(
       child: form.hasDragHandle
           ? ClipRSuperellipse(
-              borderRadius: AppRadius.top(AppCorner.hara),
+              borderRadius: AppRadius.top(AppCorner.cardOf(context)),
               child: hugging,
             )
           : hugging,
@@ -1272,7 +1272,7 @@ class _TitleMenuButton extends StatelessWidget {
     // bar, and a press turns the title into its menu at once.
     return InkWell(
       onTap: onPressed,
-      customBorder: AppShape.sm,
+      customBorder: AppShape.controlOf(context),
       hoverColor: Colors.transparent,
       highlightColor: Colors.transparent,
       splashFactory: NoSplash.splashFactory,

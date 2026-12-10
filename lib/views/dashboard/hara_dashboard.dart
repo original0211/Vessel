@@ -686,7 +686,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
   Widget _importRow(BuildContext context, HaraPalette palette) {
     final appLocalizations = context.appLocalizations;
     return InkWell(
-      customBorder: AppShape.hara,
+      customBorder: AppShape.none,
       onTap: () => BaseNavigator.push(context, const UniversalImportView()),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 15),
@@ -713,7 +713,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
       children: [
         const SizedBox(height: HaraSpace.groupGap),
         InkWell(
-          customBorder: AppShape.hara,
+          customBorder: AppShape.none,
           onTap: _testAll,
           child: Padding(
             padding: const EdgeInsets.symmetric(
@@ -819,7 +819,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
               ),
               if (_searchController.text.isNotEmpty)
                 InkWell(
-                  customBorder: AppShape.hara,
+                  customBorder: AppShape.none,
                   onTap: () {
                     _searchController.clear();
                     ref.read(queryProvider(QueryTag.proxies).notifier).value =
@@ -870,7 +870,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
           final group = groups[index];
           final isExit = group.name == exitGroupName;
           return InkWell(
-            customBorder: AppShape.hara,
+            customBorder: AppShape.none,
             onTap: () => _scrollToGroup(group.name),
             child: IntrinsicWidth(
               child: Column(
@@ -971,7 +971,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
         for (final (label, value, onTap) in rows) ...[
           const HaraHairline(),
           InkWell(
-            customBorder: AppShape.hara,
+            customBorder: AppShape.none,
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.symmetric(
@@ -1008,7 +1008,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
         for (final (index, item) in Mode.values.indexed) ...[
           if (index > 0) const SizedBox(width: HaraSpace.modeItemGap),
           InkWell(
-            customBorder: AppShape.hara,
+            customBorder: AppShape.none,
             onTap: () {
               if (mode == item) return;
               ref.read(setupActionProvider.notifier).changeMode(item);

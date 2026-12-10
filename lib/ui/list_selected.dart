@@ -56,7 +56,7 @@ class _DecorationListItemState extends State<DecorationListItem> {
       states: _states,
       endIndent: 14,
       child: CommonCard(
-        shape: AppShape.hara,
+        shape: AppShape.none,
         flat: true,
         isError: widget.invalid,
         isSelected: widget.isSelected,

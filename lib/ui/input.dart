@@ -1,5 +1,6 @@
 import 'package:kfusion/ui/context.dart';
 import 'package:kfusion/ui/dialog.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/icons/icons.dart';
 import 'package:kfusion/ui/l10n.dart';
 import 'package:kfusion/ui/shape.dart';
@@ -312,13 +313,13 @@ class NoInputBorder extends InputBorder {
 class FilledInputTheme extends StatelessWidget {
   const FilledInputTheme({
     super.key,
-    this.borderRadius = AppRadius.full,
+    this.borderRadius,
     this.contentPadding,
     this.fillColor,
     required this.child,
   });
 
-  final BorderRadius borderRadius;
+  final BorderRadius? borderRadius;
   final EdgeInsetsGeometry? contentPadding;
 
   /// In place of that of the raised surface.
@@ -328,7 +329,9 @@ class FilledInputTheme extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final shape = AppShape.input.copyWith(borderRadius: borderRadius);
+    final shape = AppInputBorder(
+      borderRadius: borderRadius ?? AppRadius.controlOf(context),
+    );
     final none = shape.copyWith(borderSide: BorderSide.none);
     return InputDecorationTheme(
       data: InputDecorationTheme.of(context).copyWith(
@@ -342,7 +345,7 @@ class FilledInputTheme extends StatelessWidget {
         disabledBorder: none,
         errorBorder: none,
         focusedBorder: shape.copyWith(
-          borderSide: BorderSide(color: colorScheme.primary, width: 2),
+          borderSide: focusBorderSide(context.haraPalette),
         ),
         focusedErrorBorder: shape.copyWith(
           borderSide: BorderSide(color: colorScheme.error, width: 2),

@@ -1,5 +1,5 @@
 // Guards for the Hara A surfaces (v3.0): token-layer colors only, retired
-// vermilion unread outside the palette, accent marks "current" only.
+// vermilion unread outside the palette, accent marks "current" and focus.
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -57,7 +57,19 @@ String read(String path) => File(path).readAsStringSync();
 
 void main() {
   group('Hara A standards', () {
-    test('radii come only from the A aliases', () {
+    test('radii come only from the v3.0 semantic tiers', () {
+      const allowed = {
+        'AppRadius.none',
+        'AppRadius.controlOf',
+        'AppRadius.cardOf',
+        'AppCorner.none',
+        'AppCorner.controlOf',
+        'AppCorner.cardOf',
+        'AppShape.none',
+        'AppShape.circle',
+        'AppShape.controlOf',
+        'AppShape.cardOf',
+      };
       final offenders = <String>[];
       for (final path in aSurfaces) {
         final source = read(path);
@@ -66,22 +78,59 @@ void main() {
             offenders.add('$path: ${match.group(0)}');
           }
         }
-        for (final match in RegExp(r'AppRadius\.\w+').allMatches(source)) {
-          if (match.group(0) != 'AppRadius.hara') {
-            offenders.add('$path: ${match.group(0)}');
+        for (final match in RegExp(
+          r'App(?:Radius|Corner|Shape)\.\w+',
+        ).allMatches(source)) {
+          final token = match.group(0)!;
+          // The expiry chip is a chip: the pill is its tier.
+          if (token == 'AppShape.full' &&
+              path == 'lib/widgets/chip_title.dart') {
+            continue;
+          }
+          if (!allowed.contains(token)) {
+            offenders.add('$path: $token');
           }
         }
-        for (final match in RegExp(r'AppCorner\.\w+').allMatches(source)) {
-          if (match.group(0) != 'AppCorner.hara') {
-            offenders.add('$path: ${match.group(0)}');
-          }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('the retired corner tiers and bare radius literals stay out', () {
+      final retired = RegExp(
+        r'App(?:Corner|Radius|Shape)\.(?:hara|button|xs|sm|md|lg|xl|floating|xxl|alert|input)\b',
+      );
+      final bare = RegExp(r'(?:BorderRadius|Radius)\.circular\(\s*[0-9]');
+      // The caption glyph's own geometry and the input border's desktop
+      // default are the only numeric radii, both inside the token layer.
+      const bareHomes = {'lib/ui/icons/caption_icon.dart', 'lib/ui/shape.dart'};
+      final offenders = <String>[];
+      for (final file in libFiles()) {
+        final source = file.readAsStringSync();
+        if (retired.hasMatch(source)) {
+          offenders.add('${file.path}: retired tier');
         }
-        for (final match in RegExp(r'AppShape\.\w+').allMatches(source)) {
-          if (match.group(0) != 'AppShape.hara' &&
-              match.group(0) != 'AppShape.circle' &&
-              match.group(0) != 'AppShape.button') {
-            offenders.add('$path: ${match.group(0)}');
-          }
+        if (!bareHomes.contains(file.path) && bare.hasMatch(source)) {
+          offenders.add('${file.path}: bare radius literal');
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('the pill lives only on chips and the text loupe', () {
+      const pillHomes = {
+        'lib/ui/shape.dart',
+        'lib/ui/chip.dart',
+        'lib/widgets/chip_title.dart',
+        // Functional exemption: the magnifier loupe is a capsule by shape.
+        'lib/ui/text_loupe.dart',
+      };
+      final offenders = <String>[];
+      for (final file in libFiles()) {
+        if (pillHomes.contains(file.path)) continue;
+        if (RegExp(
+          r'App(?:Shape|Radius)\.full\b',
+        ).hasMatch(file.readAsStringSync())) {
+          offenders.add(file.path);
         }
       }
       expect(offenders, isEmpty, reason: offenders.join('\n'));
@@ -118,10 +167,14 @@ void main() {
     });
 
     test('the retired vermilion is read nowhere outside the palette, and '
-        'the accent marks current only', () {
+        'the accent marks current and focus only', () {
       final vermilionOffenders = <String>[];
       final accentOffenders = <String>[];
-      const accentHomes = {'lib/ui/hara.dart', 'lib/ui/disc_motif.dart'};
+      const accentHomes = {
+        'lib/ui/hara.dart',
+        'lib/ui/disc_motif.dart',
+        'lib/ui/surface.dart',
+      };
       for (final file in libFiles()) {
         final source = file.readAsStringSync();
         if (!file.path.endsWith(tokenLayer) &&
@@ -241,32 +294,31 @@ void main() {
         'LiquidGlassRim',
         'glassFillOf',
         'glassMenuShadows',
-        'AppCorner.alert',
         'AppShape.full',
         'BoxShadow',
       ]) {
         expect(source.contains(token), isFalse, reason: 'dialog.dart: $token');
       }
-      expect(source, contains('AppShape.hara'));
+      expect(source, contains('AppShape.cardOf(context)'));
       expect(source, contains('HaraHairline'));
     });
 
     // The sheet layer is a shared component family: held by this pin, not aSurfaces.
-    test('the sheet layer keeps square corners and a square handle', () {
+    test('the sheet layer takes the card tier and a control handle', () {
       final snap = read('lib/ui/snap_sheet.dart');
       expect(
         snap.contains('AppCorner.floating'),
         isFalse,
         reason: 'snap_sheet.dart: AppCorner.floating',
       );
-      expect(snap, contains('AppRadius.top(AppCorner.hara)'));
+      expect(snap, contains('AppRadius.top(AppCorner.cardOf(context))'));
       final paged = read('lib/ui/paged_sheet.dart');
       expect(
         paged.contains('AppCorner.floating'),
         isFalse,
         reason: 'paged_sheet.dart: AppCorner.floating',
       );
-      expect(paged, contains('AppShape.top(AppCorner.hara)'));
+      expect(paged, contains('AppShape.top(AppCorner.cardOf(context))'));
       final form = read('lib/ui/form_sheet.dart');
       for (final token in const ['AppShape.xxl', 'dialogTheme.shape']) {
         expect(
@@ -275,7 +327,7 @@ void main() {
           reason: 'form_sheet.dart: $token',
         );
       }
-      expect(form, contains('AppShape.hara'));
+      expect(form, contains('AppShape.cardOf(context)'));
       expect(form, contains('HaraSpace.hairline'));
       final scaffold = read('lib/ui/scaffold.dart');
       expect(
@@ -283,43 +335,25 @@ void main() {
         isFalse,
         reason: 'scaffold.dart: AppCorner.xxl',
       );
-      expect(scaffold, contains('AppRadius.top(AppCorner.hara)'));
+      expect(scaffold, contains('AppRadius.top(AppCorner.cardOf(context))'));
       final header = read('lib/ui/sheet_header.dart');
       expect(
         header.contains('AppShape.all'),
         isFalse,
         reason: 'sheet_header.dart: AppShape.all',
       );
-      expect(header, contains('AppShape.hara'));
+      expect(header, contains('AppShape.controlOf(context)'));
     });
 
     // The button layers are shared themes too: held by this pin, not aSurfaces.
-    test('the button layers keep the 2 dp button corner', () {
-      expect(AppCorner.button, 2.0);
+    test('the button layers keep the control corner, never the pill', () {
+      expect(AppCorner.controlFor(TargetPlatform.windows), 6.0);
+      expect(AppCorner.controlFor(TargetPlatform.android), 8.0);
+      expect(AppCorner.cardFor(TargetPlatform.windows), 8.0);
+      expect(AppCorner.cardFor(TargetPlatform.android), 12.0);
       final shape = read('lib/ui/shape.dart');
-      expect(
-        shape.contains('_pillButton'),
-        isFalse,
-        reason: 'shape.dart: _pillButton',
-      );
-      expect(shape, contains('_buttonShape'));
-      const buttonShapeWhitelist = {
-        'lib/ui/shape.dart',
-        'lib/ui/button.dart',
-        'lib/ui/dialog.dart',
-        'lib/views/config/on_demand.dart',
-      };
-      final consumers = <String>{};
-      for (final file in libFiles()) {
-        if (file.readAsStringSync().contains('AppShape.button')) {
-          consumers.add(file.path);
-        }
-      }
-      expect(
-        consumers,
-        buttonShapeWhitelist,
-        reason: 'AppShape.button may live only in the button components',
-      );
+      expect(shape.contains('_pillButton'), isFalse);
+      expect(shape, contains('AppCorner.controlFor(platform)'));
       for (final file in const [
         'lib/ui/button.dart',
         'lib/ui/scaffold.dart',
@@ -396,19 +430,22 @@ void main() {
       expect(black.surface, const Color(0xFF1C1C19));
     });
 
-    test('the focus ring is a 1 dp ink outline, never the seeded primary', () {
-      for (final palette in [HaraPalette.light, HaraPalette.dark]) {
-        final side = focusRingSide(palette.ink);
-        expect(side.color, palette.ink);
-        expect(side.width, 1.0);
-        final standing = focusRingSide(palette.ink, standsOff: true);
-        expect(standing.color, palette.ink);
-        expect(standing.width, 1.0);
-        expect(standing.strokeAlign, 3.0);
-      }
-      final source = read('lib/ui/surface.dart');
-      expect(source.contains('colorScheme.primary'), isFalse);
-    });
+    test(
+      'the focus ring is a 2 dp accent outline, never the seeded primary',
+      () {
+        for (final palette in [HaraPalette.light, HaraPalette.dark]) {
+          final side = focusRingSide(palette);
+          expect(side.color, palette.accent);
+          expect(side.width, 2.0);
+          final standing = focusRingSide(palette, standsOff: true);
+          expect(standing.color, palette.accent);
+          expect(standing.width, 2.0);
+          expect(standing.strokeAlign, 2.0);
+        }
+        final source = read('lib/ui/surface.dart');
+        expect(source.contains('colorScheme.primary'), isFalse);
+      },
+    );
 
     test('no Material switch stands on the A surfaces', () {
       final offenders = <String>[];

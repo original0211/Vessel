@@ -192,9 +192,8 @@ void main() {
     );
   });
 
-  testWidgets('a docked field is square and strokes only while focused', (
-    tester,
-  ) async {
+  testWidgets('a docked field takes the control tier and strokes only '
+      'while focused', (tester) async {
     await openModalSheet(tester);
 
     final field = tester.element(find.byType(TextField));
@@ -203,11 +202,18 @@ void main() {
     final focused = inputTheme.focusedBorder;
 
     expect(border, isA<AppInputBorder>());
-    expect((border! as AppInputBorder).borderRadius, AppRadius.hara);
+    expect(
+      (border! as AppInputBorder).borderRadius,
+      AppRadius.controlOf(field),
+    );
     expect(border.borderSide, BorderSide.none);
     expect(focused, isA<AppInputBorder>());
-    expect((focused! as AppInputBorder).borderRadius, AppRadius.hara);
-    expect(focused.borderSide.color, Theme.of(field).colorScheme.primary);
+    expect(
+      (focused! as AppInputBorder).borderRadius,
+      AppRadius.controlOf(field),
+    );
+    expect(focused.borderSide.color, field.haraPalette.accent);
+    expect(focused.borderSide.width, 2.0);
     final decorator = tester.widget<InputDecorator>(
       find.byType(InputDecorator),
     );

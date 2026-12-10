@@ -208,7 +208,7 @@ void main() {
         );
         final card = tester.widget<CommonCard>(field);
         expect(card.flat, isTrue);
-        expect(card.shape, AppShape.hara);
+        expect(card.shape, AppShape.cardOf(tester.element(field)));
         final cardStyle = tester
             .widget<FilledButton>(
               find.descendant(of: field, matching: find.byType(FilledButton)),
@@ -217,7 +217,7 @@ void main() {
         expect(
           (cardStyle.shape!.resolve({})! as RoundedSuperellipseBorder)
               .borderRadius,
-          BorderRadius.zero,
+          AppRadius.cardOf(tester.element(field)),
         );
         expect(cardStyle.backgroundColor!.resolve({}), Colors.transparent);
         expect(

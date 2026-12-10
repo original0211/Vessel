@@ -38,7 +38,7 @@ void main() {
     );
 
     expect(material.color, context.haraPalette.bg);
-    expect(material.shape, AppShape.top(AppCorner.hara));
+    expect(material.shape, AppShape.top(AppCorner.cardOf(context)));
     expect(material.clipBehavior, Clip.antiAlias);
   });
 

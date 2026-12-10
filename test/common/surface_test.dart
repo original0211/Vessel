@@ -1,4 +1,5 @@
 import 'package:kfusion/ui/color.dart';
+import 'package:kfusion/ui/hara.dart';
 import 'package:kfusion/ui/surface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_color_utilities/material_color_utilities.dart'
@@ -165,25 +166,29 @@ void main() {
   });
 
   group('the focus ring', () {
-    const ink = Color(0xFF1A1A1A);
-
-    test('is the ink colour at the settled width, inside by default', () {
-      final side = focusRingSide(ink);
-      expect(side.color, ink);
-      expect(side.width, 1.0);
-      expect(side.strokeAlign, BorderSide.strokeAlignInside);
+    test('is the accent at 2 dp, inside by default', () {
+      for (final palette in [HaraPalette.light, HaraPalette.dark]) {
+        final side = focusRingSide(palette);
+        expect(side.color, palette.accent);
+        expect(side.width, 2.0);
+        expect(side.strokeAlign, BorderSide.strokeAlignInside);
+        expect(focusBorderSide(palette), side);
+      }
     });
 
     test('stands off by the gap on both sides of the ring', () {
-      expect(focusRingSide(ink, standsOff: true).strokeAlign, 3.0);
+      expect(
+        focusRingSide(HaraPalette.light, standsOff: true).strokeAlign,
+        2.0,
+      );
     });
 
     test('the style answers only in the focused state', () {
-      final style = focusRingStyle(ink);
+      final style = focusRingStyle(HaraPalette.light);
       expect(style.side?.resolve(<WidgetState>{}), isNull);
       expect(
         style.side?.resolve(<WidgetState>{WidgetState.focused}),
-        focusRingSide(ink),
+        focusRingSide(HaraPalette.light),
       );
     });
   });
