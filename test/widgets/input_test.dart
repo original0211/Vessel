@@ -487,7 +487,13 @@ void main() {
     await tester.enterText(find.byType(TextFormField), 'a');
     await tester.tap(find.text('Confirm'));
     await tester.pumpAndSettle();
-    expect(find.text('Value already exists'), findsOneWidget);
+    expect(
+      find.text(
+        'Value already exists. Please use a different name, or delete the '
+        'existing item first and try again.',
+      ),
+      findsOneWidget,
+    );
 
     await tester.enterText(find.byType(TextFormField), ' x ');
     await tester.tap(find.text('Confirm'));
@@ -603,7 +609,13 @@ void main() {
     expect(find.text('Key cannot be empty'), findsOneWidget);
     await tester.enterText(fields.first, 'a');
     await tester.pumpAndSettle();
-    expect(find.text('Key already exists'), findsOneWidget);
+    expect(
+      find.text(
+        'Key already exists. Please use a different name, or delete the '
+        'existing item first and try again.',
+      ),
+      findsOneWidget,
+    );
     await tester.enterText(fields.first, 'ccccc');
     await tester.enterText(fields.last, '33333');
     await tester.tap(find.byTooltip('Confirm'));
