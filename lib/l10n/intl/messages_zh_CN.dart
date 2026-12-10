@@ -412,6 +412,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "checkUpdate": MessageLookupByLibrary.simpleMessage("检查更新"),
     "checkUpdateError": MessageLookupByLibrary.simpleMessage("当前应用已经是最新版了"),
+    "checkUpdateFailedTip": MessageLookupByLibrary.simpleMessage(
+      "无法连接 GitHub 检查更新，请检查网络后重试。",
+    ),
     "cipher": MessageLookupByLibrary.simpleMessage("加密方式"),
     "clearData": MessageLookupByLibrary.simpleMessage("清除数据"),
     "clearDataAndExitTip": MessageLookupByLibrary.simpleMessage(

@@ -885,6 +885,16 @@ class AppLocalizations {
     );
   }
 
+  /// `Could not reach GitHub to check for updates. Check your connection and try again.`
+  String get checkUpdateFailedTip {
+    return Intl.message(
+      'Could not reach GitHub to check for updates. Check your connection and try again.',
+      name: 'checkUpdateFailedTip',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Download`
   String get goDownload {
     return Intl.message('Download', name: 'goDownload', desc: '', args: []);

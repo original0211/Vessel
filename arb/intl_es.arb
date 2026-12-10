@@ -116,6 +116,7 @@
   "checkUpdate": "Buscar actualizaciones",
   "discoverNewVersion": "Nueva versión disponible",
   "checkUpdateError": "La app ya está actualizada",
+  "checkUpdateFailedTip": "No se pudo contactar con GitHub para buscar actualizaciones. Revisa tu conexión e inténtalo de nuevo.",
   "goDownload": "Descargar",
   "unknown": "Desconocido",
   "country": "Región",

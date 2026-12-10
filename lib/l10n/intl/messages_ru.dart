@@ -524,6 +524,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "checkUpdateError": MessageLookupByLibrary.simpleMessage(
       "У вас уже последняя версия",
     ),
+    "checkUpdateFailedTip": MessageLookupByLibrary.simpleMessage(
+      "Не удалось связаться с GitHub для проверки обновлений. Проверьте соединение и повторите попытку.",
+    ),
     "cipher": MessageLookupByLibrary.simpleMessage("Шифр"),
     "clearData": MessageLookupByLibrary.simpleMessage("Очистить данные"),
     "clearDataAndExitTip": MessageLookupByLibrary.simpleMessage(

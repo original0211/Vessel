@@ -116,6 +116,7 @@
   "checkUpdate": "更新を確認",
   "discoverNewVersion": "新しいバージョンが見つかりました",
   "checkUpdateError": "すでに最新バージョンです",
+  "checkUpdateFailedTip": "GitHub に接続できず、更新を確認できませんでした。接続を確認して再試行してください。",
   "goDownload": "ダウンロードへ",
   "unknown": "不明",
   "country": "地域",

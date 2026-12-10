@@ -17,11 +17,33 @@ class AboutView extends ConsumerWidget {
     if (ref.read(loadingProvider(LoadingTag.checkUpdate))) return;
     final commonAction = ref.read(commonActionProvider.notifier);
     final result = await globalState.loadingRun(
-      () async => (release: await request.checkForUpdate()),
+      () async {
+        try {
+          return (release: await request.checkForUpdate(), failed: false);
+        } catch (error) {
+          commonPrint.log(
+            'manual checkForUpdate failed: ${compactError(error)}',
+            logLevel: LogLevel.warning,
+          );
+          return (release: null, failed: true);
+        }
+      },
       title: context.appLocalizations.checkUpdate,
       tag: LoadingTag.checkUpdate,
     );
     if (result == null) return;
+    if (result.failed) {
+      if (!context.mounted) return;
+      unawaited(
+        dialogs.showMessage(
+          title: context.appLocalizations.checkUpdate,
+          message: TextSpan(
+            text: context.appLocalizations.checkUpdateFailedTip,
+          ),
+        ),
+      );
+      return;
+    }
     unawaited(
       commonAction.checkUpdateResultHandle(data: result.release, isUser: true),
     );

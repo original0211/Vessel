@@ -7,6 +7,8 @@ import 'package:dio/dio.dart';
 import 'package:kfusion/common/constant.dart';
 import 'package:kfusion/common/request.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kfusion/state.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class _StalledHttpClient extends Fake implements HttpClient {
   @override
@@ -118,6 +120,50 @@ void main() {
       });
 
       await expectLater(request.latestRelease(), throwsA(isA<DioException>()));
+    });
+  });
+
+  group('checkForUpdate', () {
+    Request requestAnsweringTag(String tag) {
+      return Request()
+        ..dio.httpClientAdapter = _HostAdapter({
+          'api.github.com': () => ResponseBody.fromString(
+            '{"tag_name":"$tag","body":"notes"}',
+            200,
+            headers: {
+              Headers.contentTypeHeader: [Headers.jsonContentType],
+            },
+          ),
+        });
+    }
+
+    setUp(() {
+      globalState.packageInfo = PackageInfo(
+        appName: 'Vessel',
+        packageName: 'test',
+        version: '1.4.5',
+        buildNumber: '2066',
+      );
+    });
+
+    test('returns the release when a newer version exists', () async {
+      final release = await requestAnsweringTag('v1.4.6').checkForUpdate();
+
+      expect(release?['tag_name'], 'v1.4.6');
+    });
+
+    test('returns null when already on the latest version', () async {
+      expect(await requestAnsweringTag('v1.4.5').checkForUpdate(), isNull);
+    });
+
+    test('throws when GitHub cannot be reached at all', () async {
+      final offline = Request()
+        ..dio.httpClientAdapter = _HostAdapter({
+          'api.github.com': () => ResponseBody.fromString('{}', 503),
+          'github.com': () => ResponseBody.fromString('', 503),
+        });
+
+      await expectLater(offline.checkForUpdate(), throwsA(isA<DioException>()));
     });
   });
 

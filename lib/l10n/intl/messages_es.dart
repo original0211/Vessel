@@ -537,6 +537,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "checkUpdateError": MessageLookupByLibrary.simpleMessage(
       "La app ya está actualizada",
     ),
+    "checkUpdateFailedTip": MessageLookupByLibrary.simpleMessage(
+      "No se pudo contactar con GitHub para buscar actualizaciones. Revisa tu conexión e inténtalo de nuevo.",
+    ),
     "cipher": MessageLookupByLibrary.simpleMessage("Cifrado"),
     "clearData": MessageLookupByLibrary.simpleMessage("Borrar datos"),
     "clearDataAndExitTip": MessageLookupByLibrary.simpleMessage(

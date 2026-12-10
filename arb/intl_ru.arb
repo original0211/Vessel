@@ -116,6 +116,7 @@
   "checkUpdate": "Проверить обновления",
   "discoverNewVersion": "Доступна новая версия",
   "checkUpdateError": "У вас уже последняя версия",
+  "checkUpdateFailedTip": "Не удалось связаться с GitHub для проверки обновлений. Проверьте соединение и повторите попытку.",
   "goDownload": "Скачать",
   "unknown": "Неизвестно",
   "country": "Регион",

@@ -446,6 +446,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "checkUpdate": MessageLookupByLibrary.simpleMessage("업데이트 확인"),
     "checkUpdateError": MessageLookupByLibrary.simpleMessage("이미 최신 버전입니다"),
+    "checkUpdateFailedTip": MessageLookupByLibrary.simpleMessage(
+      "GitHub에 연결할 수 없어 업데이트를 확인하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+    ),
     "cipher": MessageLookupByLibrary.simpleMessage("암호화 방식"),
     "clearData": MessageLookupByLibrary.simpleMessage("데이터 지우기"),
     "clearDataAndExitTip": MessageLookupByLibrary.simpleMessage(
