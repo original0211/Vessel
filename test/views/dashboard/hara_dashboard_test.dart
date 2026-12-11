@@ -152,7 +152,9 @@ void main() {
     for (final key in ['Delay', 'Exit', 'Core', 'Total traffic']) {
       expect(find.text(key), findsOneWidget, reason: key);
     }
-    expect(find.text('—'), findsNWidgets(4));
+    // The kernel row names the persisted selection while idle.
+    expect(find.text('mihomo'), findsOneWidget);
+    expect(find.text('—'), findsNWidgets(3));
     for (final mode in ['Rule', 'Global', 'Direct']) {
       expect(find.text(mode), findsOneWidget, reason: mode);
     }
