@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.3 (2026-12-11)
+
+**Bug Fixes**
+
+- **core** Disconnecting sing-box on Android now actually stops it instead of falling back to connected (f02ab5f)
+
 ## v1.5.2 (2026-12-11)
 
 **Bug Fixes**
