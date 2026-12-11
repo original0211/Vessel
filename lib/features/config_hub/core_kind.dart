@@ -17,6 +17,26 @@ enum CoreKind {
   }
 }
 
+/// What one connect/disconnect toggle does, given the persisted core
+/// selection and the core actually running. The selection is a
+/// preference: disconnecting never rewrites it, and connecting from
+/// idle starts the selected core.
+enum CoreToggleAction { startMihomo, stopMihomo, startSingBox, stopSingBox }
+
+CoreToggleAction coreToggleAction({
+  required CoreKind selected,
+  required CoreKind? running,
+}) {
+  return switch (running) {
+    CoreKind.singbox => CoreToggleAction.stopSingBox,
+    CoreKind.mihomo => CoreToggleAction.stopMihomo,
+    null =>
+      selected == CoreKind.singbox
+          ? CoreToggleAction.startSingBox
+          : CoreToggleAction.startMihomo,
+  };
+}
+
 final coreKindsProvider =
     AsyncNotifierProvider<CoreKindsNotifier, Map<int, CoreKind>>(
       CoreKindsNotifier.new,

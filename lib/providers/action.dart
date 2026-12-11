@@ -12,6 +12,7 @@ import 'package:kfusion/core/core.dart';
 import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/database/database.dart';
 import 'package:kfusion/enum/enum.dart';
+import 'package:kfusion/features/config_hub/core_kind.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/features/config_hub/singbox_speedtest.dart';
 import 'package:kfusion/features/proxies/speed_test.dart';

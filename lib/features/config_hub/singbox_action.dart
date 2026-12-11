@@ -252,6 +252,11 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         ? CoreKind.mihomo
         : null;
     if (runningCore == target) {
+      await ref.read(activeCoreKindProvider.notifier).set(target);
+      final profileId = ref.read(currentProfileProvider)?.id;
+      if (profileId != null) {
+        await ref.read(coreKindsProvider.notifier).setKind(profileId, target);
+      }
       state = AsyncData(
         target == CoreKind.singbox
             ? SingBoxStatus(
@@ -1081,7 +1086,8 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           : LogLevel.warning,
     );
     if (result.outcome == SingBoxStopOutcome.stopped) {
-      await ref.read(activeCoreKindProvider.notifier).set(CoreKind.mihomo);
+      // Disconnecting stops the runtime only; the persisted core
+      // selection stays sing-box so the next connect starts it again.
       state = const AsyncData(SingBoxStatus(state: SingBoxState.idle));
       return result.outcome;
     }
@@ -1173,7 +1179,6 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         port: _appliedMixedPort,
       ),
     );
-    await ref.read(activeCoreKindProvider.notifier).set(CoreKind.mihomo);
     state = AsyncData(
       SingBoxStatus(
         state: SingBoxState.error,

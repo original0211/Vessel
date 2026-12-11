@@ -303,14 +303,16 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     required bool isStart,
     required bool singBoxRunning,
     required bool singBoxStopping,
+    required bool singBoxStarting,
     required bool suspended,
     required ProbeEntry<IpInfo> entry,
   }) {
     if (!hasProfile) return _Phase.noProfile;
     if (singBoxStopping) return _Phase.disconnecting;
+    if (singBoxRunning && !isStart) return _Phase.connected;
+    if (singBoxStarting) return _Phase.connecting;
     if (_pending == true && !isStart) return _Phase.connecting;
     if (_pending == false && isStart) return _Phase.disconnecting;
-    if (singBoxRunning && !isStart) return _Phase.connected;
     if (!isStart) return _Phase.disconnected;
     if (suspended) return _Phase.suspended;
     if (shownPhase(entry) == ProbePhase.failed && entry.value == null) {
@@ -352,6 +354,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     final singBoxState = ref.watch(singBoxActionProvider).value?.state;
     final singBoxRunning = singBoxState == SingBoxState.running;
     final singBoxStopping = singBoxState == SingBoxState.stopping;
+    final singBoxStarting = singBoxState == SingBoxState.starting;
     final runningCore = singBoxRunning || singBoxStopping
         ? CoreKind.singbox
         : (isStart ? CoreKind.mihomo : null);
@@ -362,6 +365,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
       isStart: isStart,
       singBoxRunning: singBoxRunning,
       singBoxStopping: singBoxStopping,
+      singBoxStarting: singBoxStarting,
       suspended: suspended,
       entry: entry,
     );
@@ -1019,7 +1023,20 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
             exitParts.join(' · '),
           );
     final sheetIp = showValues ? ipInfo?.ip : null;
-    final kernelRow = valueOf(showValues, _coreName(runningCore ?? activeKind));
+    // Idle reads the persisted selection; running reads the bearing
+    // core, naming the selection when the two differ.
+    final kernelRow = runningCore != null && runningCore != activeKind
+        ? (
+            '${_coreName(runningCore)} · '
+                '${appLocalizations.coreNotRunning(_coreName(activeKind))}',
+            palette.ink,
+            null as String?,
+          )
+        : (
+            _coreName(runningCore ?? activeKind),
+            showValues ? palette.ink : palette.dim,
+            null as String?,
+          );
     // The counters are mihomo-fed; under sing-box they would misreport
     // zero, so the row names the gap instead of a bare dash.
     final totalShow = (total.up + total.down).traffic;

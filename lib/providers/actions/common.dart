@@ -9,6 +9,28 @@ class CommonAction extends _$CommonAction {
   void build() {}
 
   void toggleRunning() {
+    final singBoxState = ref.read(singBoxActionProvider).value?.state;
+    final action = coreToggleAction(
+      selected: ref.read(activeCoreKindProvider).value ?? CoreKind.mihomo,
+      running:
+          singBoxState == SingBoxState.running ||
+              singBoxState == SingBoxState.stopping
+          ? CoreKind.singbox
+          : ref.read(isStartProvider)
+          ? CoreKind.mihomo
+          : null,
+    );
+    switch (action) {
+      case CoreToggleAction.stopSingBox:
+        unawaited(ref.read(singBoxActionProvider.notifier).stop());
+        return;
+      case CoreToggleAction.startSingBox:
+        unawaited(ref.read(singBoxActionProvider.notifier).start());
+        return;
+      case CoreToggleAction.startMihomo:
+      case CoreToggleAction.stopMihomo:
+        break;
+    }
     final running = !ref.read(isStartProvider);
     unawaited(
       globalState.safeRun(

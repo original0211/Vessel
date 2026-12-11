@@ -1,3 +1,4 @@
+import 'package:kfusion/common/preferences.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/models/models.dart';
@@ -68,11 +69,17 @@ class _RecordingSetupAction extends SetupAction {
 
 class _RunningSingBoxAction extends SingBoxAction {
   static var stopCalls = 0;
+  static var startCalls = 0;
   static var builtState = SingBoxState.running;
   static var stopOutcome = SingBoxStopOutcome.stopped;
 
   @override
   Future<SingBoxStatus> build() async => SingBoxStatus(state: builtState);
+
+  @override
+  Future<void> start() async {
+    startCalls++;
+  }
 
   @override
   Future<SingBoxStopOutcome> stop() async {
@@ -209,6 +216,7 @@ void main() {
     tester,
   ) async {
     _RunningSingBoxAction.stopCalls = 0;
+    await Preferences().setActiveCoreKind('singbox');
     final container = await _pump(tester, _app(singBoxRunning: true));
 
     expect(find.text('Connected'), findsWidgets);
@@ -223,6 +231,25 @@ void main() {
     await tester.tap(find.byType(DiscRingMotif).first);
     await tester.pump();
     expect(_RunningSingBoxAction.stopCalls, 1);
+    final action =
+        container.read(setupActionProvider.notifier) as _RecordingSetupAction;
+    expect(action.requests, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('idle with sing-box selected starts sing-box from the ring', (
+    tester,
+  ) async {
+    _RunningSingBoxAction.startCalls = 0;
+    _RunningSingBoxAction.builtState = SingBoxState.idle;
+    addTearDown(() => _RunningSingBoxAction.builtState = SingBoxState.running);
+    await Preferences().setActiveCoreKind('singbox');
+    final container = await _pump(tester, _app(singBoxRunning: true));
+
+    expect(find.text('sing-box'), findsOneWidget);
+    await tester.tap(find.byType(DiscRingMotif).first);
+    await tester.pump();
+    expect(_RunningSingBoxAction.startCalls, 1);
     final action =
         container.read(setupActionProvider.notifier) as _RecordingSetupAction;
     expect(action.requests, isEmpty);
