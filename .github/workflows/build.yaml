@@ -136,6 +136,23 @@ jobs:
             plugins/rust_api/rust
           cache-directories: .dart_tool/hooks_runner
 
+      # The windows-2022 image intermittently lacks unzip, which
+      # flutter-action's setup.sh shells out to; provide it if missing.
+      - name: Ensure unzip (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          if (Get-Command unzip -ErrorAction SilentlyContinue) { exit 0 }
+          $gitUsrBin = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          if (Test-Path (Join-Path $gitUsrBin 'unzip.exe')) {
+            Add-Content $env:GITHUB_PATH $gitUsrBin
+            exit 0
+          }
+          choco install unzip -y --no-progress
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            throw 'unzip still unavailable after install'
+          }
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -372,6 +389,23 @@ jobs:
       - name: Enable git long paths (Windows)
         if: startsWith(matrix.os, 'windows')
         run: git config --global core.longpaths true
+
+      # The windows-2022 image intermittently lacks unzip, which
+      # flutter-action's setup.sh shells out to; provide it if missing.
+      - name: Ensure unzip (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          if (Get-Command unzip -ErrorAction SilentlyContinue) { exit 0 }
+          $gitUsrBin = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          if (Test-Path (Join-Path $gitUsrBin 'unzip.exe')) {
+            Add-Content $env:GITHUB_PATH $gitUsrBin
+            exit 0
+          }
+          choco install unzip -y --no-progress
+          if (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            throw 'unzip still unavailable after install'
+          }
 
       # Stable publishes no Windows or Linux arm64 archive; master makes the action
       # clone the SDK at the pinned tag and let it fetch the host's own Dart SDK.
