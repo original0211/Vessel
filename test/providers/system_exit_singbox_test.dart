@@ -25,8 +25,9 @@ class _RecordingSingBoxAction extends SingBoxAction {
   SingBoxClashApi? get api => null;
 
   @override
-  Future<void> stop() async {
+  Future<SingBoxStopOutcome> stop() async {
     stopCalls++;
+    return SingBoxStopOutcome.stopped;
   }
 }
 
