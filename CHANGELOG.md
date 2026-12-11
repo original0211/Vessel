@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.1 (2026-12-11)
+
+**Bug Fixes**
+
+- **core** Core switching now waits for the previous core to release the mixed port before starting the next one, and reports a coded failure instead of falling back silently (29abad4)
+
 ## v1.5.0 (2026-12-11)
 
 Internal improvements only.
