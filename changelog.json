@@ -2,6 +2,29 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.5.2",
+      "tag": "v1.5.2",
+      "date": "2026-12-11",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "38e178a",
+              "scope": "core",
+              "text": "Switching nodes under sing-box now moves the selection at once, and the dashboard shows the real exit node instead of DIRECT"
+            },
+            {
+              "id": "dda20a3",
+              "scope": "core",
+              "text": "Disconnecting sing-box now shows a disconnecting state immediately, and only reads disconnected once the stop is confirmed"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.5.1",
       "tag": "v1.5.1",
       "date": "2026-12-11",

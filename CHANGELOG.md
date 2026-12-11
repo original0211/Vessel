@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.2 (2026-12-11)
+
+**Bug Fixes**
+
+- **core** Switching nodes under sing-box now moves the selection at once, and the dashboard shows the real exit node instead of DIRECT (38e178a)
+- **core** Disconnecting sing-box now shows a disconnecting state immediately, and only reads disconnected once the stop is confirmed (dda20a3)
+
 ## v1.5.1 (2026-12-11)
 
 **Bug Fixes**
