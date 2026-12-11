@@ -212,8 +212,8 @@ void main() {
   });
 
   test('the default boundary keeps the closed 0.x line frozen', () {
-    git(['tag', 'v1.5.0']);
-    git(['tag', 'v0.2.48', 'v1.5.0']);
+    git(['tag', 'v1.5.1']);
+    git(['tag', 'v0.2.48', 'v1.5.1']);
 
     final versions = ChangelogBuilder(
       Git(workingDirectory: repo.path),
@@ -233,6 +233,7 @@ void main() {
     expect(isFrozenTag('v1.4.4'), isTrue);
     expect(isFrozenTag('v1.4.5'), isTrue);
     expect(isFrozenTag('v1.5.0'), isTrue);
+    expect(isFrozenTag('v1.5.1'), isTrue);
   });
 
   test('recorded history survives a rewrite it cannot re-derive', () {
