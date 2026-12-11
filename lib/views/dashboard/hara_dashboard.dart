@@ -157,8 +157,15 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     ref.read(commonActionProvider.notifier).toggleRunning();
   }
 
-  void _toggleSingBox() {
-    ref.read(singBoxActionProvider.notifier).stop();
+  Future<void> _toggleSingBox() async {
+    final outcome = await ref.read(singBoxActionProvider.notifier).stop();
+    if (!mounted || outcome == SingBoxStopOutcome.stopped) {
+      return;
+    }
+    await dialogs.showMessage(
+      message: TextSpan(text: context.appLocalizations.singBoxStopUnconfirmed),
+      cancelable: false,
+    );
   }
 
   Future<void> _testAll() async {

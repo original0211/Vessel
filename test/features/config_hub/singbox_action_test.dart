@@ -8,6 +8,7 @@ import 'package:kfusion/core/singbox/singbox_runner.dart';
 import 'package:kfusion/enum/enum.dart';
 import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/features/config_hub/singbox_render.dart';
+import 'package:kfusion/plugins/singbox.dart';
 
 void main() {
   Future<void> noPause(Duration duration) async {}
@@ -38,48 +39,80 @@ void main() {
   });
 
   group('runSingBoxStop', () {
+    const stoppedReport = SingBoxStopReport(
+      stopped: true,
+      ledger: 'state=STOPPED pid=4242',
+    );
+
     test('shows stopping before a delayed stop confirms', () async {
       final phases = <String>[];
       final pending = runSingBoxStop(
         mechanics: () async {
           await Future<void>.delayed(const Duration(milliseconds: 20));
-          return true;
+          return stoppedReport;
         },
         timeout: const Duration(seconds: 1),
         onStopping: () => phases.add('stopping'),
       );
       expect(phases, ['stopping']);
-      expect(await pending, SingBoxStopOutcome.stopped);
+      final result = await pending;
+      expect(result.outcome, SingBoxStopOutcome.stopped);
+      expect(result.reason, SingBoxStopReason.confirmed);
+      expect(
+        singBoxStopLogLine(result),
+        'sing-box stop confirmed ledger=state=STOPPED pid=4242',
+      );
     });
 
     test('a false answer reads unconfirmed, never stopped', () async {
-      final outcome = await runSingBoxStop(
-        mechanics: () async => false,
+      final result = await runSingBoxStop(
+        mechanics: () async => const SingBoxStopReport(
+          stopped: false,
+          ledger: 'state=RUNNING pid=4242',
+        ),
         timeout: const Duration(seconds: 1),
         onStopping: () {},
       );
-      expect(outcome, SingBoxStopOutcome.unconfirmed);
+      expect(result.outcome, SingBoxStopOutcome.unconfirmed);
+      expect(result.reason, SingBoxStopReason.refused);
+      expect(
+        singBoxStopLogLine(result),
+        'sing-box stop unconfirmed: reason=refused '
+        'ledger=state=RUNNING pid=4242; still shown running',
+      );
     });
 
     test('a stop that outlives the timeout reads unconfirmed', () async {
       final phases = <String>[];
-      final outcome = await runSingBoxStop(
-        mechanics: () =>
-            Future<bool>.delayed(const Duration(milliseconds: 200), () => true),
+      final result = await runSingBoxStop(
+        mechanics: () => Future<SingBoxStopReport>.delayed(
+          const Duration(milliseconds: 200),
+          () => stoppedReport,
+        ),
         timeout: const Duration(milliseconds: 20),
         onStopping: () => phases.add('stopping'),
       );
       expect(phases, ['stopping']);
-      expect(outcome, SingBoxStopOutcome.unconfirmed);
+      expect(result.outcome, SingBoxStopOutcome.unconfirmed);
+      expect(result.reason, SingBoxStopReason.timeout);
+      expect(
+        singBoxStopLogLine(result),
+        'sing-box stop unconfirmed: reason=timeout; still shown running',
+      );
     });
 
     test('a throwing channel reads unconfirmed', () async {
-      final outcome = await runSingBoxStop(
+      final result = await runSingBoxStop(
         mechanics: () async => throw StateError('channel gone'),
         timeout: const Duration(seconds: 1),
         onStopping: () {},
       );
-      expect(outcome, SingBoxStopOutcome.unconfirmed);
+      expect(result.outcome, SingBoxStopOutcome.unconfirmed);
+      expect(result.reason, SingBoxStopReason.error);
+      expect(
+        singBoxStopLogLine(result),
+        'sing-box stop unconfirmed: reason=error; still shown running',
+      );
     });
   });
 

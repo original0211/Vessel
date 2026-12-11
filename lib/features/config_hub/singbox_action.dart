@@ -24,23 +24,65 @@ enum SingBoxState { idle, starting, running, stopping, error }
 /// still running with a retry offered.
 enum SingBoxStopOutcome { stopped, unconfirmed }
 
+/// Why a stop settled the way it did; the three unconfirmed causes stay
+/// distinct in the log instead of merging into one line.
+enum SingBoxStopReason { confirmed, refused, timeout, error }
+
+class SingBoxStopResult {
+  const SingBoxStopResult(this.outcome, this.reason, this.ledger);
+
+  final SingBoxStopOutcome outcome;
+  final SingBoxStopReason reason;
+
+  /// Ledger snapshot from the native report; empty off Android.
+  final String ledger;
+}
+
+/// One [APP] line per stop attempt, naming the cause and the ledger
+/// snapshot the native side was left with.
+String singBoxStopLogLine(SingBoxStopResult result) {
+  final ledger = result.ledger.isEmpty ? '' : ' ledger=${result.ledger}';
+  return result.outcome == SingBoxStopOutcome.stopped
+      ? 'sing-box stop confirmed$ledger'
+      : 'sing-box stop unconfirmed: reason=${result.reason.name}$ledger; '
+            'still shown running';
+}
+
 /// Runs one stop: [onStopping] fires synchronously so the UI shows
 /// disconnecting before any await, then [mechanics] must confirm the
 /// stop within [timeout]. A false answer, a throw and a timeout all
 /// read unconfirmed — never as stopped.
-Future<SingBoxStopOutcome> runSingBoxStop({
-  required Future<bool> Function() mechanics,
+Future<SingBoxStopResult> runSingBoxStop({
+  required Future<SingBoxStopReport> Function() mechanics,
   required Duration timeout,
   required void Function() onStopping,
 }) async {
   onStopping();
   try {
-    final stopped = await mechanics().timeout(timeout);
-    return stopped
-        ? SingBoxStopOutcome.stopped
-        : SingBoxStopOutcome.unconfirmed;
+    final report = await mechanics().timeout(timeout);
+    return report.stopped
+        ? SingBoxStopResult(
+            SingBoxStopOutcome.stopped,
+            SingBoxStopReason.confirmed,
+            report.ledger,
+          )
+        : SingBoxStopResult(
+            SingBoxStopOutcome.unconfirmed,
+            SingBoxStopReason.refused,
+            report.ledger,
+          );
+  } on TimeoutException {
+    return const SingBoxStopResult(
+      SingBoxStopOutcome.unconfirmed,
+      SingBoxStopReason.timeout,
+      '',
+    );
   } catch (_) {
-    return SingBoxStopOutcome.unconfirmed;
+    return const SingBoxStopResult(
+      SingBoxStopOutcome.unconfirmed,
+      SingBoxStopReason.error,
+      '',
+    );
   }
 }
 
@@ -958,18 +1000,24 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
 
   /// Stops the sing-box runtime without touching status or the active
   /// kind; both stop attempts run even when the first one fails.
-  Future<bool> _stopSingBoxMechanics() async {
+  Future<bool> _stopSingBoxMechanics() async =>
+      (await _stopSingBoxReport()).stopped;
+
+  Future<SingBoxStopReport> _stopSingBoxReport() async {
     var stopped = true;
     if (system.isAndroid) {
-      try {
-        stopped = await singBoxService?.stop() ?? false;
-      } catch (_) {
-        stopped = false;
+      final service = singBoxService;
+      if (service == null) {
+        return const SingBoxStopReport(
+          stopped: false,
+          ledger: 'state=none pid=-1',
+        );
       }
-      if (stopped) {
+      final report = await service.stop();
+      if (report.stopped) {
         _api = null;
       }
-      return stopped;
+      return report;
     }
     try {
       await systemProxyQueue?.apply(
@@ -992,28 +1040,28 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       _runner = null;
       _api = null;
     }
-    return stopped;
+    return SingBoxStopReport(stopped: stopped, ledger: '');
   }
 
   // Above the plugin's 5s stop poll and the runner's 5s kill wait.
   static const _stopConfirmTimeout = Duration(seconds: 10);
 
-  Future<void>? _stopInFlight;
+  Future<SingBoxStopOutcome>? _stopInFlight;
 
   /// Stops sing-box, showing disconnecting from the first frame. Repeat
   /// calls join the in-flight stop instead of reissuing it. Only a
   /// confirmed stop reads idle; an unconfirmed one stays running with
   /// the retry named, so the display never claims a disconnect the
   /// runtime did not confirm.
-  Future<void> stop() {
+  Future<SingBoxStopOutcome> stop() {
     return _stopInFlight ??= _stopOnce().whenComplete(
       () => _stopInFlight = null,
     );
   }
 
-  Future<void> _stopOnce() async {
-    final outcome = await runSingBoxStop(
-      mechanics: _stopSingBoxMechanics,
+  Future<SingBoxStopOutcome> _stopOnce() async {
+    final result = await runSingBoxStop(
+      mechanics: _stopSingBoxReport,
       timeout: _stopConfirmTimeout,
       onStopping: () {
         state = AsyncData(
@@ -1024,21 +1072,26 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         );
       },
     );
-    if (outcome == SingBoxStopOutcome.stopped) {
+    commonPrint.log(
+      '${singBoxStopLogLine(result)} '
+      'mihomoRunning=${ref.read(isStartProvider)} '
+      'activeCore=${ref.read(activeCoreKindProvider).value?.name}',
+      logLevel: result.outcome == SingBoxStopOutcome.stopped
+          ? LogLevel.info
+          : LogLevel.warning,
+    );
+    if (result.outcome == SingBoxStopOutcome.stopped) {
       await ref.read(activeCoreKindProvider.notifier).set(CoreKind.mihomo);
       state = const AsyncData(SingBoxStatus(state: SingBoxState.idle));
-      return;
+      return result.outcome;
     }
-    commonPrint.log(
-      'sing-box stop unconfirmed; still shown running',
-      logLevel: LogLevel.warning,
-    );
     state = const AsyncData(
       SingBoxStatus(
         state: SingBoxState.running,
         message: SingBoxMessage(SingBoxMsg.stopUnconfirmed),
       ),
     );
+    return result.outcome;
   }
 
   var _startupReclaimDone = false;

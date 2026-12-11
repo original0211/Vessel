@@ -51,14 +51,18 @@ void main() {
     });
   });
 
-  test('stop and isRunning map native booleans', () async {
+  test('stop maps the native ledger report', () async {
     final methods = <String>[];
     messenger.setMockMethodCallHandler(channel, (call) async {
       methods.add(call.method);
-      return true;
+      return call.method == 'stop'
+          ? {'stopped': true, 'ledger': 'state=STOPPED pid=4242'}
+          : true;
     });
     final service = SingBoxService(channel: channel);
-    expect(await service.stop(), isTrue);
+    final report = await service.stop();
+    expect(report.stopped, isTrue);
+    expect(report.ledger, 'state=STOPPED pid=4242');
     expect(await service.isRunning(), isTrue);
     expect(methods, ['stop', 'isRunning']);
   });
@@ -67,7 +71,9 @@ void main() {
     messenger.setMockMethodCallHandler(channel, (call) async => null);
     final service = SingBoxService(channel: channel);
     expect(await service.start('/tmp/config.json'), '');
-    expect(await service.stop(), isFalse);
+    final report = await service.stop();
+    expect(report.stopped, isFalse);
+    expect(report.ledger, 'state=none pid=-1');
     expect(await service.isRunning(), isFalse);
   });
 }

@@ -296,14 +296,31 @@ class SingBoxPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAw
     private fun stop(result: MethodChannel.Result) {
         val context = GlobalState.application
         SingBoxVpnService.clearSavedConfigPath(context)
-        context.stopService(Intent(context, SingBoxVpnService::class.java))
+        SingBoxStopGate.dispatch(
+            sendStopAction = {
+                context.startService(
+                    Intent(context, SingBoxVpnService::class.java)
+                        .setAction(SingBoxVpnService.ACTION_STOP),
+                )
+            },
+            stopService = {
+                context.stopService(Intent(context, SingBoxVpnService::class.java))
+            },
+        )
         thread(name = "singbox-stop-wait") {
             val deadline = System.currentTimeMillis() + STOP_TIMEOUT_MS
-            while (System.currentTimeMillis() < deadline) {
-                if (!SingBoxStatus.isRunning(context)) break
+            var snapshot = SingBoxStatus.read(context)
+            while (!SingBoxStopGate.confirmed(snapshot) &&
+                System.currentTimeMillis() < deadline
+            ) {
                 Thread.sleep(POLL_INTERVAL_MS)
+                snapshot = SingBoxStatus.read(context)
             }
-            mainHandler.post { result.success(!SingBoxStatus.isRunning(context)) }
+            val stopped = SingBoxStopGate.confirmed(snapshot)
+            val detail = SingBoxStopGate.ledgerDetail(snapshot)
+            mainHandler.post {
+                result.success(mapOf("stopped" to stopped, "ledger" to detail))
+            }
         }
     }
 

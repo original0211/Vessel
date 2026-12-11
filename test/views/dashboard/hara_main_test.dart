@@ -69,13 +69,15 @@ class _RecordingSetupAction extends SetupAction {
 class _RunningSingBoxAction extends SingBoxAction {
   static var stopCalls = 0;
   static var builtState = SingBoxState.running;
+  static var stopOutcome = SingBoxStopOutcome.stopped;
 
   @override
   Future<SingBoxStatus> build() async => SingBoxStatus(state: builtState);
 
   @override
-  Future<void> stop() async {
+  Future<SingBoxStopOutcome> stop() async {
     stopCalls++;
+    return stopOutcome;
   }
 }
 
@@ -224,6 +226,24 @@ void main() {
     final action =
         container.read(setupActionProvider.notifier) as _RecordingSetupAction;
     expect(action.requests, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an unconfirmed sing-box stop is named on the dashboard', (
+    tester,
+  ) async {
+    _RunningSingBoxAction.stopCalls = 0;
+    _RunningSingBoxAction.stopOutcome = SingBoxStopOutcome.unconfirmed;
+    addTearDown(
+      () => _RunningSingBoxAction.stopOutcome = SingBoxStopOutcome.stopped,
+    );
+    await _pump(tester, _app(singBoxRunning: true));
+
+    await tester.tap(find.byType(DiscRingMotif).first);
+    await tester.pumpAndSettle();
+
+    expect(_RunningSingBoxAction.stopCalls, 1);
+    expect(find.textContaining('did not confirm the stop'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
