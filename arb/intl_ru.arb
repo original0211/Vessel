@@ -738,6 +738,8 @@
   "done": "Готово",
   "singBoxBinaryMissing": "Бинарный файл sing-box не найден",
   "unavailableUnderSingBox": "Недоступно в sing-box",
+  "singBoxPanelUnavailable": "Панель недоступна в sing-box",
+  "changeModeFailedTip": "Не удалось сменить режим; прежний режим по-прежнему активен. Убедитесь, что ядро запущено, и повторите попытку.",
   "singBoxDownloadHint": "sing-box не входит в комплект. Скачайте закреплённую официальную сборку (около 33 МБ) в папку данных приложения — она сохранится при обновлениях. Можно также разместить sing-box.exe вручную, см. tools/singbox/README.md.",
   "singBoxDownload": "Скачать sing-box",
   "singBoxDownloadRetry": "Повторить загрузку",

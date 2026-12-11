@@ -1360,6 +1360,32 @@ final singBoxPanelGroupsProvider =
       return parseSingBoxPanelGroups(await api.getProxies());
     });
 
+/// Picks applied to the panel a moment ago, ahead of the refetched
+/// table: the tap must move the selection at once, and a failed panel
+/// fetch must not freeze it on the stale table. Cleared whenever the
+/// core state moves, so a pick never outlives the run it was made in.
+final singBoxPanelPickOverridesProvider =
+    NotifierProvider<SingBoxPanelPickOverrides, Map<String, String>>(
+      SingBoxPanelPickOverrides.new,
+    );
+
+class SingBoxPanelPickOverrides extends Notifier<Map<String, String>> {
+  @override
+  Map<String, String> build() {
+    ref.watch(singBoxActionProvider.select((state) => state.value?.state));
+    return const {};
+  }
+
+  void apply(String groupName, String proxyName) {
+    state = {...state, groupName: proxyName};
+  }
+
+  void clear(String groupName) {
+    if (!state.containsKey(groupName)) return;
+    state = {...state}..remove(groupName);
+  }
+}
+
 Map<String, SingBoxPanelGroup> parseSingBoxPanelGroups(
   Map<String, Object?> data,
 ) {

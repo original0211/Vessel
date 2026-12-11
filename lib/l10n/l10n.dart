@@ -6094,6 +6094,26 @@ class AppLocalizations {
     );
   }
 
+  /// `Panel unavailable under sing-box`
+  String get singBoxPanelUnavailable {
+    return Intl.message(
+      'Panel unavailable under sing-box',
+      name: 'singBoxPanelUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to switch mode; the previous mode is still in effect. Please make sure the core is running, then try again.`
+  String get changeModeFailedTip {
+    return Intl.message(
+      'Failed to switch mode; the previous mode is still in effect. Please make sure the core is running, then try again.',
+      name: 'changeModeFailedTip',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Vessel does not bundle sing-box. Download the pinned official build (about 33 MB) into the app data folder — it survives app updates. Placing sing-box.exe manually also works, see tools/singbox/README.md.`
   String get singBoxDownloadHint {
     return Intl.message(

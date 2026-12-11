@@ -61,6 +61,9 @@ class HaraProxyGroupSection extends ConsumerWidget {
         ref.watch(singBoxActionProvider).value?.state == SingBoxState.running &&
         ref.read(singBoxActionProvider.notifier).api != null;
     final table = bearing ? panelAsync.value : null;
+    // A failed fetch is named in the header, never a silent legacy
+    // presentation that reads as if the panel agreed with it.
+    final panelFailed = bearing && panelAsync.hasError;
     final panel = table ?? const <String, SingBoxPanelGroup>{};
     final panelGroup = panel[group.name];
     final absent = table != null && panelGroup == null;
@@ -107,6 +110,7 @@ class HaraProxyGroupSection extends ConsumerWidget {
                 palette,
                 nativeAuto: nativeAuto,
                 absent: absent,
+                panelFailed: panelFailed,
                 indicator: indicator,
                 indicatorNow: indicatorNow,
                 autoChild: autoChild,
@@ -155,6 +159,7 @@ class HaraProxyGroupSection extends ConsumerWidget {
     HaraPalette palette, {
     required bool nativeAuto,
     required bool absent,
+    required bool panelFailed,
     required bool indicator,
     required String indicatorNow,
     required String? autoChild,
@@ -175,11 +180,24 @@ class HaraProxyGroupSection extends ConsumerWidget {
         palette,
         nativeAuto: nativeAuto,
         absent: absent,
+        panelFailed: panelFailed,
         indicator: indicator,
         indicatorNow: indicatorNow,
         autoChild: autoChild,
         childNow: childNow,
       );
+    } else if (panelFailed) {
+      middle = [
+        const SizedBox(width: HaraSpace.dotNameGap),
+        Flexible(
+          child: Text(
+            context.appLocalizations.singBoxPanelUnavailable,
+            style: HaraText.inUse(context, palette.dim),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ];
     } else if (nativeAuto) {
       middle = [
         const SizedBox(width: HaraSpace.dotNameGap),
@@ -247,11 +265,25 @@ class HaraProxyGroupSection extends ConsumerWidget {
     HaraPalette palette, {
     required bool nativeAuto,
     required bool absent,
+    required bool panelFailed,
     required bool indicator,
     required String indicatorNow,
     required String? autoChild,
     required String childNow,
   }) {
+    if (panelFailed) {
+      return [
+        const SizedBox(width: HaraSpace.dotNameGap),
+        Flexible(
+          child: Text(
+            context.appLocalizations.singBoxPanelUnavailable,
+            style: HaraText.inUse(context, palette.dim),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ];
+    }
     if (absent) {
       return [
         const SizedBox(width: HaraSpace.dotNameGap),

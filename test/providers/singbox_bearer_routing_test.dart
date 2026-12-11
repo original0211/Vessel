@@ -61,9 +61,10 @@ typedef _RecordedRequest = ({
 });
 
 class _Panel {
-  _Panel({this.proxyStatus = 204});
+  _Panel({this.proxyStatus = 204, this.configStatus = 204});
 
   final int proxyStatus;
+  final int configStatus;
   final List<_RecordedRequest> requests = [];
   late final HttpServer server;
 
@@ -84,6 +85,12 @@ class _Panel {
           request.response.write(
             json.encode({'message': 'Selector update error: not found'}),
           );
+        }
+      } else if (request.method == 'PATCH') {
+        request.response.statusCode = configStatus;
+        if (configStatus != 204) {
+          request.response.headers.contentType = ContentType.json;
+          request.response.write(json.encode({'message': 'mode rejected'}));
         }
       } else if (request.uri.path.endsWith('/delay')) {
         request.response.headers.contentType = ContentType.json;

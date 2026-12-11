@@ -335,6 +335,7 @@ class SetupAction extends _$SetupAction {
   }
 
   void changeMode(Mode mode) {
+    final previousMode = ref.read(patchClashConfigProvider).mode;
     ref
         .read(patchClashConfigProvider.notifier)
         .update((state) => state.copyWith(mode: mode));
@@ -352,6 +353,14 @@ class SetupAction extends _$SetupAction {
           commonPrint.log(
             'sing-box mode switch to ${mode.name} failed: $error',
             logLevel: LogLevel.error,
+          );
+          // The panel never took the mode; showing it would lie.
+          ref
+              .read(patchClashConfigProvider.notifier)
+              .update((state) => state.copyWith(mode: previousMode));
+          dialogs.showNotifier(
+            currentAppLocalizations.changeModeFailedTip,
+            level: MessageLevel.error,
           );
         }
       }());

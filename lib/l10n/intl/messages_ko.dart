@@ -432,6 +432,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cameraUnavailable": MessageLookupByLibrary.simpleMessage("카메라를 사용할 수 없음"),
     "cancel": MessageLookupByLibrary.simpleMessage("취소"),
     "cancelSelectAll": MessageLookupByLibrary.simpleMessage("모두 선택 해제"),
+    "changeModeFailedTip": MessageLookupByLibrary.simpleMessage(
+      "모드 전환에 실패했습니다. 이전 모드가 유지됩니다. 코어가 실행 중인지 확인한 뒤 다시 시도하세요.",
+    ),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
       "프록시를 전환하지 못해 이전 선택을 복원했습니다. 코어가 실행 중인지 확인한 뒤 다시 시도하세요.",
     ),
@@ -1536,6 +1539,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "구성의 최상위 수준이 JSON 객체가 아니어서 sing-box 네이티브 구성으로 사용할 수 없습니다. 최상위 수준을 JSON 객체로 바꿔 다시 가져오거나 mihomo 코어로 전환하세요.",
+    ),
+    "singBoxPanelUnavailable": MessageLookupByLibrary.simpleMessage(
+      "sing-box 패널을 사용할 수 없음",
     ),
     "singBoxPortBusyLeftover": m100,
     "singBoxPortBusyNamedProgram": m101,

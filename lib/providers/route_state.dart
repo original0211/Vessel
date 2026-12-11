@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:kfusion/common/common.dart';
 import 'package:kfusion/core/method.dart';
 import 'package:kfusion/enum/enum.dart';
+import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -167,12 +168,29 @@ class RouteTracker extends _$RouteTracker {
   bool _resubscribe = false;
   Timer? _retry;
   int _failures = 0;
+  bool _singBoxRunning = false;
+  bool _isStart = false;
+  bool _suspended = false;
 
   @override
   RouteState build() {
     ref.onDispose(_cancelRetry);
-    ref.listen(isStartProvider, (_, _) => _scheduleSyncProxied());
-    ref.listen(suspendProvider, (_, _) => _scheduleSyncProxied());
+    ref.listen(isStartProvider, (_, next) {
+      _isStart = next;
+      _scheduleSyncProxied();
+    });
+    ref.listen(singBoxActionProvider, (_, next) {
+      _singBoxRunning = next.value?.state == SingBoxState.running;
+      _scheduleSyncProxied();
+    });
+    ref.listen(suspendProvider, (_, next) {
+      _suspended = next;
+      _scheduleSyncProxied();
+    });
+    _isStart = ref.read(isStartProvider);
+    _suspended = ref.read(suspendProvider);
+    _singBoxRunning =
+        ref.read(singBoxActionProvider).value?.state == SingBoxState.running;
     ref.listen(initProvider, (_, _) => _subscribe());
     ref.listen(appVisibleProvider, (_, visible) {
       if (visible) {
@@ -191,7 +209,9 @@ class RouteTracker extends _$RouteTracker {
     return RouteState(proxied: _proxied);
   }
 
-  bool get _proxied => ref.read(isStartProvider) && !ref.read(suspendProvider);
+  // Either core bearing traffic counts: under sing-box the mihomo run
+  // flag reads stopped while every packet still leaves via the proxy.
+  bool get _proxied => (_isStart || _singBoxRunning) && !_suspended;
 
   bool get _ready =>
       _watchers > 0 &&

@@ -165,6 +165,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets(
+    'sing-box subtitle reads the exit leaf, GLOBAL hides, traffic is named',
+    (tester) async {
+      await _pump(tester, _app(singBoxRunning: true));
+      await tester.pump();
+      // The probe chain would pin DIRECT; the subtitle is the leaf.
+      expect(find.text('DIRECT'), findsNothing);
+      expect(find.text('JP-03'), findsWidgets);
+      expect(find.text('GLOBAL'), findsNothing);
+      expect(find.text('Unavailable under sing-box'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('the node list head test-all entry delay-tests every group', (
     tester,
   ) async {

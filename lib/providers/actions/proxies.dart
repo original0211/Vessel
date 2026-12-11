@@ -108,6 +108,22 @@ class ProxiesAction extends _$ProxiesAction {
       groupName,
       () => _currentSelectedName(groupName),
     );
+    // Unpinning a computed group reads as an empty pick; on the panel
+    // that is the auto child, and the selection must move on the tap,
+    // not after the debounce lands the PUT.
+    if (bearingSingBoxApi(ref) != null) {
+      if (proxyName.isEmpty) {
+        final panel = ref.read(singBoxPanelGroupsProvider).value;
+        proxyName = panel == null
+            ? proxyName
+            : singBoxPanelAutoChild(panel, groupName) ?? proxyName;
+      }
+      if (proxyName.isNotEmpty) {
+        ref
+            .read(singBoxPanelPickOverridesProvider.notifier)
+            .apply(groupName, proxyName);
+      }
+    }
     ref
         .read(profilesActionProvider.notifier)
         .updateCurrentSelectedMap(groupName, proxyName);
@@ -199,10 +215,25 @@ class ProxiesAction extends _$ProxiesAction {
         _currentSelectedName(groupName);
     profilesAction.updateCurrentSelectedMap(groupName, proxyName);
     final ChangeProxyResult result;
+    var panelPick = false;
     try {
       final api = bearingSingBoxApi(ref);
       if (api != null) {
-        await api.changeProxy(groupName, proxyName);
+        panelPick = true;
+        ref
+            .read(singBoxPanelPickOverridesProvider.notifier)
+            .apply(groupName, proxyName);
+        // The panel spells the built-in leaves lowercase.
+        final panelTable = ref.exists(singBoxPanelGroupsProvider)
+            ? ref.read(singBoxPanelGroupsProvider).value
+            : null;
+        final members = panelTable?[groupName]?.all;
+        final panelName = switch (proxyName) {
+          'DIRECT' when members?.contains('direct') ?? false => 'direct',
+          'REJECT' when members?.contains('block') ?? false => 'block',
+          _ => proxyName,
+        };
+        await api.changeProxy(groupName, panelName);
         ref.invalidate(singBoxPanelGroupsProvider);
         result = const ChangeProxyResult(changed: true);
       } else {
@@ -218,6 +249,9 @@ class ProxiesAction extends _$ProxiesAction {
         'changeProxy($groupName -> $proxyName) failed: $error',
         logLevel: coreFailureLogLevel(error),
       );
+      if (panelPick) {
+        ref.read(singBoxPanelPickOverridesProvider.notifier).clear(groupName);
+      }
       profilesAction.updateCurrentSelectedMap(groupName, rollbackName);
       dialogs.showNotifier(
         currentAppLocalizations.changeProxyFailedTip,

@@ -276,6 +276,37 @@ String? selectedProxyName(Ref ref, String groupName) {
   final group = ref.watch(
     groupsProvider.select((state) => state.getGroup(groupName)),
   );
+  // Under a sing-box bearer the panel table is the only live selection:
+  // group.now is mihomo's stale reading from before the switch, and a
+  // computed-selected group would freeze on it, swallowing every tap.
+  final singBoxState = ref.watch(
+    singBoxActionProvider.select((state) => state.value?.state),
+  );
+  if (singBoxState == SingBoxState.running &&
+      ref.read(singBoxActionProvider.notifier).api != null) {
+    final panel = ref.watch(singBoxPanelGroupsProvider).value;
+    final override = ref.watch(
+      singBoxPanelPickOverridesProvider.select((state) => state[groupName]),
+    );
+    var raw = override ?? panel?[groupName]?.now;
+    if (panel != null &&
+        raw != null &&
+        raw == singBoxPanelAutoChild(panel, groupName)) {
+      raw = panel[raw]?.now ?? raw;
+    }
+    if (raw != null && raw.isNotEmpty) {
+      // The panel spells the built-in leaves lowercase; the member
+      // rows carry the Clash spellings.
+      final memberNames = group?.all.map((proxy) => proxy.name).toSet();
+      if (raw == 'direct' && (memberNames?.contains('DIRECT') ?? false)) {
+        return 'DIRECT';
+      }
+      if (raw == 'block' && (memberNames?.contains('REJECT') ?? false)) {
+        return 'REJECT';
+      }
+      return raw;
+    }
+  }
   return group?.getCurrentSelectedName(proxyName ?? '');
 }
 

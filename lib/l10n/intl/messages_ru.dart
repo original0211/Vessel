@@ -502,6 +502,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "cancel": MessageLookupByLibrary.simpleMessage("Отмена"),
     "cancelSelectAll": MessageLookupByLibrary.simpleMessage("Снять выделение"),
+    "changeModeFailedTip": MessageLookupByLibrary.simpleMessage(
+      "Не удалось сменить режим; прежний режим по-прежнему активен. Убедитесь, что ядро запущено, и повторите попытку.",
+    ),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
       "Не удалось переключить прокси; восстановлен предыдущий выбор. Убедитесь, что ядро запущено, и повторите.",
     ),
@@ -1819,6 +1822,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "Верхний уровень конфигурации не является объектом JSON и не может использоваться как нативная конфигурация sing-box. Сделайте верхний уровень объектом JSON и импортируйте снова или переключитесь на ядро mihomo.",
+    ),
+    "singBoxPanelUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Панель недоступна в sing-box",
     ),
     "singBoxPortBusyLeftover": m100,
     "singBoxPortBusyNamedProgram": m101,

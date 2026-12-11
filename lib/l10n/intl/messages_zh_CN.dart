@@ -398,6 +398,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cameraUnavailable": MessageLookupByLibrary.simpleMessage("相机不可用"),
     "cancel": MessageLookupByLibrary.simpleMessage("取消"),
     "cancelSelectAll": MessageLookupByLibrary.simpleMessage("取消全选"),
+    "changeModeFailedTip": MessageLookupByLibrary.simpleMessage(
+      "切换模式失败，仍为原模式。请确认核心正在运行后重试。",
+    ),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
       "切换代理失败，已恢复上一次的选择。请确认核心正在运行后重试。",
     ),
@@ -1436,6 +1439,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "配置顶层不是 JSON 对象，无法按 sing-box 原生配置使用。请把顶层改为 JSON 对象后重新导入，或改用 mihomo 核心。",
+    ),
+    "singBoxPanelUnavailable": MessageLookupByLibrary.simpleMessage(
+      "sing-box 面板不可用",
     ),
     "singBoxPortBusyLeftover": m100,
     "singBoxPortBusyNamedProgram": m101,

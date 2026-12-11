@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:kfusion/core/controller.dart';
 import 'package:kfusion/core/interface.dart';
 import 'package:kfusion/enum/enum.dart';
+import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:kfusion/providers/app.dart';
 import 'package:kfusion/providers/core.dart';
@@ -128,6 +129,7 @@ void main() {
       CoreStatus status = CoreStatus.connected,
       bool running = true,
       bool watched = true,
+      bool singBoxRunning = false,
     }) {
       final container = ProviderContainer(
         overrides: [
@@ -136,6 +138,9 @@ void main() {
           runTimeProvider.overrideWithBuild((_, _) => running ? 1 : null),
           suspendProvider.overrideWithValue(false),
           coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
+          singBoxActionProvider.overrideWith(
+            singBoxRunning ? _RunningSingBoxAction.new : _IdleSingBoxAction.new,
+          ),
         ],
       );
       addTearDown(container.dispose);
@@ -158,6 +163,13 @@ void main() {
       container.read(runTimeProvider.notifier).value = 1;
       await pumpEventQueue();
 
+      expect(stateOf(container).proxied, isTrue);
+    });
+
+    test('proxied holds under a sing-box bearer with mihomo stopped', () async {
+      final container = build(running: false, singBoxRunning: true);
+      await container.read(singBoxActionProvider.future);
+      await pumpEventQueue();
       expect(stateOf(container).proxied, isTrue);
     });
 
@@ -379,4 +391,16 @@ void main() {
       expect(stateOf(container).coreEpoch, 0);
     });
   });
+}
+
+class _IdleSingBoxAction extends SingBoxAction {
+  @override
+  Future<SingBoxStatus> build() async =>
+      const SingBoxStatus(state: SingBoxState.idle);
+}
+
+class _RunningSingBoxAction extends SingBoxAction {
+  @override
+  Future<SingBoxStatus> build() async =>
+      const SingBoxStatus(state: SingBoxState.running);
 }

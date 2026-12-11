@@ -1,4 +1,5 @@
 import 'package:kfusion/common/service_probe.dart';
+import 'package:kfusion/features/config_hub/singbox_action.dart';
 import 'package:kfusion/models/models.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -21,7 +22,13 @@ class OutboundIpProbe extends _$OutboundIpProbe
     String target,
     RouteState route,
   ) async {
-    final proxyName = target == routedOutbound && !route.proxied
+    // Under a sing-box bearer the dial still pins DIRECT: the mihomo
+    // tunnel is not bearing, and the direct dial is captured by the
+    // sing-box TUN, so the answer is the real exit either way. The
+    // displayed node comes from the panel leaf, not this chain.
+    final proxyName =
+        target == routedOutbound &&
+            (!route.proxied || bearingSingBoxApi(ref) != null)
         ? directOutbound
         : target;
     final result = await lookupOutboundIp(

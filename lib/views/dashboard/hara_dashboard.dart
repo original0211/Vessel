@@ -360,10 +360,6 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     );
     final profile = ref.watch(currentProfileProvider);
     final ipInfo = entry.value;
-    final nodeName = ipInfo == null ? null : entry.stamp?.chains.firstOrNull;
-    final delay = nodeName == null
-        ? null
-        : ref.watch(delayProvider(proxyName: nodeName));
     final listedGroups = ref.watch(
       proxiesListStateProvider.select((state) => state.groups),
     );
@@ -380,6 +376,20 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
           )
         : listedGroups;
     final exit = _exitLeaf(groups);
+    // Under sing-box the probe chain is pinned DIRECT (its dial is TUN
+    // captured); the subtitle and delay read the panel exit leaf, the
+    // same source as the current-exit mark.
+    final nodeName = singBoxRunning
+        ? exit?.leaf
+        : (ipInfo == null ? null : entry.stamp?.chains.firstOrNull);
+    final delay = nodeName == null
+        ? null
+        : ref.watch(delayProvider(proxyName: nodeName));
+    // GLOBAL is a mihomo synthesis; sing-box renders no such selector,
+    // so the row would promise a selection that carries no routing.
+    final displayGroups = singBoxRunning
+        ? groups.where((group) => group.name != 'GLOBAL').toList()
+        : groups;
     final pinAllowed = phase == _Phase.connected || phase == _Phase.suspended;
     final query = ref.watch(queryProvider(QueryTag.proxies));
     final searching = query.isNotEmpty;
@@ -480,12 +490,12 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
                                 child: _chipRailBlock(
                                   context,
                                   palette,
-                                  groups,
+                                  displayGroups,
                                   exit?.group,
                                 ),
                               ),
                             ),
-                          for (final group in groups)
+                          for (final group in displayGroups)
                             HaraProxyGroupSection(
                               key: _sectionKeyFor(group.name),
                               group: group,
@@ -549,7 +559,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
                                   child: _chipRail(
                                     context,
                                     palette,
-                                    groups,
+                                    displayGroups,
                                     exit?.group,
                                   ),
                                 ),
@@ -1003,13 +1013,16 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
           );
     final sheetIp = showValues ? ipInfo?.ip : null;
     final kernelRow = valueOf(showValues, _coreName(runningCore ?? activeKind));
-    // The counters are mihomo-fed; under sing-box they would misreport zero.
+    // The counters are mihomo-fed; under sing-box they would misreport
+    // zero, so the row names the gap instead of a bare dash.
     final totalShow = (total.up + total.down).traffic;
-    final sessionRow = valueOf(
-      showValues && runningCore != CoreKind.singbox,
-      totalShow.value,
-      totalShow.unit,
-    );
+    final sessionRow = runningCore == CoreKind.singbox && showValues
+        ? (
+            appLocalizations.unavailableUnderSingBox,
+            palette.dim,
+            null as String?,
+          )
+        : valueOf(showValues, totalShow.value, totalShow.unit);
     final rows = <(String, (String, Color, String?), VoidCallback?)>[
       (appLocalizations.delay, delayRow, null),
       (
@@ -1034,8 +1047,16 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
               child: Row(
                 children: [
                   Text(label, style: HaraText.dataKey(context, palette.sub)),
-                  const Spacer(),
-                  Text(value.$1, style: HaraText.dataValue(context, value.$2)),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(
+                      value.$1,
+                      style: HaraText.dataValue(context, value.$2),
+                      textAlign: TextAlign.end,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   if (value.$3 != null) ...[
                     const SizedBox(width: 6),
                     Text(

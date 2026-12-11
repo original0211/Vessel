@@ -229,36 +229,36 @@ void main() {
         profile: dualProfile,
         groups: dualGroups,
         panel: dualPanel,
-        exitName: 'CF-01',
+        exitName: 'CF-02',
       );
       expect(find.text('Auto'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text('Auto')).dy,
         lessThan(tester.getTopLeft(find.text('CF-01')).dy),
       );
-      // The pinned leaf holds the selection, so the exit dot starts on
-      // the panel child's current leaf row.
+      // The panel now holds the selection (CF-02), not mihomo's stale
+      // group.now (CF-01): the exit dot starts on the panel pick.
+      expect(container.read(selectedProxyNameProvider(parent)), 'CF-02');
       expect(find.byType(HaraDot), findsOneWidget);
       expect(
-        find.descendant(of: dotRow(), matching: find.text('CF-01')),
+        find.descendant(of: dotRow(), matching: find.text('CF-02')),
         findsOneWidget,
       );
 
       await tester.tap(find.text('Auto'));
       await tester.pump();
       expect(container.read(selectedMapProvider)[parent], child);
-      // The dot moves to the auto row, and nowhere else.
-      expect(find.byType(HaraDot), findsOneWidget);
-      expect(
-        find.descendant(of: dotRow(), matching: find.text('Auto')),
-        findsOneWidget,
-      );
+      // The selection resolves through the auto child to its leaf at
+      // once; the section's exitName prop is the parent's to refresh.
+      expect(container.read(selectedProxyNameProvider(parent)), 'CF-01');
       await tester.pump(const Duration(seconds: 15));
 
-      // Member rows keep their legacy behaviour.
-      await tester.tap(find.text('CF-02'));
+      // A member tap moves the selection at once, ahead of the
+      // refetched panel table.
+      await tester.tap(find.text('CF-01'));
       await tester.pump();
-      expect(container.read(selectedMapProvider)[parent], 'CF-02');
+      expect(container.read(selectedMapProvider)[parent], 'CF-01');
+      expect(container.read(selectedProxyNameProvider(parent)), 'CF-01');
       await tester.pump(const Duration(seconds: 15));
     },
   );
@@ -443,7 +443,7 @@ void main() {
     expect(find.text('IT-01'), findsNothing);
   });
 
-  testWidgets('a failed panel fetch keeps the legacy presentation', (
+  testWidgets('a failed panel fetch is named, never silent legacy', (
     tester,
   ) async {
     final api = _RecordingSingBoxApi();
@@ -459,8 +459,10 @@ void main() {
       exitName: 'CF-01',
       api: api,
     );
-    // No table, no reconciliation: no synthetic auto row is derived.
+    // No table, no reconciliation: no synthetic auto row is derived,
+    // and the header names the failure instead of passing as legacy.
     expect(find.text('Auto'), findsNothing);
+    expect(find.text('Panel unavailable under sing-box'), findsOneWidget);
 
     await tester.tap(find.text('CF-01'));
     await tester.pump();

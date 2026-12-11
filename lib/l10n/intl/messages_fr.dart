@@ -511,6 +511,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancelSelectAll": MessageLookupByLibrary.simpleMessage(
       "Tout désélectionner",
     ),
+    "changeModeFailedTip": MessageLookupByLibrary.simpleMessage(
+      "Échec du changement de mode ; le mode précédent reste actif. Vérifiez que le noyau est en cours d\'exécution, puis réessayez.",
+    ),
     "changeProxyFailedTip": MessageLookupByLibrary.simpleMessage(
       "Échec du changement de proxy ; la sélection précédente a été rétablie. Assurez-vous que le cœur est en cours d’exécution, puis réessayez.",
     ),
@@ -1864,6 +1867,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "singBoxNativeTopNotObject": MessageLookupByLibrary.simpleMessage(
       "Le niveau supérieur de la configuration n’est pas un objet JSON et ne peut pas être utilisé comme configuration sing-box native. Faites du niveau supérieur un objet JSON et réimportez, ou passez au cœur mihomo.",
+    ),
+    "singBoxPanelUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Panneau indisponible sous sing-box",
     ),
     "singBoxPortBusyLeftover": m100,
     "singBoxPortBusyNamedProgram": m101,
