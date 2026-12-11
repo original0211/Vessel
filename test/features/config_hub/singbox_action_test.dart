@@ -91,6 +91,70 @@ void main() {
       expect(verified, 1);
     });
 
+    test(
+      'verifies release even when the run flag already reads stopped',
+      () async {
+        var stops = 0;
+        var verified = 0;
+        await ensureMihomoStopped(
+          mihomoRunning: () => false,
+          stopMihomo: () async {
+            stops++;
+            return true;
+          },
+          verifyStopped: () async {
+            verified++;
+            return true;
+          },
+        );
+        expect(stops, 0);
+        expect(verified, 1);
+      },
+    );
+
+    test(
+      'aborts when the flag reads stopped but the port stays held',
+      () async {
+        final holder = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+        addTearDown(holder.close);
+        await expectLater(
+          ensureMihomoStopped(
+            mihomoRunning: () => false,
+            stopMihomo: () async => true,
+            verifyStopped: () => CoreSwitch(
+              portWaitTimeout: const Duration(milliseconds: 300),
+              portPollInterval: const Duration(milliseconds: 50),
+            ).awaitPortFree(holder.port),
+          ),
+          throwsA(
+            isA<SingBoxMihomoStopException>().having(
+              (e) => e.message.code,
+              'code',
+              SingBoxMsg.detailMihomoStopUnreleased,
+            ),
+          ),
+        );
+      },
+    );
+
+    test('proceeds once the holder releases the port', () async {
+      final holder = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+      final port = holder.port;
+      final closing = Future<void>.delayed(
+        const Duration(milliseconds: 200),
+        holder.close,
+      );
+      await ensureMihomoStopped(
+        mihomoRunning: () => false,
+        stopMihomo: () async => true,
+        verifyStopped: () => CoreSwitch(
+          portWaitTimeout: const Duration(seconds: 5),
+          portPollInterval: const Duration(milliseconds: 50),
+        ).awaitPortFree(port),
+      );
+      await closing;
+    });
+
     test('aborts when the core answers but keeps the port', () async {
       await expectLater(
         ensureMihomoStopped(

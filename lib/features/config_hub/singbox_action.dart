@@ -109,7 +109,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
   /// The mixed port the running config actually bound.
   var _appliedMixedPort = singBoxMixedPort;
 
-  static const _stopTimeout = Duration(seconds: 20);
+  static const _stopTimeout = Duration(seconds: 30);
   static const _startTimeout = Duration(seconds: 45);
   // Above the plugin's 90s poll, so Dart acts on the service's own verdict.
   static const _singBoxStartTimeout = Duration(seconds: 95);
@@ -202,11 +202,19 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     int? profileId;
     _PreparedSingBox? prepared;
 
+    CoreSwitchStage? loggedStage;
     void emitStage(
       CoreSwitchStage stage, {
       String detail = '',
       SingBoxMessage? route,
     }) {
+      if (stage != loggedStage) {
+        loggedStage = stage;
+        commonPrint.log(
+          'core switch stage: ${stage.name} target=${target.name} '
+          'from=${runningCore?.name}',
+        );
+      }
       state = AsyncData(
         SingBoxStatus(
           state: SingBoxState.starting,
@@ -350,11 +358,8 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           if (!await _stopSingBoxMechanics()) {
             return false;
           }
-          if (!system.isWindows) {
-            return true;
-          }
           return CoreSwitch(
-            portWaitTimeout: const Duration(seconds: 5),
+            portWaitTimeout: const Duration(seconds: 10),
           ).awaitPortFree(_appliedMixedPort);
         }());
       }
@@ -386,7 +391,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
                 return false;
               }
               return CoreSwitch(
-                portWaitTimeout: const Duration(seconds: 5),
+                portWaitTimeout: const Duration(seconds: 10),
               ).awaitPortFree(prepared?.mixedPort ?? singBoxMixedPort);
             },
           ).timeout(_stopTimeout);
@@ -463,9 +468,10 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
 
     Future<bool> restoreOriginal() async {
       if (target == CoreKind.singbox) {
-        if (await _singBoxRunningNow()) {
-          await _boundedBool(_stopSingBoxMechanics());
-        }
+        // A failed start can leave the service holding the mixed port
+        // while its status already reads stopped; stopping is
+        // idempotent, so it runs unconditionally.
+        await _boundedBool(_stopSingBoxMechanics());
       } else if (ref.read(isStartProvider)) {
         try {
           await ref
@@ -481,12 +487,33 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
         if (ref.read(isStartProvider)) {
           return true;
         }
+        final mixedPort = ref.read(patchClashConfigProvider).mixedPort;
+        final released = await CoreSwitch(
+          portWaitTimeout: const Duration(seconds: 10),
+        ).awaitPortFree(mixedPort);
+        if (!released) {
+          commonPrint.log(
+            'core switch restore blocked: port $mixedPort still held',
+            logLevel: LogLevel.error,
+          );
+          return false;
+        }
         try {
           final started = await ref
               .read(setupActionProvider.notifier)
               .setRunning(true)
               .timeout(_startTimeout);
-          return started && ref.read(isStartProvider);
+          if (!started || !ref.read(isStartProvider)) {
+            return false;
+          }
+          // The run flag flips optimistically; only a bound mixed
+          // listener proves mihomo actually came back.
+          return await waitForValue(
+            read: () => checkPortFree(mixedPort),
+            target: false,
+            timeout: const Duration(seconds: 5),
+            interval: const Duration(milliseconds: 200),
+          );
         } catch (_) {
           return false;
         }
@@ -719,6 +746,26 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
       if (service == null) {
         return const CoreSwitchStepResult(
           failure: CoreSwitchFailure.channelUnavailable,
+        );
+      }
+      final released = await CoreSwitch(
+        portWaitTimeout: const Duration(seconds: 10),
+      ).awaitPortFree(prepared.mixedPort);
+      if (!released) {
+        commonPrint.log(
+          'sing-box start blocked: port ${prepared.mixedPort} still held',
+          logLevel: LogLevel.error,
+        );
+        return CoreSwitchStepResult(
+          failure: CoreSwitchFailure.startFailed,
+          detail: SingBoxDetail(
+            messages: [
+              SingBoxMessage(
+                SingBoxMsg.portBusyUnknown,
+                args: {'port': prepared.mixedPort},
+              ),
+            ],
+          ),
         );
       }
       String startError;
@@ -1143,16 +1190,16 @@ class SingBoxMihomoStopException implements Exception {
   String toString() => 'SingBoxMihomoStopException(${message.code.name})';
 }
 
-/// Stops a running mihomo through the run-state chain before a sing-box start.
+/// Stops a running mihomo through the run-state chain before a sing-box
+/// start. Verification runs even when the run flag already reads stopped:
+/// the flag flips optimistically (and a VPN revoke flips it too), while
+/// the native listener can still hold the mixed port.
 Future<void> ensureMihomoStopped({
   required bool Function() mihomoRunning,
   required Future<bool> Function() stopMihomo,
   Future<bool> Function()? verifyStopped,
 }) async {
-  if (!mihomoRunning()) {
-    return;
-  }
-  if (!await stopMihomo()) {
+  if (mihomoRunning() && !await stopMihomo()) {
     throw SingBoxMihomoStopException(
       const SingBoxMessage(SingBoxMsg.detailMihomoStopFailed),
     );
