@@ -195,6 +195,20 @@ void main() {
     expect(container.read(patchClashConfigProvider).mode, Mode.global);
   });
 
+  test('a rejected panel mode switch reverts the shown mode', () async {
+    final panel = _Panel(configStatus: 400);
+    final (:container, :core) = await boot(panel);
+    final subscription = container.listen(patchClashConfigProvider, (_, _) {});
+    addTearDown(subscription.close);
+    final before = container.read(patchClashConfigProvider).mode;
+
+    container.read(setupActionProvider.notifier).changeMode(Mode.global);
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+
+    expect(panel.requests.where((r) => r.method == 'PATCH'), hasLength(1));
+    expect(container.read(patchClashConfigProvider).mode, before);
+  });
+
   test(
     'delay tests under a sing-box bearer measure through the panel',
     () async {
