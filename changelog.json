@@ -2,6 +2,24 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "1.5.4",
+      "tag": "v1.5.4",
+      "date": "2026-12-11",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "b273ddd",
+              "scope": "core",
+              "text": "The selected core now survives disconnect, and reconnecting starts the core you picked"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.5.3",
       "tag": "v1.5.3",
       "date": "2026-12-11",

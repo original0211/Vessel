@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.4 (2026-12-11)
+
+**Bug Fixes**
+
+- **core** The selected core now survives disconnect, and reconnecting starts the core you picked (b273ddd)
+
 ## v1.5.3 (2026-12-11)
 
 **Bug Fixes**
