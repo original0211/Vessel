@@ -60,6 +60,7 @@ String singBoxMsgText(AppLocalizations l10n, SingBoxMessage message) {
     SingBoxMsg.detailMihomoStopFailed => l10n.singBoxDetailMihomoStopFailed,
     SingBoxMsg.detailMihomoStopUnreleased =>
       l10n.singBoxDetailMihomoStopUnreleased,
+    SingBoxMsg.stopUnconfirmed => l10n.singBoxStopUnconfirmed,
     SingBoxMsg.dropProtocols => l10n.singBoxDropProtocols(
       _arg(args, 'entries'),
     ),

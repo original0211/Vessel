@@ -1882,6 +1882,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "sing-box está en ejecución (Android TUN)",
     ),
     "singBoxStatusUntranslatedSuffix": m111,
+    "singBoxStopUnconfirmed": MessageLookupByLibrary.simpleMessage(
+      "sing-box no confirmó la detención y sigue en ejecución. Vuelve a tocar desconectar para reintentarlo.",
+    ),
     "singleAdd": MessageLookupByLibrary.simpleMessage("Añadir uno"),
     "singleImport": MessageLookupByLibrary.simpleMessage("Importar uno"),
     "singleValueTip": m112,

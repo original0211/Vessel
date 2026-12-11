@@ -295,10 +295,12 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     required bool hasProfile,
     required bool isStart,
     required bool singBoxRunning,
+    required bool singBoxStopping,
     required bool suspended,
     required ProbeEntry<IpInfo> entry,
   }) {
     if (!hasProfile) return _Phase.noProfile;
+    if (singBoxStopping) return _Phase.disconnecting;
     if (_pending == true && !isStart) return _Phase.connecting;
     if (_pending == false && isStart) return _Phase.disconnecting;
     if (singBoxRunning && !isStart) return _Phase.connected;
@@ -340,9 +342,10 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
     final entry = ref.watch(
       outboundIpProbeProvider.select((state) => state.entryOf(routedOutbound)),
     );
-    final singBoxRunning =
-        ref.watch(singBoxActionProvider).value?.state == SingBoxState.running;
-    final runningCore = singBoxRunning
+    final singBoxState = ref.watch(singBoxActionProvider).value?.state;
+    final singBoxRunning = singBoxState == SingBoxState.running;
+    final singBoxStopping = singBoxState == SingBoxState.stopping;
+    final runningCore = singBoxRunning || singBoxStopping
         ? CoreKind.singbox
         : (isStart ? CoreKind.mihomo : null);
     final activeKind =
@@ -351,6 +354,7 @@ class _HaraDashboardState extends ConsumerState<HaraDashboard>
       hasProfile: hasProfile,
       isStart: isStart,
       singBoxRunning: singBoxRunning,
+      singBoxStopping: singBoxStopping,
       suspended: suspended,
       entry: entry,
     );

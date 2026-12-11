@@ -68,10 +68,10 @@ class _RecordingSetupAction extends SetupAction {
 
 class _RunningSingBoxAction extends SingBoxAction {
   static var stopCalls = 0;
+  static var builtState = SingBoxState.running;
 
   @override
-  Future<SingBoxStatus> build() async =>
-      const SingBoxStatus(state: SingBoxState.running);
+  Future<SingBoxStatus> build() async => SingBoxStatus(state: builtState);
 
   @override
   Future<void> stop() async {
@@ -210,6 +210,29 @@ void main() {
     final action =
         container.read(setupActionProvider.notifier) as _RecordingSetupAction;
     expect(action.requests, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a stopping sing-box reads disconnecting, not connected', (
+    tester,
+  ) async {
+    _RunningSingBoxAction.stopCalls = 0;
+    _RunningSingBoxAction.builtState = SingBoxState.stopping;
+    addTearDown(() => _RunningSingBoxAction.builtState = SingBoxState.running);
+    await _pump(tester, _app(singBoxRunning: true));
+
+    expect(find.text('Disconnecting…'), findsWidgets);
+    expect(find.text('Connected'), findsNothing);
+    expect(
+      tester.widget<DiscRingMotif>(find.byType(DiscRingMotif).first).lit,
+      isFalse,
+    );
+
+    // The ring still routes to the sing-box stop, which joins the
+    // in-flight one instead of starting mihomo.
+    await tester.tap(find.byType(DiscRingMotif).first);
+    await tester.pump();
+    expect(_RunningSingBoxAction.stopCalls, 1);
     expect(tester.takeException(), isNull);
   });
 

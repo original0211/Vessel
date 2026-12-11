@@ -202,8 +202,10 @@ SharedState sharedState(Ref ref) {
 /// starts neither core, so both halves stay false there.
 @riverpod
 bool vpnAppliedState(Ref ref) {
+  final singBoxState = ref.watch(singBoxActionProvider).value?.state;
   final singBoxRunning =
-      ref.watch(singBoxActionProvider).value?.state == SingBoxState.running;
+      singBoxState == SingBoxState.running ||
+      singBoxState == SingBoxState.stopping;
   final running =
       singBoxRunning ||
       ref.watch(proxyStateProvider.select((state) => state.isStart));

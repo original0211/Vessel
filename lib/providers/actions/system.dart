@@ -104,7 +104,9 @@ class SystemAction extends _$SystemAction {
   Future<void> stopSingBoxCore() async {
     try {
       final state = ref.read(singBoxActionProvider).value?.state;
-      if (state == SingBoxState.running || state == SingBoxState.starting) {
+      if (state == SingBoxState.running ||
+          state == SingBoxState.starting ||
+          state == SingBoxState.stopping) {
         await ref.read(singBoxActionProvider.notifier).stop();
       }
     } catch (error) {

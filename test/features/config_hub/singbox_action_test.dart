@@ -37,6 +37,52 @@ void main() {
     expect(reads, 3);
   });
 
+  group('runSingBoxStop', () {
+    test('shows stopping before a delayed stop confirms', () async {
+      final phases = <String>[];
+      final pending = runSingBoxStop(
+        mechanics: () async {
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          return true;
+        },
+        timeout: const Duration(seconds: 1),
+        onStopping: () => phases.add('stopping'),
+      );
+      expect(phases, ['stopping']);
+      expect(await pending, SingBoxStopOutcome.stopped);
+    });
+
+    test('a false answer reads unconfirmed, never stopped', () async {
+      final outcome = await runSingBoxStop(
+        mechanics: () async => false,
+        timeout: const Duration(seconds: 1),
+        onStopping: () {},
+      );
+      expect(outcome, SingBoxStopOutcome.unconfirmed);
+    });
+
+    test('a stop that outlives the timeout reads unconfirmed', () async {
+      final phases = <String>[];
+      final outcome = await runSingBoxStop(
+        mechanics: () =>
+            Future<bool>.delayed(const Duration(milliseconds: 200), () => true),
+        timeout: const Duration(milliseconds: 20),
+        onStopping: () => phases.add('stopping'),
+      );
+      expect(phases, ['stopping']);
+      expect(outcome, SingBoxStopOutcome.unconfirmed);
+    });
+
+    test('a throwing channel reads unconfirmed', () async {
+      final outcome = await runSingBoxStop(
+        mechanics: () async => throw StateError('channel gone'),
+        timeout: const Duration(seconds: 1),
+        onStopping: () {},
+      );
+      expect(outcome, SingBoxStopOutcome.unconfirmed);
+    });
+  });
+
   group('ensureMihomoStopped', () {
     test('does nothing when mihomo is not running', () async {
       var stops = 0;

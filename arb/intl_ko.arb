@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box가 시작되었지만 패널 API가 응답하지 않습니다",
   "singBoxDetailMihomoStopFailed": "mihomo를 중지하지 못해 두 코어가 동시에 실행되지 않도록 sing-box를 시작하지 않았습니다.",
   "singBoxDetailMihomoStopUnreleased": "mihomo가 중지에 응답했지만 실행 상태나 포트가 아직 해제되지 않아 sing-box를 시작하지 않았습니다.",
+  "singBoxStopUnconfirmed": "sing-box가 중지를 확인하지 못해 아직 실행 중입니다. 연결 해제를 다시 눌러 재시도하세요.",
   "singBoxDropProtocols": "sing-box가 지원하지 않는 노드 프로토콜: {entries}",
   "singBoxDropNodesUnusable": "사용할 수 없는 노드 ×{count}",
   "singBoxDropGroupsDead": "사용 가능한 멤버가 없는 그룹 ×{count}",

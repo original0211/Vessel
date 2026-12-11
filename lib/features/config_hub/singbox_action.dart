@@ -18,7 +18,31 @@ import 'package:kfusion/plugins/singbox.dart';
 import 'package:kfusion/providers/providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum SingBoxState { idle, starting, running, error }
+enum SingBoxState { idle, starting, running, stopping, error }
+
+/// Whether a stop was confirmed by the runtime, or must be shown as
+/// still running with a retry offered.
+enum SingBoxStopOutcome { stopped, unconfirmed }
+
+/// Runs one stop: [onStopping] fires synchronously so the UI shows
+/// disconnecting before any await, then [mechanics] must confirm the
+/// stop within [timeout]. A false answer, a throw and a timeout all
+/// read unconfirmed — never as stopped.
+Future<SingBoxStopOutcome> runSingBoxStop({
+  required Future<bool> Function() mechanics,
+  required Duration timeout,
+  required void Function() onStopping,
+}) async {
+  onStopping();
+  try {
+    final stopped = await mechanics().timeout(timeout);
+    return stopped
+        ? SingBoxStopOutcome.stopped
+        : SingBoxStopOutcome.unconfirmed;
+  } catch (_) {
+    return SingBoxStopOutcome.unconfirmed;
+  }
+}
 
 /// Level for a sing-box process line entering the app log buffer.
 LogLevel singBoxLineLevel(String line) {
@@ -148,7 +172,9 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
   /// starts and takes the profile over, and a failure anywhere restores
   /// the core that ran before.
   Future<void> switchCore(CoreKind target) async {
-    if (_switching || state.value?.state == SingBoxState.starting) {
+    if (_switching ||
+        state.value?.state == SingBoxState.starting ||
+        state.value?.state == SingBoxState.stopping) {
       return;
     }
     _switching = true;
@@ -936,11 +962,13 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     var stopped = true;
     if (system.isAndroid) {
       try {
-        await singBoxService?.stop();
+        stopped = await singBoxService?.stop() ?? false;
       } catch (_) {
         stopped = false;
       }
-      _api = null;
+      if (stopped) {
+        _api = null;
+      }
       return stopped;
     }
     try {
@@ -960,15 +988,57 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
     } catch (_) {
       stopped = false;
     }
-    _runner = null;
-    _api = null;
+    if (stopped) {
+      _runner = null;
+      _api = null;
+    }
     return stopped;
   }
 
-  Future<void> stop() async {
-    await _stopSingBoxMechanics();
-    await ref.read(activeCoreKindProvider.notifier).set(CoreKind.mihomo);
-    state = const AsyncData(SingBoxStatus(state: SingBoxState.idle));
+  // Above the plugin's 5s stop poll and the runner's 5s kill wait.
+  static const _stopConfirmTimeout = Duration(seconds: 10);
+
+  Future<void>? _stopInFlight;
+
+  /// Stops sing-box, showing disconnecting from the first frame. Repeat
+  /// calls join the in-flight stop instead of reissuing it. Only a
+  /// confirmed stop reads idle; an unconfirmed one stays running with
+  /// the retry named, so the display never claims a disconnect the
+  /// runtime did not confirm.
+  Future<void> stop() {
+    return _stopInFlight ??= _stopOnce().whenComplete(
+      () => _stopInFlight = null,
+    );
+  }
+
+  Future<void> _stopOnce() async {
+    final outcome = await runSingBoxStop(
+      mechanics: _stopSingBoxMechanics,
+      timeout: _stopConfirmTimeout,
+      onStopping: () {
+        state = AsyncData(
+          SingBoxStatus(
+            state: SingBoxState.stopping,
+            message: state.value?.message,
+          ),
+        );
+      },
+    );
+    if (outcome == SingBoxStopOutcome.stopped) {
+      await ref.read(activeCoreKindProvider.notifier).set(CoreKind.mihomo);
+      state = const AsyncData(SingBoxStatus(state: SingBoxState.idle));
+      return;
+    }
+    commonPrint.log(
+      'sing-box stop unconfirmed; still shown running',
+      logLevel: LogLevel.warning,
+    );
+    state = const AsyncData(
+      SingBoxStatus(
+        state: SingBoxState.running,
+        message: SingBoxMessage(SingBoxMsg.stopUnconfirmed),
+      ),
+    );
   }
 
   var _startupReclaimDone = false;

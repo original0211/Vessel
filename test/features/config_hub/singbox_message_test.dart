@@ -52,6 +52,7 @@ const _zhSentences = <SingBoxMsg, String>{
   SingBoxMsg.detailMihomoStopFailed: 'mihomo 未能停止，sing-box 未启动，避免双核心同时运行。',
   SingBoxMsg.detailMihomoStopUnreleased:
       'mihomo 已应答停止，但运行状态或端口尚未释放，sing-box 未启动。',
+  SingBoxMsg.stopUnconfirmed: 'sing-box 未确认停止，仍在运行。再点一次断开重试。',
   SingBoxMsg.dropProtocols: '节点协议不受 sing-box 支持：openvpn ×2、tuic ×1',
   SingBoxMsg.dropNodesUnusable: '节点不可用 ×2',
   SingBoxMsg.dropGroupsDead: '分组无可用成员 ×2',
@@ -326,6 +327,7 @@ void main() {
         SingBoxMsg.nativeMissingOutbounds,
         SingBoxMsg.startSlow,
         SingBoxMsg.startChannelTimeout,
+        SingBoxMsg.stopUnconfirmed,
       };
       // Detail codes render under a core-switch failure sentence,
       // which carries the next step; repeating it per segment would

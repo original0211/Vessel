@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box запустился, но его панельный API не отвечает",
   "singBoxDetailMihomoStopFailed": "Не удалось остановить mihomo, поэтому sing-box не был запущен, чтобы оба ядра не работали одновременно.",
   "singBoxDetailMihomoStopUnreleased": "mihomo ответил на остановку, но его состояние или порты ещё не освобождены, поэтому sing-box не был запущен.",
+  "singBoxStopUnconfirmed": "sing-box не подтвердил остановку и всё ещё работает. Нажмите отключение ещё раз: повторите попытку.",
   "singBoxDropProtocols": "Протоколы узлов, не поддерживаемые sing-box: {entries}",
   "singBoxDropNodesUnusable": "Непригодные узлы ×{count}",
   "singBoxDropGroupsDead": "Группы без пригодного участника ×{count}",

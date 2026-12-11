@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box started, but its panel API did not respond",
   "singBoxDetailMihomoStopFailed": "mihomo could not be stopped, so sing-box was not started, to avoid both cores running at once.",
   "singBoxDetailMihomoStopUnreleased": "mihomo answered the stop, but its running state or ports are not released yet, so sing-box was not started.",
+  "singBoxStopUnconfirmed": "sing-box did not confirm the stop and is still running. Tap disconnect again to retry.",
   "singBoxDropProtocols": "Node protocols not supported by sing-box: {entries}",
   "singBoxDropNodesUnusable": "Unusable nodes ×{count}",
   "singBoxDropGroupsDead": "Groups with no usable member ×{count}",

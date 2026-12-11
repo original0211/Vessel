@@ -6534,6 +6534,16 @@ class AppLocalizations {
     );
   }
 
+  /// `sing-box did not confirm the stop and is still running. Tap disconnect again to retry.`
+  String get singBoxStopUnconfirmed {
+    return Intl.message(
+      'sing-box did not confirm the stop and is still running. Tap disconnect again to retry.',
+      name: 'singBoxStopUnconfirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Node protocols not supported by sing-box: {entries}`
   String singBoxDropProtocols(Object entries) {
     return Intl.message(

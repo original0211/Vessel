@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box a démarré, mais son API de panneau ne répond pas",
   "singBoxDetailMihomoStopFailed": "mihomo n’a pas pu être arrêté, donc sing-box n’a pas été démarré, afin d’éviter que les deux cœurs tournent en même temps.",
   "singBoxDetailMihomoStopUnreleased": "mihomo a répondu à l’arrêt, mais son état ou ses ports ne sont pas encore libérés, donc sing-box n’a pas été démarré.",
+  "singBoxStopUnconfirmed": "sing-box n’a pas confirmé l’arrêt et fonctionne toujours. Touchez à nouveau déconnecter pour réessayer.",
   "singBoxDropProtocols": "Protocoles de nœud non pris en charge par sing-box : {entries}",
   "singBoxDropNodesUnusable": "Nœuds inutilisables ×{count}",
   "singBoxDropGroupsDead": "Groupes sans membre utilisable ×{count}",

@@ -41,7 +41,8 @@ CoreKind coreSwitchSelectedCore({
   if (status.state == SingBoxState.starting && target != null) {
     return target;
   }
-  if (status.state == SingBoxState.running) {
+  if (status.state == SingBoxState.running ||
+      status.state == SingBoxState.stopping) {
     return CoreKind.singbox;
   }
   if (mihomoRunning) {
@@ -215,7 +216,9 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
     final status =
         ref.watch(singBoxActionProvider).value ??
         const SingBoxStatus(state: SingBoxState.idle);
-    final switching = status.state == SingBoxState.starting;
+    final switching =
+        status.state == SingBoxState.starting ||
+        status.state == SingBoxState.stopping;
     // A switch can fetch the binary itself; rescan once it settles.
     ref.listen(singBoxActionProvider, (previous, next) {
       final settled = next.value?.state;
@@ -231,6 +234,8 @@ class _CoreSwitchItemState extends ConsumerState<CoreSwitchItem> {
     final String statusText;
     if (failure != null) {
       statusText = coreSwitchFailureText(l10n, status);
+    } else if (status.state == SingBoxState.stopping) {
+      statusText = l10n.disconnecting;
     } else if (switching && status.switchStage != null) {
       statusText = coreSwitchStageText(l10n, status);
     } else {

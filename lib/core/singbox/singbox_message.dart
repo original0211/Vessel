@@ -18,6 +18,7 @@ enum SingBoxMsg {
   detailPanelUnresponsive,
   detailMihomoStopFailed,
   detailMihomoStopUnreleased,
+  stopUnconfirmed,
   dropProtocols,
   dropNodesUnusable,
   dropGroupsDead,

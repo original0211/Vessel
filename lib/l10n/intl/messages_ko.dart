@@ -1556,6 +1556,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "sing-box 실행 중(Android TUN)",
     ),
     "singBoxStatusUntranslatedSuffix": m111,
+    "singBoxStopUnconfirmed": MessageLookupByLibrary.simpleMessage(
+      "sing-box가 중지를 확인하지 못해 아직 실행 중입니다. 연결 해제를 다시 눌러 재시도하세요.",
+    ),
     "singleAdd": MessageLookupByLibrary.simpleMessage("개별 추가"),
     "singleImport": MessageLookupByLibrary.simpleMessage("개별 가져오기"),
     "singleValueTip": m112,

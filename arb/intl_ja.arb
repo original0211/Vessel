@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box は起動しましたが、パネル API が応答しません",
   "singBoxDetailMihomoStopFailed": "mihomo を停止できなかったため、二つのコアが同時に動かないよう sing-box は起動しませんでした。",
   "singBoxDetailMihomoStopUnreleased": "mihomo は停止に応答しましたが、実行状態またはポートがまだ解放されていないため、sing-box は起動しませんでした。",
+  "singBoxStopUnconfirmed": "sing-box が停止を確認できず、まだ動作しています。もう一度切断をタップして再試行してください。",
   "singBoxDropProtocols": "sing-box が対応しないノードプロトコル：{entries}",
   "singBoxDropNodesUnusable": "使用できないノード ×{count}",
   "singBoxDropGroupsDead": "使用可能なメンバーのないグループ ×{count}",

@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box 已启动，但面板接口未响应",
   "singBoxDetailMihomoStopFailed": "mihomo 未能停止，sing-box 未启动，避免双核心同时运行。",
   "singBoxDetailMihomoStopUnreleased": "mihomo 已应答停止，但运行状态或端口尚未释放，sing-box 未启动。",
+  "singBoxStopUnconfirmed": "sing-box 未确认停止，仍在运行。再点一次断开重试。",
   "singBoxDropProtocols": "节点协议不受 sing-box 支持：{entries}",
   "singBoxDropNodesUnusable": "节点不可用 ×{count}",
   "singBoxDropGroupsDead": "分组无可用成员 ×{count}",

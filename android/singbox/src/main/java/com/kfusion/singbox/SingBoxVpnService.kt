@@ -110,8 +110,8 @@ class SingBoxVpnService : SystemVpnService(), PlatformInterface, CommandServerHa
                 startGate.set(false)
                 SingBoxLog.append(this, "stop received; in-flight start retired")
                 clearSavedConfigPath(this)
-                stopBox()
                 SingBoxStatus.write(this, SingBoxStatus.State.STOPPED, "")
+                stopBoxAsync()
                 stopSelf()
                 return START_NOT_STICKY
             }
@@ -317,18 +317,18 @@ class SingBoxVpnService : SystemVpnService(), PlatformInterface, CommandServerHa
 
     override fun onRevoke() {
         GlobalState.log("sing-box VPN permission revoked")
-        stopBox()
         SingBoxStatus.write(this, SingBoxStatus.State.STOPPED, "VPN 权限被系统撤销")
+        stopBoxAsync()
         stopSelf()
     }
 
     override fun onDestroy() {
         startAttempts.invalidate()
         stopNetworkMonitor()
-        stopBox()
         if (SingBoxStatus.read(this)?.state == SingBoxStatus.State.RUNNING) {
             SingBoxStatus.write(this, SingBoxStatus.State.STOPPED, "")
         }
+        stopBoxAsync()
         stopForeground(STOP_FOREGROUND_REMOVE)
         super.onDestroy()
     }
@@ -573,6 +573,23 @@ class SingBoxVpnService : SystemVpnService(), PlatformInterface, CommandServerHa
         val descriptor = tunDescriptor
         tunDescriptor = null
         runCatching { descriptor?.close() }
+    }
+
+    // The status ledger already reads STOPPED when this runs, so the
+    // stop waiter is not held by libbox teardown; the close itself
+    // leaves the main thread, and process death reclaims the tun
+    // descriptor if the thread is cut short.
+    private fun stopBoxAsync() {
+        val server = commandServer
+        commandServer = null
+        val descriptor = tunDescriptor
+        tunDescriptor = null
+        if (server == null && descriptor == null) return
+        thread(name = "singbox-stop") {
+            runCatching { server?.closeService() }
+            runCatching { server?.close() }
+            runCatching { descriptor?.close() }
+        }
     }
 
     override fun serviceStop() {

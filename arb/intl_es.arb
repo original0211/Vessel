@@ -782,6 +782,7 @@
   "singBoxDetailPanelUnresponsive": "sing-box se inició, pero su API de panel no responde",
   "singBoxDetailMihomoStopFailed": "No se pudo detener mihomo, por lo que sing-box no se inició, para evitar que ambos núcleos funcionen a la vez.",
   "singBoxDetailMihomoStopUnreleased": "mihomo respondió a la detención, pero su estado o sus puertos aún no se han liberado, por lo que sing-box no se inició.",
+  "singBoxStopUnconfirmed": "sing-box no confirmó la detención y sigue en ejecución. Vuelve a tocar desconectar para reintentarlo.",
   "singBoxDropProtocols": "Protocolos de nodo no compatibles con sing-box: {entries}",
   "singBoxDropNodesUnusable": "Nodos no utilizables ×{count}",
   "singBoxDropGroupsDead": "Grupos sin ningún miembro utilizable ×{count}",
