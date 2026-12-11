@@ -173,6 +173,41 @@ void main() {
     });
   });
 
+  group('awaitMixedPortRelease', () {
+    test('returns true at once when the port is already free', () async {
+      var checks = 0;
+      final released = await awaitMixedPortRelease(
+        7890,
+        isPortFree: (_) async {
+          checks++;
+          return true;
+        },
+      );
+      expect(released, isTrue);
+      expect(checks, 1);
+    });
+
+    test('waits until the holder lets go', () async {
+      var checks = 0;
+      final released = await awaitMixedPortRelease(
+        7890,
+        isPortFree: (_) async => ++checks >= 3,
+        timeout: const Duration(seconds: 5),
+      );
+      expect(released, isTrue);
+      expect(checks, 3);
+    });
+
+    test('returns false when the port stays held past the budget', () async {
+      final released = await awaitMixedPortRelease(
+        7890,
+        isPortFree: (_) async => false,
+        timeout: const Duration(milliseconds: 300),
+      );
+      expect(released, isFalse);
+    });
+  });
+
   group('portOccupiedDetail', () {
     const binary = r'C:\Users\me\AppData\KFusion\sing-box.exe';
 

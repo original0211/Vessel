@@ -358,9 +358,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           if (!await _stopSingBoxMechanics()) {
             return false;
           }
-          return CoreSwitch(
-            portWaitTimeout: const Duration(seconds: 10),
-          ).awaitPortFree(_appliedMixedPort);
+          return awaitMixedPortRelease(_appliedMixedPort);
         }());
       }
       if (runningCore == CoreKind.mihomo) {
@@ -390,9 +388,9 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
               if (!settled) {
                 return false;
               }
-              return CoreSwitch(
-                portWaitTimeout: const Duration(seconds: 10),
-              ).awaitPortFree(prepared?.mixedPort ?? singBoxMixedPort);
+              return awaitMixedPortRelease(
+                prepared?.mixedPort ?? singBoxMixedPort,
+              );
             },
           ).timeout(_stopTimeout);
           return true;
@@ -488,9 +486,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           return true;
         }
         final mixedPort = ref.read(patchClashConfigProvider).mixedPort;
-        final released = await CoreSwitch(
-          portWaitTimeout: const Duration(seconds: 10),
-        ).awaitPortFree(mixedPort);
+        final released = await awaitMixedPortRelease(mixedPort);
         if (!released) {
           commonPrint.log(
             'core switch restore blocked: port $mixedPort still held',
@@ -748,9 +744,7 @@ class SingBoxAction extends AsyncNotifier<SingBoxStatus> {
           failure: CoreSwitchFailure.channelUnavailable,
         );
       }
-      final released = await CoreSwitch(
-        portWaitTimeout: const Duration(seconds: 10),
-      ).awaitPortFree(prepared.mixedPort);
+      final released = await awaitMixedPortRelease(prepared.mixedPort);
       if (!released) {
         commonPrint.log(
           'sing-box start blocked: port ${prepared.mixedPort} still held',
@@ -1188,6 +1182,20 @@ class SingBoxMihomoStopException implements Exception {
 
   @override
   String toString() => 'SingBoxMihomoStopException(${message.code.name})';
+}
+
+/// Waits for a stopped core to release its mixed [port]; false when the
+/// port stays held past the budget, which every switch path treats as a
+/// hard stop rather than starting the next core into a bind failure.
+Future<bool> awaitMixedPortRelease(
+  int port, {
+  Future<bool> Function(int port)? isPortFree,
+  Duration timeout = const Duration(seconds: 10),
+}) {
+  return CoreSwitch(
+    isPortFree: isPortFree,
+    portWaitTimeout: timeout,
+  ).awaitPortFree(port);
 }
 
 /// Stops a running mihomo through the run-state chain before a sing-box
